@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- build: launch-ready-20260607-2108 -->
+  <!-- build: call-only-20260608-0304 -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Shepherd Flagstaff, Free help in Flagstaff, Arizona</title>
@@ -413,7 +413,7 @@ footer {
 
 
 
-[data-view="resources"] .home-search { position: relative; max-width: 540px; margin-top: 1.6rem; }
+[data-view="resources"] .home-search { position: relative; max-width: 540px; margin-top: 1.1rem; }
 [data-view="resources"] .home-search input {
   width: 100%;
   padding: 1rem 1.1rem 1rem 3rem;
@@ -708,12 +708,16 @@ footer {
   outline-offset: 2px;
 }
 [data-view="resources"] .anchor { display: block; position: relative; top: -120px; visibility: hidden; }
-[data-view="resources"] .hero { background: linear-gradient(180deg, var(--cream) 0%, var(--sand) 100%); padding: 3rem 1.5rem 2rem; }
+[data-view="resources"] .hero { background: linear-gradient(180deg, var(--cream) 0%, var(--sand) 100%); padding: 2rem 1.5rem 1.6rem; }
 [data-view="resources"] .hero-inner { max-width: 1180px; margin: 0 auto; }
-[data-view="resources"] .hero-tag { font-size: 0.85rem; letter-spacing: 0.08em; color: var(--honey-dk); font-weight: 700; text-transform: uppercase; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.7rem; }
+[data-view="resources"] .hero-tag { font-size: 0.85rem; letter-spacing: 0.08em; color: var(--honey-dk); font-weight: 700; text-transform: uppercase; margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.7rem; }
 [data-view="resources"] .hero-tag::before { content: ''; width: 32px; height: 2px; background: var(--honey); }
-[data-view="resources"] .hero-title { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.1; color: var(--pine); margin-bottom: 1rem; letter-spacing: -0.01em; }
-[data-view="resources"] .hero-sub { font-size: 1.1rem; line-height: 1.65; color: var(--pine-md); max-width: 720px; }
+[data-view="resources"] .hero-title { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.1; color: var(--pine); margin-bottom: 0.6rem; letter-spacing: -0.01em; }
+[data-view="resources"] .hero-sub { font-size: 1.1rem; line-height: 1.6; color: var(--pine-md); max-width: 720px; }
+[data-view="resources"] .cat-hidden { display: none; }
+[data-view="resources"] .rcard.is-hidden { display: none; }
+[data-view="resources"] .search-empty { max-width: 1180px; margin: 0 auto 2rem; padding: 2rem 1.5rem; background: var(--paper); border: 2px solid var(--line); border-radius: 14px; color: var(--pine-md); font-size: 1.05rem; line-height: 1.6; text-align: center; }
+[data-view="resources"] .search-empty strong { color: var(--pine); font-weight: 700; }
 [data-view="resources"] .hero-sub strong { font-weight: 700; color: var(--pine); }
 [data-view="resources"] .cat-jump {
   background: var(--cream);
@@ -785,8 +789,7 @@ footer {
   display: flex; flex-direction: column;
   transition: border-color 0.15s;
 }
-[data-view="resources"] .cat:nth-child(odd) .rcard { background: var(--cream); }
-[data-view="resources"] .cat:nth-child(even) .rcard { background: var(--paper); }
+[data-view="resources"] .cat .rcard { background: var(--paper); }
 [data-view="resources"] .rcard:hover, [data-view="resources"] .rcard:focus-within { border-color: var(--honey); }
 [data-view="resources"] .rcard-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.85rem; }
 [data-view="resources"] .rcard-name {
@@ -794,7 +797,7 @@ footer {
   color: var(--pine); line-height: 1.2;
   letter-spacing: -0.005em;
 }
-[data-view="resources"] .rcard-org { font-size: 0.88rem; color: var(--pine-lt); font-style: normal; margin-top: 0.2rem; }
+[data-view="resources"] .rcard-org { font-size: 0.88rem; color: var(--pine-lt); font-style: normal; margin-top: 0.35rem; line-height: 1.4; }
 [data-view="resources"] .rcard-tag {
   font-family: 'DM Mono', monospace;
   font-size: 0.65rem; letter-spacing: 0.06em;
@@ -815,42 +818,40 @@ footer {
 [data-view="resources"] .rcard-meta {
   display: flex; flex-direction: column; gap: 0.45rem;
   margin-bottom: 1.1rem;
-  padding-bottom: 1.1rem;
-  border-bottom: 1px solid var(--line);
   font-size: 0.92rem;
   color: var(--pine-md);
 }
 [data-view="resources"] .rcard-meta-item { display: flex; align-items: flex-start; gap: 0.55rem; }
 [data-view="resources"] .rcard-meta-item svg { flex-shrink: 0; color: var(--honey-dk); margin-top: 3px; }
-[data-view="resources"] .rcard-meta-item a { color: var(--honey-dk); font-weight: 700; }
+[data-view="resources"] .rcard-meta-item a { color: var(--honey-dk); font-weight: 700; min-height: 24px; display: inline-flex; align-items: center; }
 [data-view="resources"] .rcard-meta-item a:hover { text-decoration: underline; }
 [data-view="resources"] .rcard-actions {
-  display: flex; gap: 0.5rem; flex-wrap: wrap;
+  display: flex; flex-direction: column; gap: 0.55rem;
   margin-top: auto;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
 }
 [data-view="resources"] .rcard-call {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 0.85rem 1.1rem;
+  padding: 0.9rem 1.1rem; min-height: 48px;
   background: var(--sage); color: var(--paper);
   border-radius: 10px;
   font-size: 1rem; font-weight: 700;
   border: 2px solid var(--sage);
-  flex-grow: 1;
   white-space: nowrap;
 }
 [data-view="resources"] .rcard-call:hover, [data-view="resources"] .rcard-call:focus-visible { background: var(--sage-dk); border-color: var(--sage-dk); outline: none; }
 [data-view="resources"] .rcard-call svg { flex-shrink: 0; }
-[data-view="resources"] .rcard-web {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 0.75rem 1rem;
-  background: transparent; color: var(--pine);
-  border: 2px solid var(--line-md);
-  border-radius: 10px;
-  font-size: 0.92rem; font-weight: 700;
+[data-view="resources"] .rcard-weblink {
+  display: block; margin-top: 0.6rem;
+  font-size: 0.92rem; color: var(--pine-lt);
 }
-[data-view="resources"] .rcard-web:hover, [data-view="resources"] .rcard-web:focus-visible {
-  background: var(--pine); color: var(--cream);
-  border-color: var(--pine); outline: none;
+[data-view="resources"] .rcard-weblink a {
+  color: var(--honey-dk); font-weight: 700; text-decoration: none;
+  word-break: break-word;
+}
+[data-view="resources"] .rcard-weblink a:hover, [data-view="resources"] .rcard-weblink a:focus-visible {
+  text-decoration: underline;
 }
 [data-view="resources"] .notice {
   background: var(--paper);
@@ -1362,6 +1363,25 @@ footer {
 @keyframes viewfade { from { opacity:0; transform: translateY(4px);} to {opacity:1; transform:none;} }
 .topnav-links a.active { color: var(--sage-dk); font-weight:700; }
 
+/* ===== Back to top ===== */
+.back-to-top {
+  position: fixed; right: 1.1rem; z-index: 150;
+  bottom: calc(70px + env(safe-area-inset-bottom, 0) + 0.8rem);
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--pine); color: var(--cream);
+  border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 3px 14px rgba(42,58,48,0.28);
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity .2s, transform .2s, visibility .2s;
+}
+.back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover { background: var(--sage-dk); }
+.back-to-top:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; }
+@media (min-width: 769px) {
+  .back-to-top { bottom: 1.5rem; }
+}
+
 /* ===== Crisis tab + view ===== */
 .tab-bar a.tab-crisis.active { color: var(--rust-dk); }
 .tab-bar a.tab-crisis svg { stroke: currentColor; }
@@ -1515,7 +1535,7 @@ footer {
     <div class="hero-tag">Local help in Flagstaff, Arizona</div>
     <h1 class="hero-title">What do you need?</h1>
     <p class="hero-sub">
-      Search for what you need, or tap a place to start.
+      Search below, or jump to what you need.
     </p>
 
     <div class="home-search">
@@ -1523,104 +1543,8 @@ footer {
       <input type="search" id="homesearch" placeholder="Try 'food', 'rent', 'someone to talk to'..." autocomplete="off" aria-label="Search for help">
     </div>
 
-    <div class="home-chips" role="list" aria-label="Quick shortcuts">
-      <button type="button" class="home-chip" data-cat="food" role="listitem">Food</button>
-      <button type="button" class="home-chip" data-cat="shelter" role="listitem">Shelter</button>
-      <button type="button" class="home-chip" data-cat="money" role="listitem">Money</button>
-      <button type="button" class="home-chip" data-cat="family" role="listitem">Kids</button>
-      <button type="button" class="home-chip" data-cat="health" role="listitem">Health</button>
-      <button type="button" class="home-chip" data-cat="talk" role="listitem">Talk</button>
-    </div>
   </div>
 </section>
-<section class="triage-section" aria-label="Help options">
-  <div class="triage-inner">
-    <div class="triage-grid">
-
-      <article class="tcard tcard-food" data-cat="food" data-keywords="food eat hungry meal dinner pantry groceries snap wic food bank lunch">
-        <div class="tcard-head">
-          <span class="tcard-icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18M5 11l1 9h12l1-9M8 11V7a4 4 0 1 1 8 0v4"/></svg>
-          </span>
-          <h2 class="tcard-title">Food</h2>
-        </div>
-        <p class="tcard-line">Hot meals, food boxes, pantries, and help signing up for SNAP and WIC.</p>
-        <div class="tcard-actions">
-          <a href="#resources" data-anchor="food" class="tcard-more tcard-more-full">See food places &rarr;</a>
-        </div>
-      </article>
-
-      <article class="tcard tcard-shelter" data-cat="shelter" data-keywords="shelter sleep housing homeless bed rent eviction motel place to stay">
-        <div class="tcard-head">
-          <span class="tcard-icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>
-          </span>
-          <h2 class="tcard-title">A place to sleep</h2>
-        </div>
-        <p class="tcard-line">Emergency shelters, transitional housing, and help if you are facing eviction.</p>
-        <div class="tcard-actions">
-          <a href="#resources" data-anchor="shelter" class="tcard-more tcard-more-full">See places to stay &rarr;</a>
-        </div>
-      </article>
-
-      <article class="tcard tcard-money" data-cat="money" data-keywords="money rent bills utilities cash help financial assistance emergency funds electric gas">
-        <div class="tcard-head">
-          <span class="tcard-icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-2.5-2 2.5 2.5 0 0 0 0 5 2.5 2.5 0 0 1 0 5 2.5 2.5 0 0 1-2.5-2M12 5v2m0 10v2"/></svg>
-          </span>
-          <h2 class="tcard-title">Money help</h2>
-        </div>
-        <p class="tcard-line">Rent and utility assistance, emergency cash help, and motel vouchers.</p>
-        <div class="tcard-actions">
-          <a href="#resources" data-anchor="money" class="tcard-more tcard-more-full">See money help &rarr;</a>
-        </div>
-      </article>
-
-      <article class="tcard tcard-family" data-cat="family" data-keywords="kids children family baby diapers childcare school youth child care toddler">
-        <div class="tcard-head">
-          <span class="tcard-icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M17 11l2 2 4-4"/></svg>
-          </span>
-          <h2 class="tcard-title">Help for kids</h2>
-        </div>
-        <p class="tcard-line">School support, clothes and supplies, childcare, and family resources.</p>
-        <div class="tcard-actions">
-          <a href="#resources" data-anchor="kids" class="tcard-more tcard-more-full">See help for kids &rarr;</a>
-        </div>
-      </article>
-
-      <article class="tcard tcard-health" data-cat="health" data-keywords="health doctor clinic medical dental mental health insurance sick prescription">
-        <div class="tcard-head">
-          <span class="tcard-icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-          </span>
-          <h2 class="tcard-title">Health</h2>
-        </div>
-        <p class="tcard-line">Free and sliding-scale clinics for medical, dental, and mental health care.</p>
-        <div class="tcard-actions">
-          <a href="#resources" data-anchor="health" class="tcard-more tcard-more-full">See health care &rarr;</a>
-        </div>
-      </article>
-
-      <article class="tcard tcard-talk" data-cat="talk" data-keywords="talk someone crisis lonely support counseling hotline abuse domestic violence 988">
-        <div class="tcard-head">
-          <span class="tcard-icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>
-          </span>
-          <h2 class="tcard-title">Someone to talk to</h2>
-        </div>
-        <p class="tcard-line">Crisis lines, counseling, and confidential support, open any hour.</p>
-        <div class="tcard-actions">
-          <a href="#resources" data-anchor="talk" class="tcard-more tcard-more-full">See support lines &rarr;</a>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-
-
 <nav class="cat-jump" aria-label="Jump to a category">
   <div class="cat-jump-inner">
     <span class="cat-jump-label">Jump to</span>
@@ -1673,7 +1597,7 @@ footer {
           </div>
           <span class="rcard-tag always">Walk-in</span>
         </div>
-        <p class="rcard-desc">Hot dinner every day, sack lunches, and emergency food boxes. <strong>Walk in and eat.</strong> Open 365 days a year since 1991.</p>
+        <p class="rcard-desc">Hot dinner every day, sack lunches, and emergency food boxes. <strong>Walk in and eat.</strong> Open 365 days a year since 1991. <span class="rcard-weblink">More online: <a href="https://www.flagstafffamilyfoodcenter.org" target="_blank" rel="noopener">flagstafffamilyfoodcenter.org</a></span></p>
         <div class="rcard-meta">
           <div class="rcard-meta-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -1693,7 +1617,6 @@ footer {
         </div>
         <div class="rcard-actions">
           <a href="tel:9285262211" class="rcard-call" aria-label="Call Flagstaff Family Food Center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call (928) 526-2211</a>
-          <a href="https://hotfood.org" target="_blank" rel="noopener" class="rcard-web">Website</a>
         </div>
       </article>
 
@@ -1729,7 +1652,7 @@ footer {
           </div>
           <span class="rcard-tag">Students</span>
         </div>
-        <p class="rcard-desc">Free food, basic-needs supplies, and emergency funds for NAU students. <strong>Walk in.</strong> Also handles textbook and rent emergencies.</p>
+        <p class="rcard-desc">Free food, basic-needs supplies, and emergency funds for NAU students. <strong>Walk in.</strong> Also handles textbook and rent emergencies. <span class="rcard-weblink">More online: <a href="https://in.nau.edu/campus-health-services/louie-pantry/" target="_blank" rel="noopener">in.nau.edu/campus-health-services/louie-pantry</a></span></p>
         <div class="rcard-meta">
           <div class="rcard-meta-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -1742,7 +1665,6 @@ footer {
         </div>
         <div class="rcard-actions">
           <a href="tel:9285235181" class="rcard-call" aria-label="Call NAU Dean of Students Office"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call (928) 523-5181</a>
-          <a href="https://nau.edu/dean-of-students/basic-needs" target="_blank" rel="noopener" class="rcard-web">Website</a>
         </div>
       </article>
 
@@ -1791,7 +1713,6 @@ footer {
         </div>
         <div class="rcard-actions">
           <a href="tel:18003528168" class="rcard-call" aria-label="Call DES SNAP help line"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call 1-800-352-8168</a>
-          <a href="https://www.healthearizonaplus.gov" target="_blank" rel="noopener" class="rcard-web">Apply online</a>
         </div>
       </article>
 
@@ -1823,7 +1744,7 @@ footer {
           </div>
           <span class="rcard-tag urgent">Emergency</span>
         </div>
-        <p class="rcard-desc">Emergency shelter for adults 18+. <strong>Open 24 hours, 365 days a year.</strong> Check-in begins 3:30 pm. Call before arrival to confirm bed availability.</p>
+        <p class="rcard-desc">Emergency shelter for adults 18+. <strong>Open 24 hours, 365 days a year.</strong> Check-in begins 3:30 pm. Call before arrival to confirm bed availability. <span class="rcard-weblink">More online: <a href="https://flagshelter.org" target="_blank" rel="noopener">flagshelter.org</a></span></p>
         <div class="rcard-meta">
           <div class="rcard-meta-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -1847,7 +1768,7 @@ footer {
           </div>
           <span class="rcard-tag">Men only</span>
         </div>
-        <p class="rcard-desc">Emergency shelter for men. <strong>Three meals a day open to the public.</strong> Sober environment. Intake 4&ndash;6 pm.</p>
+        <p class="rcard-desc">Emergency shelter for men. <strong>Three meals a day open to the public.</strong> Sober environment. Intake 4&ndash;6 pm. <span class="rcard-weblink">More online: <a href="https://www.srm-hc.org" target="_blank" rel="noopener">srm-hc.org</a></span></p>
         <div class="rcard-meta">
           <div class="rcard-meta-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -1860,7 +1781,6 @@ footer {
         </div>
         <div class="rcard-actions">
           <a href="tel:9287743512" class="rcard-call" aria-label="Call Sunshine Rescue Mission"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call (928) 774-3512</a>
-          <a href="https://www.srm-hc.org" target="_blank" rel="noopener" class="rcard-web">Website</a>
         </div>
       </article>
 
@@ -1872,7 +1792,7 @@ footer {
           </div>
           <span class="rcard-tag">Women &amp; kids</span>
         </div>
-        <p class="rcard-desc">Emergency shelter for women and children. <strong>Confidential location</strong>, call to ask about intake and current capacity.</p>
+        <p class="rcard-desc">Emergency shelter for women and children. <strong>Confidential location</strong>, call to ask about intake and current capacity. <span class="rcard-weblink">More online: <a href="https://www.srm-hc.org" target="_blank" rel="noopener">srm-hc.org</a></span></p>
         <div class="rcard-meta">
           <div class="rcard-meta-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -1892,7 +1812,7 @@ footer {
           </div>
           <span class="rcard-tag">DV survivors</span>
         </div>
-        <p class="rcard-desc">Transitional housing (up to 2 years) for survivors of domestic violence and their children. <strong>Not a walk-in shelter</strong>, intake by appointment.</p>
+        <p class="rcard-desc">Transitional housing (up to 2 years) for survivors of domestic violence and their children. <strong>Not a walk-in shelter</strong>, intake by appointment. <span class="rcard-weblink">More online: <a href="https://www.catholiccharitiesaz.org" target="_blank" rel="noopener">catholiccharitiesaz.org</a></span></p>
         <div class="rcard-meta">
           <div class="rcard-meta-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -1901,7 +1821,6 @@ footer {
         </div>
         <div class="rcard-actions">
           <a href="tel:9287749125" class="rcard-call" aria-label="Call Sharon Manor intake"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call (928) 774-9125</a>
-          <a href="https://www.housingnaz.org/sharon-manor" target="_blank" rel="noopener" class="rcard-web">Website</a>
         </div>
       </article>
 
@@ -1937,7 +1856,7 @@ footer {
           </div>
           <span class="rcard-tag">Long-term</span>
         </div>
-        <p class="rcard-desc">Path to homeownership for working families. Also runs critical home-repair grants for homeowners. <strong>Application process is long</strong>, start early.</p>
+        <p class="rcard-desc">Path to homeownership for working families. Also runs critical home-repair grants for homeowners. <strong>Application process is long</strong>, start early. <span class="rcard-weblink">More online: <a href="https://www.habitatnaz.org" target="_blank" rel="noopener">habitatnaz.org</a></span></p>
         <div class="rcard-meta">
           <div class="rcard-meta-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -1946,7 +1865,6 @@ footer {
         </div>
         <div class="rcard-actions">
           <a href="tel:9287790242" class="rcard-call" aria-label="Call Habitat for Humanity Flagstaff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call (928) 779-0242</a>
-          <a href="https://habitatnaz.org" target="_blank" rel="noopener" class="rcard-web">Website</a>
         </div>
       </article>
 
@@ -1975,7 +1893,7 @@ footer {
           </div>
           <span class="rcard-tag always">Walk-in</span>
         </div>
-        <p class="rcard-desc">Rent and utility assistance, motel vouchers, food box referrals. <strong>Walk in, bring your bills if you have them.</strong></p>
+        <p class="rcard-desc">Rent and utility assistance, motel vouchers, food box referrals. <strong>Walk in, bring your bills if you have them.</strong> <span class="rcard-weblink">More online: <a href="https://www.coconino.az.gov/3014/Assistance" target="_blank" rel="noopener">coconino.az.gov/3014/Assistance</a></span></p>
         <div class="rcard-meta">
           <div class="rcard-meta-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -2019,7 +1937,7 @@ footer {
           </div>
           <span class="rcard-tag">Apply online</span>
         </div>
-        <p class="rcard-desc">Free or very-low-cost health coverage. Most working families with kids qualify. <strong>Covers doctor, dentist, prescriptions, mental health.</strong></p>
+        <p class="rcard-desc">Free or very-low-cost health coverage. Most working families with kids qualify. <strong>Covers doctor, dentist, prescriptions, mental health.</strong> <span class="rcard-weblink">More online: <a href="https://www.azahcccs.gov" target="_blank" rel="noopener">azahcccs.gov</a></span></p>
         <div class="rcard-meta">
           <div class="rcard-meta-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -2028,7 +1946,6 @@ footer {
         </div>
         <div class="rcard-actions">
           <a href="tel:18009622070" class="rcard-call" aria-label="Call AHCCCS"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call 1-800-962-2070</a>
-          <a href="https://www.healthearizonaplus.gov" target="_blank" rel="noopener" class="rcard-web">Apply online</a>
         </div>
       </article>
 
@@ -2093,7 +2010,6 @@ footer {
         </div>
         <div class="rcard-actions">
           <a href="tel:18005693287" class="rcard-call" aria-label="Call HUD Housing Counseling"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call 1-800-569-3287</a>
-          <a href="https://www.hud.gov/findacounselor" target="_blank" rel="noopener" class="rcard-web">Website</a>
         </div>
       </article>
 
@@ -2227,7 +2143,7 @@ footer {
           </div>
           <span class="rcard-tag always">Free always</span>
         </div>
-        <p class="rcard-desc">Free children's programs, homework help, computer access, and a warm public space. <strong>One of the last truly free, unconditional places in town.</strong></p>
+        <p class="rcard-desc">Free children's programs, homework help, computer access, and a warm public space. <strong>One of the last truly free, unconditional places in town.</strong> <span class="rcard-weblink">More online: <a href="https://www.flagstaffpubliclibrary.org" target="_blank" rel="noopener">flagstaffpubliclibrary.org</a></span></p>
         <div class="rcard-meta">
           <div class="rcard-meta-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -2236,7 +2152,6 @@ footer {
         </div>
         <div class="rcard-actions">
           <a href="tel:9287741000" class="rcard-call" aria-label="Call Coconino County Library"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call (928) 774-1000</a>
-          <a href="https://lib.coconino.az.gov" target="_blank" rel="noopener" class="rcard-web">Website</a>
         </div>
       </article>
 
@@ -2266,7 +2181,7 @@ footer {
           </div>
           <span class="rcard-tag always">Sliding scale</span>
         </div>
-        <p class="rcard-desc">Medical, dental, behavioral health, pediatrics, women's health. <strong>Sees everyone</strong>, even without insurance. Multiple Flagstaff locations.</p>
+        <p class="rcard-desc">Medical, dental, behavioral health, pediatrics, women's health. <strong>Sees everyone</strong>, even without insurance. Multiple Flagstaff locations. <span class="rcard-weblink">More online: <a href="https://www.northcountryhealthcare.org" target="_blank" rel="noopener">northcountryhealthcare.org</a></span></p>
         <div class="rcard-meta">
           <div class="rcard-meta-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -2275,7 +2190,6 @@ footer {
         </div>
         <div class="rcard-actions">
           <a href="tel:9282134914" class="rcard-call" aria-label="Call North Country HealthCare"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call (928) 213-4914</a>
-          <a href="https://www.northcountryhealthcare.org" target="_blank" rel="noopener" class="rcard-web">Website</a>
         </div>
       </article>
 
@@ -2287,7 +2201,7 @@ footer {
           </div>
           <span class="rcard-tag">Indigenous</span>
         </div>
-        <p class="rcard-desc">Health, behavioral health, and family services. <strong>Built for the Indigenous community, open to everyone.</strong></p>
+        <p class="rcard-desc">Health, behavioral health, and family services. <strong>Built for the Indigenous community, open to everyone.</strong> <span class="rcard-weblink">More online: <a href="https://nacainc.org" target="_blank" rel="noopener">nacainc.org</a></span></p>
         <div class="rcard-meta">
           <div class="rcard-meta-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -2307,7 +2221,7 @@ footer {
           </div>
           <span class="rcard-tag">Substance use</span>
         </div>
-        <p class="rcard-desc">Behavioral health, substance use treatment, integrated primary care. <strong>Walk-in for crisis assessments.</strong></p>
+        <p class="rcard-desc">Behavioral health, substance use treatment, integrated primary care. <strong>Walk-in for crisis assessments.</strong> <span class="rcard-weblink">More online: <a href="https://www.terroshealth.org" target="_blank" rel="noopener">terroshealth.org</a></span></p>
         <div class="rcard-meta">
           <div class="rcard-meta-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -2327,7 +2241,7 @@ footer {
           </div>
           <span class="rcard-tag">Sliding scale</span>
         </div>
-        <p class="rcard-desc">Mental health and substance use treatment. <strong>Sliding scale</strong>, takes AHCCCS, Medicaid, and uninsured.</p>
+        <p class="rcard-desc">Mental health and substance use treatment. <strong>Sliding scale</strong>, takes AHCCCS, Medicaid, and uninsured. <span class="rcard-weblink">More online: <a href="https://tgcaz.org" target="_blank" rel="noopener">tgcaz.org</a></span></p>
         <div class="rcard-meta">
           <div class="rcard-meta-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -2356,7 +2270,6 @@ footer {
         </div>
         <div class="rcard-actions">
           <a href="tel:9287743511" class="rcard-call" aria-label="Call AA Flagstaff hotline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call (928) 774-3511</a>
-          <a href="https://aaflagstaff.org" target="_blank" rel="noopener" class="rcard-web">Schedule</a>
         </div>
       </article>
 
@@ -2415,7 +2328,6 @@ footer {
         </div>
         <div class="rcard-actions">
           <a href="tel:988" class="rcard-call" aria-label="Call 988"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call 988</a>
-          <a href="sms:988" class="rcard-web">Text 988</a>
         </div>
       </article>
 
@@ -2496,7 +2408,6 @@ footer {
         </div>
         <div class="rcard-actions">
           <a href="tel:988" class="rcard-call" aria-label="Call 988 and press 1 for veterans"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call 988, press 1</a>
-          <a href="sms:838255" class="rcard-web">Text 838255</a>
         </div>
       </article>
 
@@ -3072,6 +2983,10 @@ footer {
   </div>
 </footer>
 
+<button type="button" id="backtotop" class="back-to-top" aria-label="Back to top">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
 <nav class="tab-bar" aria-label="Sections">
   <a href="#resources" data-nav="resources" aria-label="Resources">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -3116,7 +3031,23 @@ footer {
   }
   function route(){
     var h=(location.hash||'#resources').replace('#','');
-    show(h||'resources');
+    // If the hash is a known view, switch views. Otherwise treat it as an
+    // in-page anchor (e.g. a category section like #shelter) and scroll to it
+    // within the resources view, without resetting scroll to top.
+    var isView = views.some(function(s){ return s.getAttribute('data-view')===h; });
+    if(isView){ show(h||'resources'); }
+    else {
+      var el = document.getElementById(h);
+      if(el){
+        // make sure the resources view is the one showing
+        var resOn = false;
+        views.forEach(function(s){ if(s.getAttribute('data-view')==='resources' && getComputedStyle(s).display!=='none') resOn=true; });
+        if(!resOn){ show('resources'); }
+        setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'start'}); }, 40);
+      } else {
+        show('resources');
+      }
+    }
   }
   // intercept in-app anchor links that carry data-anchor (cross-view jumps)
   document.body.addEventListener('click', function(e){
@@ -3136,56 +3067,57 @@ footer {
 // Home search + shortcut chips: filter the 6 category cards in place
 (function(){
   var input = document.getElementById('homesearch');
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.home-chip'));
-  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-view="resources"] .tcard'));
+  if(!input) return;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-view="resources"] .rcard'));
+  var cats  = Array.prototype.slice.call(document.querySelectorAll('[data-view="resources"] .cat'));
+  var jump  = document.querySelector('[data-view="resources"] .cat-jump');
   if(!cards.length) return;
-  var grid = cards[0].parentNode;
-  var empty = null;
 
-  function ensureEmpty(){
-    if(!empty){
-      empty = document.createElement('div');
-      empty.className = 'triage-empty';
-      empty.textContent = 'No match here. Try a simpler word, or tap a shortcut above.';
-      grid.appendChild(empty);
-    }
-    return empty;
-  }
+  // build an empty-state message once, after the last category
+  var empty = document.createElement('div');
+  empty.className = 'search-empty';
+  empty.style.display = 'none';
+  empty.innerHTML = 'No match for that word. Try something simpler like <strong>food</strong>, <strong>rent</strong>, or <strong>clinic</strong>, or scroll to browse every category.';
+  if(cats.length){ cats[cats.length-1].parentNode.insertBefore(empty, cats[cats.length-1].nextSibling); }
 
-  function apply(query, cat){
+  function apply(query){
     var q = (query||'').trim().toLowerCase();
-    var shown = 0;
-    cards.forEach(function(card){
-      var hay = (card.getAttribute('data-keywords')||'') + ' ' +
-                (card.textContent||'').toLowerCase();
-      var matchText = !q || hay.indexOf(q) !== -1;
-      var matchCat = !cat || card.getAttribute('data-cat') === cat;
-      var show = matchText && matchCat;
-      card.classList.toggle('is-hidden', !show);
-      if(show) shown++;
+    var totalShown = 0;
+    cats.forEach(function(cat){
+      var catCards = Array.prototype.slice.call(cat.querySelectorAll('.rcard'));
+      var shownInCat = 0;
+      catCards.forEach(function(card){
+        var hay = (card.textContent||'').toLowerCase();
+        var show = !q || hay.indexOf(q) !== -1;
+        card.classList.toggle('is-hidden', !show);
+        if(show) shownInCat++;
+      });
+      // hide the whole category (header + grid) if nothing matches inside it
+      cat.classList.toggle('cat-hidden', q && shownInCat === 0);
+      totalShown += shownInCat;
     });
-    if(shown === 0){ ensureEmpty().style.display = 'block'; }
-    else if(empty){ empty.style.display = 'none'; }
+    // when searching, the jump-to row is less useful; keep it but show empty state if nothing found
+    empty.style.display = (q && totalShown === 0) ? 'block' : 'none';
   }
 
-  if(input){
-    input.addEventListener('input', function(){
-      // typing clears any active chip selection
-      chips.forEach(function(c){ c.removeAttribute('aria-pressed'); });
-      apply(input.value, null);
-    });
-  }
-  chips.forEach(function(chip){
-    chip.addEventListener('click', function(){
-      var cat = chip.getAttribute('data-cat');
-      var active = chip.getAttribute('aria-pressed') === 'true';
-      chips.forEach(function(c){ c.removeAttribute('aria-pressed'); });
-      if(input) input.value = '';
-      if(active){ apply('', null); }            // toggle off -> show all
-      else { chip.setAttribute('aria-pressed','true'); apply('', cat); }
-    });
-  });
+  input.addEventListener('input', function(){ apply(input.value); });
 })();
-</script>
+
+// Back to top: show after scrolling, scroll smoothly up
+(function(){
+  var btn = document.getElementById('backtotop');
+  if(!btn) return;
+  function onScroll(){
+    if(window.scrollY > 600){ btn.classList.add('show'); }
+    else { btn.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  btn.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    var s = document.getElementById('homesearch');
+    if(s) setTimeout(function(){ s.focus({preventScroll:true}); }, 400);
+  });
+  onScroll();
+})();</script>
 </body>
 </html>
