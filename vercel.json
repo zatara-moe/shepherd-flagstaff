@@ -1,4 +1,14 @@
 {
+  "redirects": [
+    { "source": "/about.html", "destination": "/?p=about", "permanent": true },
+    { "source": "/about", "destination": "/?p=about", "permanent": true },
+    { "source": "/resources.html", "destination": "/?p=resources", "permanent": true },
+    { "source": "/resources", "destination": "/?p=resources", "permanent": true },
+    { "source": "/scripture.html", "destination": "/?p=scripture", "permanent": true },
+    { "source": "/scripture", "destination": "/?p=scripture", "permanent": true },
+    { "source": "/helpers.html", "destination": "/?p=resources", "permanent": true },
+    { "source": "/helpers", "destination": "/?p=resources", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/index.html",

@@ -40,3 +40,7 @@ One self-contained `index.html` (no build step, no framework install). React-fre
 
 - Edit `index.html` directly. After any edit, bump the build-marker comment date so GitHub and Vercel register a change and rebuild.
 - Hard rules to preserve on every edit: no em dashes anywhere; no mention of any specific church; keep the Hope for Americans footer credit; phrase help as an invitation, not a negation.
+
+## Legacy URLs (old indexed pages)
+
+The previous site had separate pages (`/about.html`, `/resources.html`, `/scripture.html`, `/helpers.html`) that Google indexed. The new app is a single page with hash routes (`/#about`). To avoid 404s and preserve search ranking, `vercel.json` contains permanent (301) redirects that send each old URL to `/?p=<section>`. On load, the app reads the `?p=` parameter, routes to the matching section, and rewrites the address bar to the clean `/#<section>` form. Helpers was merged into Resources, so `/helpers.html` redirects there. If you add or rename sections, update both the `redirects` block in `vercel.json` and the `valid` list in the legacy-redirect script near the bottom of `index.html`.

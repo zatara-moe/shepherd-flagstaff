@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- build: call-only-20260608-0304 -->
+  <!-- build: seo-polish-20260608-0450 -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Shepherd Flagstaff, Free help in Flagstaff, Arizona</title>
-  <meta name="description" content="Free help in Flagstaff, AZ. Food, shelter, money help, support for kids, health, and someone to talk to. Everything here is free to use.">
+  <title>Shepherd Flagstaff | Free Help in Flagstaff, Arizona</title>
+  <meta name="description" content="Find free food, shelter, money help, health care, and someone to talk to in Flagstaff, Arizona. Real local listings with phone numbers, free to use.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://shepherdflagstaff.com/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -19,16 +19,16 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shepherd Flagstaff">
-  <meta property="og:title" content="Shepherd Flagstaff, free help for our neighbors">
-  <meta property="og:description" content="Food, shelter, money help, and someone to talk to in Flagstaff, AZ. Everything here is free to use, open to everyone.">
+  <meta property="og:title" content="Shepherd Flagstaff | Free Help in Flagstaff, Arizona">
+  <meta property="og:description" content="A free directory of local help in Flagstaff: food, shelter, money help, health care, and crisis support. Real phone numbers and addresses, open to everyone.">
   <meta property="og:url" content="https://shepherdflagstaff.com/">
   <meta property="og:image" content="https://shepherdflagstaff.com/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Shepherd Flagstaff. Free help in Flagstaff, Arizona.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Shepherd Flagstaff, free help for our neighbors">
-  <meta name="twitter:description" content="Food, shelter, money help, and someone to talk to in Flagstaff, AZ. Everything here is free to use.">
+  <meta name="twitter:title" content="Shepherd Flagstaff | Free Help in Flagstaff, Arizona">
+  <meta name="twitter:description" content="A free directory of local help in Flagstaff: food, shelter, money help, health care, and crisis support. Real phone numbers, open to everyone.">
   <meta name="twitter:image" content="https://shepherdflagstaff.com/og-image.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,7 +44,8 @@
       "@id": "https://shepherdflagstaff.com/#website",
       "url": "https://shepherdflagstaff.com/",
       "name": "Shepherd Flagstaff",
-      "description": "Free community resource directory for Flagstaff, Arizona: food, shelter, money help, family support, health care, and crisis lines.",
+      "alternateName": "Shepherd Flagstaff Resource Directory",
+      "description": "A free directory of local help in Flagstaff and Coconino County, Arizona: food, shelter, money help, health care, support for kids, and crisis lines.",
       "inLanguage": "en-US",
       "publisher": { "@id": "https://shepherdflagstaff.com/#org" }
     },
@@ -54,12 +55,37 @@
       "name": "Shepherd Flagstaff",
       "url": "https://shepherdflagstaff.com/",
       "logo": "https://shepherdflagstaff.com/icon-512.png",
-      "description": "A free, human-curated directory of local help in Flagstaff, Arizona. No account, no cost, open to everyone.",
+      "image": "https://shepherdflagstaff.com/og-image.png",
+      "description": "A free, human-curated directory of local help in Flagstaff, Arizona. Real phone numbers and addresses for food, shelter, money help, health care, and crisis support. No account, no cost, open to everyone.",
       "areaServed": {
         "@type": "City",
         "name": "Flagstaff",
         "containedInPlace": { "@type": "AdministrativeArea", "name": "Coconino County, Arizona" }
       }
+    },
+    {
+      "@type": "SiteNavigationElement",
+      "@id": "https://shepherdflagstaff.com/#nav",
+      "name": [ "Resources", "Crisis", "Scripture", "About" ],
+      "url": [
+        "https://shepherdflagstaff.com/#resources",
+        "https://shepherdflagstaff.com/#crisis",
+        "https://shepherdflagstaff.com/#scripture",
+        "https://shepherdflagstaff.com/#about"
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://shepherdflagstaff.com/#categories",
+      "name": "Kinds of help in Flagstaff",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Food", "description": "Hot meals, food boxes, pantries, and help signing up for SNAP and WIC.", "url": "https://shepherdflagstaff.com/#food" },
+        { "@type": "ListItem", "position": 2, "name": "Shelter", "description": "Emergency shelters, transitional housing, and help facing eviction.", "url": "https://shepherdflagstaff.com/#shelter" },
+        { "@type": "ListItem", "position": 3, "name": "Money help", "description": "Rent and utility assistance, emergency cash help, and motel vouchers.", "url": "https://shepherdflagstaff.com/#money" },
+        { "@type": "ListItem", "position": 4, "name": "Help for kids", "description": "School support, clothes and supplies, childcare, and family resources.", "url": "https://shepherdflagstaff.com/#kids" },
+        { "@type": "ListItem", "position": 5, "name": "Health", "description": "Free and sliding-scale clinics for medical, dental, and mental health care.", "url": "https://shepherdflagstaff.com/#health" },
+        { "@type": "ListItem", "position": 6, "name": "Someone to talk to", "description": "Crisis lines, counseling, and confidential support, open any hour.", "url": "https://shepherdflagstaff.com/#talk" }
+      ]
     }
   ]
 }
@@ -3026,7 +3052,7 @@ footer {
         if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
       },60);
     }
-    document.title = view==='resources' ? 'Shepherd Flagstaff, Free help in Flagstaff, Arizona'
+    document.title = view==='resources' ? 'Shepherd Flagstaff | Free Help in Flagstaff, Arizona'
       : view.charAt(0).toUpperCase()+view.slice(1)+', Shepherd Flagstaff';
   }
   function route(){
@@ -3061,6 +3087,21 @@ footer {
     }
   });
   window.addEventListener('hashchange', route);
+
+  // Legacy URL support: old indexed pages (e.g. /about.html) are 301-redirected
+  // to /?p=about. Convert that query param into the matching hash route, then
+  // clean it from the address bar so the URL reads as /#about going forward.
+  (function(){
+    var params = new URLSearchParams(location.search);
+    var p = params.get('p');
+    if(p){
+      var valid = ['resources','crisis','scripture','about'];
+      var target = valid.indexOf(p) !== -1 ? p : 'resources';
+      // replace the URL (no extra history entry) with the clean hash form
+      history.replaceState(null, '', location.pathname + '#' + target);
+    }
+  })();
+
   route();
 })();
 
