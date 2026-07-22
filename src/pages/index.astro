@@ -3,8 +3,7 @@ import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import CrisisBar from "../components/CrisisBar.astro";
-import TabBar from "../components/TabBar.astro";
-import { CATEGORIES } from "../categories";
+import Footer from "../components/Footer.astro";import { CATEGORIES } from "../categories";
 
 const all = await getCollection("resources");
 const countFor = (id: string) => all.filter((r) => r.data.category === id).length;
@@ -67,7 +66,6 @@ const schema = [
 
   <div class="hero">
     <div class="w">
-      <svg class="hero-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 28V11C19 8 16.5 6 13.5 6 11 6 9 8 9 11"/></svg>
       <span class="kicker">Flagstaff, Arizona</span>
       <h1>What do you need?</h1>
       <p class="lead">Pick one. You will get a real place, its hours, and a number to call.</p>
@@ -114,14 +112,7 @@ const schema = [
     </div>
   </section>
 
-  <footer class="foot">
-    <div class="foot-in">
-      Every place here is real and in Flagstaff. We check the list often so you can trust what you find.<br />
-      A <a href="https://hopeforamericans.net" target="_blank" rel="noopener">Hope for Americans</a> project.
-    </div>
-  </footer>
-
-  <TabBar active="home" />
+  <Footer />
 
   <script is:inline>
     (function () {

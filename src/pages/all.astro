@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import CrisisBar from "../components/CrisisBar.astro";
-import TabBar from "../components/TabBar.astro";
+import Footer from "../components/Footer.astro";
 import ResourceCard from "../components/ResourceCard.astro";
 import { CATEGORIES } from "../categories";
 
@@ -48,11 +48,7 @@ const grouped = CATEGORIES.map((c) => ({
 
   <div class="no-results" id="noResults">No match found. <a href="tel:211">Call 211</a> for help.</div>
 
-  <footer class="foot">
-    <div class="foot-in">A <a href="https://hopeforamericans.net" target="_blank" rel="noopener">Hope for Americans</a> project.</div>
-  </footer>
-
-  <TabBar active="all" />
+  <Footer />
 
   <script is:inline>
     (function () {

@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import CrisisBar from "../components/CrisisBar.astro";
-import TabBar from "../components/TabBar.astro";
+import Footer from "../components/Footer.astro";
 import ResourceCard from "../components/ResourceCard.astro";
 import { CATEGORIES, categoryById } from "../categories";
 
@@ -110,12 +110,5 @@ schema.push({
     </div>
   </section>
 
-  <footer class="foot">
-    <div class="foot-in">
-      Checked often so you can trust what you find.<br />
-      A <a href="https://hopeforamericans.net" target="_blank" rel="noopener">Hope for Americans</a> project.
-    </div>
-  </footer>
-
-  <TabBar />
+  <Footer />
 </Layout>
