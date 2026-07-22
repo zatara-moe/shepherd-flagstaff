@@ -1,0 +1,74 @@
+---
+export interface Props {
+  title: string;
+  summary: string;
+  description: string;
+  tag?: string;
+  phone?: string;
+  phoneRaw?: string;
+  sms?: string;
+  hours?: string;
+  address?: string;
+  website?: string;
+  verified: string;
+}
+const { title, summary, description, tag, phone, phoneRaw, sms, hours, address, website, verified } =
+  Astro.props;
+
+// "2026-07" -> "July 2026"
+function verifiedLabel(v: string) {
+  const [y, m] = v.split("-");
+  const months = ["", "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"];
+  return m ? `${months[Number(m)]} ${y}` : y;
+}
+---
+<article class="card">
+  <div class="card-head">
+    <div>
+      <div class="card-title">{title}</div>
+      {summary && <div class="card-org">{summary}</div>}
+    </div>
+    {tag && <span class="tag">{tag}</span>}
+  </div>
+
+  <p class="card-desc">{description}</p>
+
+  {(hours || address) && (
+    <div class="meta">
+      {hours && (
+        <div class="meta-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+          <span>{hours}</span>
+        </div>
+      )}
+      {address && (
+        <div class="meta-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span>{address}</span>
+        </div>
+      )}
+      <div class="meta-row">
+        <span class="verified">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          Checked {verifiedLabel(verified)}
+        </span>
+      </div>
+    </div>
+  )}
+
+  <div class="actions">
+    {phoneRaw && (
+      <a class="btn btn-call" href={sms ? `sms:${sms}` : `tel:${phoneRaw}`}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        {sms ? `Text ${phone}` : `Call ${phone}`}
+      </a>
+    )}
+    {website && (
+      <a class="btn btn-ghost" href={website} target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+        Website
+      </a>
+    )}
+  </div>
+</article>

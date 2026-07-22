@@ -1,46 +1,83 @@
 # Shepherd Flagstaff
 
-A free, single-file resource directory for Flagstaff, Arizona: food, shelter, money help, kids, health, and someone to talk to. No account, no cost, open to everyone.
+Free help in Flagstaff, Arizona. A dispatcher, not a directory: a person picks
+one need and gets a real place, its hours, and a number to call. No account, no
+cost, no ads.
 
-## What this is
+Built with Astro. Every resource is one markdown file, so adding or fixing a
+listing means editing one small file in GitHub Desktop, no code.
 
-One self-contained `index.html` (no build step, no framework install). React-free: plain HTML, CSS, and vanilla JavaScript with a hash-based router. Four sections render as tabbed views: Resources, Crisis, Scripture, About.
+## How it is put together
 
-## Files
+| Folder / file | What it is |
+|---|---|
+| `src/content/resources/*.md` | One file per resource. This is the data. |
+| `src/categories.ts` | The six needs and their order on the home page. |
+| `src/pages/index.astro` | Home. "What do you need?" plus the six choices. |
+| `src/pages/[category].astro` | A need page, like `/food/`. Lists real places. |
+| `src/pages/all.astro` | Everything on one scrollable page. |
+| `src/components/ResourceCard.astro` | The card layout used everywhere. |
+| `src/styles/global.css` | The whole look (the Gerah design system). |
 
-| File | Purpose |
-|------|---------|
-| `index.html` | The entire app. Edit this directly; it is the source of truth. |
-| `404.html` | Branded not-found page that bounces to home. |
-| `og-image.png` | 1200x630 social share card (Facebook, iMessage, WhatsApp, Slack, X). |
-| `favicon.svg` / `favicon-32.png` | Browser tab icons (vector + raster fallback). |
-| `icon-180.png` | Apple touch icon (Add to Home Screen on iOS). |
-| `icon-192.png` / `icon-512.png` | PWA / Android install icons. |
-| `manifest.webmanifest` | PWA manifest: name, colors, icons, standalone display. |
-| `sitemap.xml` | Single-URL sitemap for search engines. |
-| `robots.txt` | Allows all crawlers, points to the sitemap. |
-| `vercel.json` | Cache-control headers so the CDN never serves a stale page. |
+The sitemap and the search-engine data (schema.org) are generated from the
+markdown. Add a resource and it shows up on its page, in the sitemap, and in
+the structured data automatically. Nothing to keep in sync by hand.
 
-## Deploy to Vercel via GitHub
+## Add or change a resource (no code)
 
-1. Create a new GitHub repo (or use the existing `shepherdflagstaff` repo).
-2. Add every file in this folder to the repo **root** (not inside a subfolder).
-3. Commit and push.
-4. In Vercel: New Project, import the repo. No framework preset needed (it is static). Build command: none. Output directory: root.
-5. Set the production domain to `shepherdflagstaff.com`.
+1. In GitHub Desktop, open the repo folder.
+2. Go to `src/content/resources/`.
+3. To add: copy any `.md` file, rename it (lowercase, dashes), and edit the
+   fields. To change: open the file and edit.
+4. Save. In GitHub Desktop, write a short summary and click **Commit**, then
+   **Push**. Vercel rebuilds in about a minute.
 
-## After deploy, verify
+A resource file looks like this:
 
-- View source on the live URL and confirm the build marker comment near the top (`<!-- build: launch-ready-... -->`) matches this commit. If it does not, the CDN served a stale copy; redeploy.
-- Paste the live URL into the share-debugger of one platform (e.g. Facebook Sharing Debugger or a test iMessage) to confirm `og-image.png` renders.
-- Tap each bottom tab (Resources, Crisis, Scripture, About) and confirm each loads.
-- On a phone, use Add to Home Screen and confirm the icon and standalone launch work.
+```markdown
+---
+title: "Flagstaff Family Food Center"
+category: "food"          # food, shelter, money, kids, health, or talk
+summary: "The biggest food bank in Northern Arizona"
+description: "Hot dinner every day, sack lunches, and emergency food boxes."
+tag: "Walk-in"            # optional short label
+phone: "(928) 526-2211"   # what people see
+phoneRaw: "9285262211"    # digits only, for the call button
+hours: "Hot dinner 4-5:30 pm daily."
+address: "1903 N. 2nd St, Flagstaff"
+website: "https://hotfood.org"
+order: 1                  # position within its category
+verified: "2026-07"       # year and month you last checked it
+---
+```
 
-## Editing later
+Only `title`, `category`, `summary`, `description`, `order`, and `verified` are
+required. Leave out any line you do not have.
 
-- Edit `index.html` directly. After any edit, bump the build-marker comment date so GitHub and Vercel register a change and rebuild.
-- Hard rules to preserve on every edit: no em dashes anywhere; no mention of any specific church; keep the Hope for Americans footer credit; phrase help as an invitation, not a negation.
+### When you check the list
 
-## Legacy URLs (old indexed pages)
+Update the `verified` field to the current month, like `"2026-08"`. The card
+shows "Checked August 2026." That date is the trust promise, so keep it honest.
 
-The previous site had separate pages (`/about.html`, `/resources.html`, `/scripture.html`, `/helpers.html`) that Google indexed. The new app is a single page with hash routes (`/#about`). To avoid 404s and preserve search ranking, `vercel.json` contains permanent (301) redirects that send each old URL to `/?p=<section>`. On load, the app reads the `?p=` parameter, routes to the matching section, and rewrites the address bar to the clean `/#<section>` form. Helpers was merged into Resources, so `/helpers.html` redirects there. If you add or rename sections, update both the `redirects` block in `vercel.json` and the `valid` list in the legacy-redirect script near the bottom of `index.html`.
+## Run it on your computer (optional)
+
+```
+npm install
+npm run dev      # preview at localhost:4321
+npm run build    # makes the dist/ folder Vercel serves
+```
+
+## Deploy
+
+Push to `main`. In Vercel, import the repo with no framework preset changes
+(Astro is detected). Build command `npm run build`, output `dist`. Set the
+domain to `shepherdflagstaff.com`.
+
+## House rules for copy
+
+- No em dashes in anything a visitor reads.
+- Sentence case.
+- Say what a place is, not what it is not.
+- Read it aloud. It should sound like a calm friend, not a brochure.
+
+A Hope for Americans project.

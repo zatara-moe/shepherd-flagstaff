@@ -1,0 +1,121 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import CrisisBar from "../components/CrisisBar.astro";
+import TabBar from "../components/TabBar.astro";
+import ResourceCard from "../components/ResourceCard.astro";
+import { CATEGORIES, categoryById } from "../categories";
+
+export async function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { category: c.id } }));
+}
+
+const { category } = Astro.params;
+const cat = categoryById(category)!;
+const site = "https://shepherdflagstaff.com";
+
+const resources = (await getCollection("resources"))
+  .filter((r) => r.data.category === category)
+  .sort((a, b) => a.data.order - b.data.order);
+
+// Per-title SEO copy tuned to real search intent.
+const META: Record<string, { title: string; desc: string; h1: string; intro: string }> = {
+  food: {
+    title: "Free food in Flagstaff, AZ: food banks and free meals",
+    desc: "Free food in Flagstaff, Arizona. Food banks, hot meals, sack lunches, and help buying groceries. Walk in or call. No paperwork.",
+    h1: "Food",
+    intro: "Free meals, food boxes, and help buying groceries in Flagstaff.",
+  },
+  shelter: {
+    title: "Emergency shelter in Flagstaff, AZ: a safe place tonight",
+    desc: "Emergency shelter and housing help in Flagstaff, Arizona. Walk-in shelters, help for women and children, domestic violence safe housing.",
+    h1: "Shelter",
+    intro: "A safe place to sleep tonight, and help finding housing.",
+  },
+  money: {
+    title: "Rent and utility help in Flagstaff, AZ",
+    desc: "Help paying rent, utility bills, and emergency costs in Flagstaff, Arizona. Emergency funds, Medicaid, and a real person to talk to.",
+    h1: "Money help",
+    intro: "Help with rent, utility bills, and emergency costs.",
+  },
+  kids: {
+    title: "Help for kids and families in Flagstaff, AZ",
+    desc: "Support for children and families in Flagstaff, Arizona. School help, childcare, parenting support, and help for grandparents raising grandchildren.",
+    h1: "Kids and families",
+    intro: "School help, childcare, and support for parents and grandparents.",
+  },
+  health: {
+    title: "Free clinics in Flagstaff, AZ: medical, dental, mental health",
+    desc: "Free and sliding scale clinics in Flagstaff, Arizona. Medical, dental, mental health, and recovery help. No insurance required.",
+    h1: "Health",
+    intro: "Free and low-cost clinics, dental, mental health, and recovery.",
+  },
+  talk: {
+    title: "Crisis lines in Flagstaff, AZ: someone to talk to, 24/7",
+    desc: "Crisis lines and counseling in Flagstaff, Arizona. 988 Suicide and Crisis Lifeline, Crisis Text Line, domestic violence and veterans support.",
+    h1: "Someone to talk to",
+    intro: "Counseling and crisis lines. Many are open all day and night.",
+  },
+};
+const m = META[category];
+
+// One LocalBusiness node per resource: this is the GEO payload.
+const schema = resources.map((r) => {
+  const node: Record<string, unknown> = {
+    "@type": "LocalBusiness",
+    name: r.data.title,
+    description: r.data.description,
+    areaServed: "Flagstaff, Arizona",
+  };
+  if (r.data.phone && r.data.phone !== "211" && r.data.phone !== "988")
+    node.telephone = r.data.phone;
+  if (r.data.address)
+    node.address = { "@type": "PostalAddress", streetAddress: r.data.address, addressLocality: "Flagstaff", addressRegion: "AZ" };
+  if (r.data.website) node.url = r.data.website;
+  return node;
+});
+schema.push({
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${site}/` },
+    { "@type": "ListItem", position: 2, name: m.h1, item: `${site}/${category}/` },
+  ],
+} as any);
+---
+<Layout title={m.title} description={m.desc} schema={schema}>
+  <Header />
+  <CrisisBar />
+
+  <div class="w">
+    <a href="/" class="back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      What do you need?
+    </a>
+    <h1 style="margin-top:6px">{m.h1}</h1>
+    <p class="sec-intro">{m.intro}</p>
+  </div>
+
+  <section style="padding-top:4px">
+    <div class="w">
+      {resources.map((r) => <ResourceCard {...r.data} />)}
+
+      <div class="cta-box">
+        <p><strong>Still stuck?</strong> Call 211 and a real person will help you find the right door.</p>
+        <a href="tel:211" class="btn btn-call">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          Dial 2-1-1
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-in">
+      Checked often so you can trust what you find.<br />
+      A <a href="https://hopeforamericans.net" target="_blank" rel="noopener">Hope for Americans</a> project.
+    </div>
+  </footer>
+
+  <TabBar />
+</Layout>
