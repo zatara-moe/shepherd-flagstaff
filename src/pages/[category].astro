@@ -22,10 +22,10 @@ const resources = (await getCollection("resources"))
 // Per-title SEO copy tuned to real search intent.
 const META: Record<string, { title: string; desc: string; h1: string; intro: string }> = {
   food: {
-    title: "Free food in Flagstaff, AZ: food banks and free meals",
-    desc: "Free food in Flagstaff, Arizona. Food banks, hot meals, sack lunches, and help buying groceries. Walk in or call. No paperwork.",
+    title: "Free food in Flagstaff, AZ: food banks and meals",
+    desc: "Food banks, hot meals, sack lunches, and help buying groceries in Flagstaff, Arizona. No cost, no paperwork. Walk in or call.",
     h1: "Food",
-    intro: "Free meals, food boxes, and help buying groceries in Flagstaff.",
+    intro: "Meals, food boxes, and help buying groceries in Flagstaff, at no cost.",
   },
   shelter: {
     title: "Emergency shelter in Flagstaff, AZ: a safe place tonight",
@@ -47,9 +47,9 @@ const META: Record<string, { title: string; desc: string; h1: string; intro: str
   },
   health: {
     title: "Free clinics in Flagstaff, AZ: medical, dental, mental health",
-    desc: "Free and sliding scale clinics in Flagstaff, Arizona. Medical, dental, mental health, and recovery help. No insurance required.",
+    desc: "Sliding scale and no-cost clinics in Flagstaff, Arizona. Medical, dental, mental health, and recovery help. No insurance required.",
     h1: "Health",
-    intro: "Free and low-cost clinics, dental, mental health, and recovery.",
+    intro: "Sliding-scale and low-cost clinics, dental, mental health, and recovery.",
   },
   talk: {
     title: "Crisis lines in Flagstaff, AZ: someone to talk to, 24/7",
@@ -59,9 +59,9 @@ const META: Record<string, { title: string; desc: string; h1: string; intro: str
   },
   work: {
     title: "Free legal aid and job help in Flagstaff, AZ",
-    desc: "Free legal aid and job search help in Flagstaff, Arizona. DNA-People's Legal Services, ARIZONA@WORK, and workforce programs for Coconino County, including tribal members.",
+    desc: "DNA-People's Legal Services, ARIZONA@WORK, and workforce programs for Coconino County, including tribal members. No cost to you.",
     h1: "Work and legal help",
-    intro: "Free legal aid, job search help, and workforce training.",
+    intro: "Legal aid, job search help, and workforce training, at no charge.",
   },
   elders: {
     title: "Senior services in Flagstaff, AZ: caregiving and Medicare help",
