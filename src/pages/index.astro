@@ -10,6 +10,28 @@ const countFor = (id: string) => all.filter((r) => r.data.category === id).lengt
 
 const site = "https://shepherdflagstaff.com";
 
+// Single source of truth for the homepage FAQ: this list builds both the
+// visible accordion on the page and the FAQPage schema below, so the two
+// can never drift apart. Google requires FAQ rich results to match visible
+// page text, and it gives AI answer engines real text to extract, not just
+// JSON-LD.
+const FAQS = [
+  { q: "Where can I get free food in Flagstaff, Arizona?",
+    a: "Hot dinner is served every day at the Flagstaff Family Food Center, with sack lunches and emergency food boxes. No paperwork. Call (928) 526-2211." },
+  { q: "Is there an emergency shelter in Flagstaff?",
+    a: "Yes. Flagstaff Shelter Services runs the largest emergency shelter in Northern Arizona. Walk in, no reservation needed. Call (928) 225-2533." },
+  { q: "Where can I get help paying rent in Flagstaff?",
+    a: "Coconino County Community Services and St. Vincent de Paul offer rent, utility, and emergency help. Call (928) 679-7425 or dial 211." },
+  { q: "Are there free clinics in Flagstaff, Arizona?",
+    a: "Yes. North Country HealthCare offers sliding scale medical, dental, and mental health care. You pay what you can. Call (928) 213-4914." },
+  { q: "What crisis lines are available in Flagstaff?",
+    a: "Call 988 for the Suicide and Crisis Lifeline. Text 741741 for the Crisis Text Line. Call (800) 799-7233 for domestic violence support. Dial 211 for general help in English or Spanish." },
+  { q: "Is there free legal help in Flagstaff, Arizona?",
+    a: "Yes. DNA-People's Legal Services offers free civil legal aid in Flagstaff, including for Navajo and Hopi tribal members. Call (928) 774-0653." },
+  { q: "Is there help for seniors in Flagstaff?",
+    a: "Yes. NACOG Area Agency on Aging offers Meals on Wheels, case management, caregiver support, and Medicare counseling for people 60 and older or living with a disability. Call (877) 521-3500." },
+];
+
 // FAQ + WebSite + Organization schema for the homepage.
 const schema = [
   {
@@ -35,18 +57,11 @@ const schema = [
   },
   {
     "@type": "FAQPage",
-    mainEntity: [
-      { "@type": "Question", name: "Where can I get free food in Flagstaff, Arizona?",
-        acceptedAnswer: { "@type": "Answer", text: "Hot dinner is served every day at the Flagstaff Family Food Center, with sack lunches and emergency food boxes. No paperwork. Call (928) 526-2211." } },
-      { "@type": "Question", name: "Is there an emergency shelter in Flagstaff?",
-        acceptedAnswer: { "@type": "Answer", text: "Yes. Flagstaff Shelter Services runs the largest emergency shelter in Northern Arizona. Walk in, no reservation needed. Call (928) 225-2533." } },
-      { "@type": "Question", name: "Where can I get help paying rent in Flagstaff?",
-        acceptedAnswer: { "@type": "Answer", text: "Coconino County Community Services and St. Vincent de Paul offer rent, utility, and emergency help. Call (928) 679-7425 or dial 211." } },
-      { "@type": "Question", name: "Are there free clinics in Flagstaff, Arizona?",
-        acceptedAnswer: { "@type": "Answer", text: "Yes. North Country HealthCare offers sliding scale medical, dental, and mental health care. You pay what you can. Call (928) 213-4914." } },
-      { "@type": "Question", name: "What crisis lines are available in Flagstaff?",
-        acceptedAnswer: { "@type": "Answer", text: "Call 988 for the Suicide and Crisis Lifeline. Text 741741 for the Crisis Text Line. Call (800) 799-7233 for domestic violence support. Dial 211 for general help in English or Spanish." } },
-    ],
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
   },
 ];
 ---
@@ -108,6 +123,21 @@ const schema = [
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
           Dial 2-1-1
         </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <h2>Common questions</h2>
+      <p class="sec-intro">The short answer to what people ask us most.</p>
+      <div class="faq">
+        {FAQS.map((f) => (
+          <details class="faq-item">
+            <summary class="faq-q">{f.q}</summary>
+            <p class="faq-a">{f.a}</p>
+          </details>
+        ))}
       </div>
     </div>
   </section>

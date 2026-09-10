@@ -44,6 +44,20 @@ export const CATEGORIES = [
     color: "rose",
     icon: `<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/>`,
   },
+  {
+    id: "work",
+    name: "Work and legal help",
+    sub: "Job search, free legal aid, workforce services",
+    color: "indigo",
+    icon: `<path d="M4 8h16v11H4zM9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 13h16"/>`,
+  },
+  {
+    id: "elders",
+    name: "Older adults and disability",
+    sub: "Senior services, caregiving, Medicare help",
+    color: "brown",
+    icon: `<path d="M9 21v-7a3 3 0 0 1 3-3 3 3 0 0 1 3 3M9 14h6M12 11V3"/>`,
+  },
 ] as const;
 
 export type CategoryId = (typeof CATEGORIES)[number]["id"];

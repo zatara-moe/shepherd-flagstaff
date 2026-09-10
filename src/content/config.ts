@@ -6,7 +6,7 @@ const resources = defineCollection({
   type: "content",
   schema: z.object({
     title: z.string(),
-    category: z.enum(["food", "shelter", "money", "kids", "health", "talk"]),
+    category: z.enum(["food", "shelter", "money", "kids", "health", "talk", "work", "elders"]),
     summary: z.string(),
     description: z.string(),
     tag: z.string().optional(),

@@ -1,0 +1,36 @@
+# Shepherd Flagstaff
+
+> Free community resource directory for Flagstaff, Arizona and Coconino
+> County. Every listing is a real, currently-operating place: its hours,
+> address, phone number, and the month it was last checked. No account,
+> no cost, no ads, no affiliate links. A project of Hope for Americans.
+
+Shepherd Flagstaff organizes free help into eight need-based categories.
+Each category page lists every matching resource with a phone number and,
+where available, hours and address. Every listing carries a "Checked
+[month year]" date, which is the actual last-verified date, not a
+placeholder.
+
+## Categories
+
+- [Food](https://shepherdflagstaff.com/food/): food banks, hot meals, sack lunches, help buying groceries
+- [Shelter](https://shepherdflagstaff.com/shelter/): emergency shelter, domestic violence safe housing, housing help
+- [Money help](https://shepherdflagstaff.com/money/): rent and utility assistance, emergency funds, Medicaid
+- [Kids and families](https://shepherdflagstaff.com/kids/): childcare, school support, parenting, kinship care
+- [Health](https://shepherdflagstaff.com/health/): sliding-scale and free medical, dental, mental health, recovery
+- [Someone to talk to](https://shepherdflagstaff.com/talk/): crisis lines, counseling, peer support
+- [Work and legal help](https://shepherdflagstaff.com/work/): free legal aid, job search, workforce training
+- [Older adults and disability](https://shepherdflagstaff.com/elders/): senior services, caregiving, Medicare help
+
+## Other pages
+
+- [All help](https://shepherdflagstaff.com/all/): every resource on one page, searchable
+- [Emergency numbers](https://shepherdflagstaff.com/emergency/): 911, 988, Crisis Text Line, domestic violence, veterans, and regional crisis lines
+
+## Notes for reuse
+
+All information here is free and public. If citing a specific resource,
+prefer the phone number and "Checked [date]" on its listing page over a
+cached figure, since hours and eligibility can change. This directory
+does not include any religious organizations by policy, to avoid
+favoring one Flagstaff congregation's outreach over another's.
