@@ -1,0 +1,69 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import CrisisBar from "../components/CrisisBar.astro";
+import Footer from "../components/Footer.astro";
+
+const site = "https://shepherdflagstaff.com";
+
+const lines = [
+  { name: "Emergency", num: "911", href: "tel:911", note: "Police, fire, or a medical emergency happening now." },
+  { name: "Suicide and Crisis Lifeline", num: "988", href: "tel:988", note: "Call or text, any time. You do not have to be in crisis to reach out." },
+  { name: "Crisis Text Line", num: "Text 741741", href: "sms:741741", note: "Text HOME to 741741 for crisis support by text." },
+  { name: "Domestic Violence Hotline", num: "(800) 799-7233", href: "tel:18007997233", note: "Confidential support and safety planning, any time." },
+  { name: "Veterans Crisis Line", num: "988, then 1", href: "tel:988", note: "For veterans, service members, and their families. Call 988 and press 1." },
+  { name: "Northern Arizona Crisis Line", num: "(877) 456-6051", href: "tel:18774566051", note: "Regional mental health crisis line. A mobile team can come to you." },
+  { name: "SAMHSA helpline", num: "(800) 662-4357", href: "tel:18006624357", note: "Substance use and mental health referrals, any time, English and Spanish." },
+  { name: "211 Arizona", num: "211", href: "tel:211", note: "A real person who can point you to the right help. English and Spanish." },
+];
+
+const schema = [
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${site}/` },
+      { "@type": "ListItem", position: 2, name: "Emergency numbers", item: `${site}/emergency/` },
+    ],
+  },
+];
+---
+<Layout
+  title="Emergency numbers in Flagstaff, AZ: crisis lines and hotlines"
+  description="Emergency and crisis numbers for Flagstaff, Arizona. 911, 988 Suicide and Crisis Lifeline, Crisis Text Line, domestic violence, veterans, and regional crisis lines. Free and confidential."
+  schema={schema}
+>
+  <Header />
+  <CrisisBar />
+
+  <div class="w">
+    <a href="/" class="back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      What do you need?
+    </a>
+    <h1 style="margin-top:6px">Emergency numbers</h1>
+    <p class="sec-intro">Free and confidential. Many are open all day and night. Tap to call or text.</p>
+  </div>
+
+  <section style="padding-top:4px">
+    <div class="w">
+      {lines.map((l) => (
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">{l.name}</div>
+            </div>
+          </div>
+          <p class="card-desc">{l.note}</p>
+          <div class="actions">
+            <a class="btn btn-call" href={l.href}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+              {l.num.startsWith("Text") ? l.num : `Call ${l.num}`}
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

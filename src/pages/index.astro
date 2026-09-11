@@ -1,0 +1,166 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import CrisisBar from "../components/CrisisBar.astro";
+import Footer from "../components/Footer.astro";import { CATEGORIES } from "../categories";
+
+const all = await getCollection("resources");
+const countFor = (id: string) => all.filter((r) => r.data.category === id).length;
+
+const site = "https://shepherdflagstaff.com";
+
+// Single source of truth for the homepage FAQ: this list builds both the
+// visible accordion on the page and the FAQPage schema below, so the two
+// can never drift apart. Google requires FAQ rich results to match visible
+// page text, and it gives AI answer engines real text to extract, not just
+// JSON-LD.
+const FAQS = [
+  { q: "Where can I get free food in Flagstaff, Arizona?",
+    a: "Hot dinner is served every day at the Flagstaff Family Food Center, with sack lunches and emergency food boxes. No paperwork. Call (928) 526-2211." },
+  { q: "Is there an emergency shelter in Flagstaff?",
+    a: "Yes. Flagstaff Shelter Services runs the largest emergency shelter in Northern Arizona. Walk in, no reservation needed. Call (928) 225-2533." },
+  { q: "Where can I get help paying rent in Flagstaff?",
+    a: "Coconino County Community Services and St. Vincent de Paul offer rent, utility, and emergency help. Call (928) 679-7425 or dial 211." },
+  { q: "Are there free clinics in Flagstaff, Arizona?",
+    a: "Yes. North Country HealthCare offers sliding scale medical, dental, and mental health care. You pay what you can. Call (928) 213-4914." },
+  { q: "What crisis lines are available in Flagstaff?",
+    a: "Call 988 for the Suicide and Crisis Lifeline. Text 741741 for the Crisis Text Line. Call (800) 799-7233 for domestic violence support. Dial 211 for general help in English or Spanish." },
+  { q: "Is there free legal help in Flagstaff, Arizona?",
+    a: "Yes. DNA-People's Legal Services offers free civil legal aid in Flagstaff, including for Navajo and Hopi tribal members. Call (928) 774-0653." },
+  { q: "Is there help for seniors in Flagstaff?",
+    a: "Yes. NACOG Area Agency on Aging offers Meals on Wheels, case management, caregiver support, and Medicare counseling for people 60 and older or living with a disability. Call (877) 521-3500." },
+];
+
+// FAQ + WebSite + Organization schema for the homepage.
+const schema = [
+  {
+    "@type": "WebSite",
+    "@id": `${site}/#website`,
+    url: `${site}/`,
+    name: "Shepherd Flagstaff",
+    description:
+      "Free community resource directory for Flagstaff, Arizona and Coconino County. Emergency shelter, food, free clinics, rent and utility help, and crisis lines.",
+    publisher: { "@id": `${site}/#org` },
+    inLanguage: "en-US",
+  },
+  {
+    "@type": "Organization",
+    "@id": `${site}/#org`,
+    name: "Hope for Americans",
+    url: "https://hopeforamericans.net",
+    areaServed: {
+      "@type": "City",
+      name: "Flagstaff",
+      containedInPlace: { "@type": "AdministrativeArea", name: "Coconino County, Arizona, USA" },
+    },
+  },
+  {
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+---
+<Layout
+  title="Free help in Flagstaff, AZ: food, shelter, rent help, health"
+  description="Community help in Flagstaff, Arizona and Coconino County, at no cost: emergency shelter, food banks, free clinics, rent and utility help, and crisis lines. Pick what you need and call."
+  schema={schema}
+>
+  <Header />
+  <CrisisBar />
+
+  <div class="sr-only">
+    <h2>About Shepherd Flagstaff</h2>
+    <p>Shepherd Flagstaff is a free community resource directory for Flagstaff, Arizona and Coconino County. It lists emergency shelter, food banks, free clinics, rent and utility bill assistance, crisis lines, and family services. Every listing is open to anyone, at no cost. This site is a project of Hope for Americans.</p>
+    <p>Emergency numbers: call 911 for emergencies, call 988 for the Suicide and Crisis Lifeline, text 741741 for the Crisis Text Line, call 211 for community resource referrals in English or Spanish.</p>
+  </div>
+
+  <div class="hero">
+    <div class="w">
+      <span class="kicker">Flagstaff, Arizona</span>
+      <h1>What do you need?</h1>
+      <p class="lead">Pick one. You will get a real place, its hours, and a number to call.</p>
+      <div class="hero-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="heroFilter" placeholder="Type what you need, like food or rent" aria-label="Filter help categories" />
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="w">
+      <div class="cat-list">
+        {CATEGORIES.map((c) => (
+          <a href={`/${c.id}/`} class="cat-item" data-keywords={`${c.name} ${c.sub}`.toLowerCase()}>
+            <span class={`cat-icon cat-${c.color}${c.id === "money" ? " cat-icon-money" : ""}`}>
+              {c.id === "money" ? "$" : (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={c.icon} />
+              )}
+            </span>
+            <div class="cat-text">
+              <div class="cat-name">{c.name}</div>
+              <div class="cat-sub">{c.sub} <span class="cat-count">&middot; {countFor(c.id)} places</span></div>
+            </div>
+            <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </a>
+        ))}
+      </div>
+      <div class="no-results" id="noResults">
+        No match here. <a href="/all/">See all help</a> or <a href="tel:211">call 211</a>.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <div class="cta-box">
+        <p><strong>Not sure which one fits?</strong> Call 211. A real person will listen and point you to the right place.</p>
+        <a href="tel:211" class="btn btn-call">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          Dial 2-1-1
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <h2>Common questions</h2>
+      <p class="sec-intro">The short answer to what people ask us most.</p>
+      <div class="faq">
+        {FAQS.map((f) => (
+          <details class="faq-item">
+            <summary class="faq-q">{f.q}</summary>
+            <p class="faq-a">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+
+  <script is:inline>
+    (function () {
+      var input = document.getElementById("heroFilter");
+      var items = document.querySelectorAll(".cat-item");
+      var noResults = document.getElementById("noResults");
+      if (!input) return;
+      input.addEventListener("input", function () {
+        var q = this.value.toLowerCase().trim();
+        var visible = 0;
+        items.forEach(function (el) {
+          var hay = el.getAttribute("data-keywords") || "";
+          var match = !q || hay.indexOf(q) > -1;
+          el.classList.toggle("hidden", !match);
+          if (match) visible++;
+        });
+        noResults.style.display = visible ? "none" : "block";
+      });
+    })();
+  </script>
+</Layout>

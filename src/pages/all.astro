@@ -1,0 +1,76 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import CrisisBar from "../components/CrisisBar.astro";
+import Footer from "../components/Footer.astro";
+import ResourceCard from "../components/ResourceCard.astro";
+import { CATEGORIES } from "../categories";
+
+const all = await getCollection("resources");
+const grouped = CATEGORIES.map((c) => ({
+  cat: c,
+  items: all.filter((r) => r.data.category === c.id).sort((a, b) => a.data.order - b.data.order),
+}));
+---
+<Layout
+  title="All free help in Flagstaff, AZ"
+  description="Every free resource in Flagstaff, Arizona in one list. Food, shelter, rent help, health, family support, and crisis lines. Each with hours and a number to call."
+>
+  <Header />
+  <CrisisBar />
+
+  <div class="w">
+    <a href="/" class="back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      What do you need?
+    </a>
+    <h1 style="margin-top:6px">All help in Flagstaff</h1>
+    <p class="sec-intro">Everything in one place. Jump to what you need.</p>
+    <div class="hero-search" style="margin-top:14px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" id="allFilter" placeholder="Search all help" aria-label="Search all resources" />
+    </div>
+  </div>
+
+  {grouped.map(({ cat, items }) => (
+    <section class="cat-block" data-cat={cat.id} style="padding-top:10px">
+      <div class="w">
+        <h2 id={cat.id}>{cat.name}</h2>
+        {items.map((r) => (
+          <div class="res-row" data-search={`${r.data.title} ${r.data.summary} ${r.data.description} ${cat.name}`.toLowerCase()}>
+            <ResourceCard {...r.data} />
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <div class="no-results" id="noResults">No match found. <a href="tel:211">Call 211</a> for help.</div>
+
+  <Footer />
+
+  <script is:inline>
+    (function () {
+      var input = document.getElementById("allFilter");
+      var rows = document.querySelectorAll(".res-row");
+      var blocks = document.querySelectorAll(".cat-block");
+      var noResults = document.getElementById("noResults");
+      if (!input) return;
+      input.addEventListener("input", function () {
+        var q = this.value.toLowerCase().trim();
+        var total = 0;
+        rows.forEach(function (row) {
+          var match = !q || (row.getAttribute("data-search") || "").indexOf(q) > -1;
+          row.style.display = match ? "" : "none";
+          if (match) total++;
+        });
+        blocks.forEach(function (b) {
+          var any = b.querySelectorAll('.res-row:not([style*="none"])').length;
+          b.style.display = any ? "" : "none";
+        });
+        noResults.style.display = total ? "none" : "block";
+      });
+    })();
+  </script>
+</Layout>
