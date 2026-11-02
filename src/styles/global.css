@@ -465,3 +465,55 @@ h2 { font-family: var(--display); font-size: var(--fs-2xl); font-weight: 500;
 }
 .alert-when { font-size: var(--fs-sm); margin-top: 1px; }
 .alert-links { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 4px; }
+
+/* =================================================================
+   v3.2 neurodivergent-friendly pass
+   ================================================================= */
+/* Anything you scan or tap uses the plain sans font. The serif stays
+   for page headings and the wordmark only, where it sets the tone. */
+.cat-name, .tile-name, .card-title, .faq-q, .notice-title, .result-t { font-family: var(--body); letter-spacing: 0; }
+.cat-name, .tile-name { font-weight: 700; }
+.card-title { font-weight: 700; font-size: var(--fs-lg); line-height: 1.25; }
+.card-title-main { font-family: var(--display); font-weight: 500; font-size: var(--fs-2xl); }
+.faq-q { font-weight: 600; }
+
+/* No all-caps, no wide letter-spacing: both are harder to read. */
+.kicker, .group-h, .menu-h, .foot-h, .result-k, .fact-k, .tag {
+  text-transform: none; letter-spacing: 0.2px; }
+.kicker, .group-h { font-size: var(--fs-sm); font-weight: 700; }
+.tag { font-size: var(--fs-xs); }
+
+/* Button outlines meet the 3:1 contrast rule for controls. */
+:root { --border-s: #8c7a4c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --border-s: #8a8166; } }
+:root[data-theme="dark"] { --border-s: #8a8166; }
+
+/* Night mode: soften the bright need-icon circles so they don't glare. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cat-icon { background: var(--sand) !important; color: var(--honey-dk) !important; }
+}
+:root[data-theme="dark"] .cat-icon { background: var(--sand) !important; color: var(--honey-dk) !important; }
+
+/* Easy reading: Atkinson Hyperlegible (made for legibility), more room
+   between letters, words and lines, and left-aligned everything. */
+:root[data-read="easy"] { --display: "Atkinson Hyperlegible", "DM Sans", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "DM Sans", system-ui, sans-serif; }
+:root[data-read="easy"] body { letter-spacing: 0.04em; word-spacing: 0.12em; line-height: 1.75; }
+:root[data-read="easy"] .cta-box, :root[data-read="easy"] .foot-in { text-align: left; }
+:root[data-read="easy"] .foot-links, :root[data-read="easy"] .foot-family-links { justify-content: flex-start; }
+:root[data-read="easy"] h1, :root[data-read="easy"] h2 { font-weight: 700; letter-spacing: 0; }
+
+.menu-toggle { display: flex; flex-direction: column; align-items: flex-start; width: 100%; min-height: 48px;
+  padding: 8px 12px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; text-align: left;
+  font: 600 var(--fs-base)/1.3 var(--body); color: var(--ink); }
+.menu-toggle:hover { background: var(--hover); }
+.menu-toggle-sub { font-size: var(--fs-sm); font-weight: 500; color: var(--ink3); }
+.menu-toggle[aria-pressed="true"] { background: var(--sage-bg); }
+.menu-toggle[aria-pressed="true"] span:first-child::after { content: " \2713 On"; color: var(--sage-dk); }
+
+.share-btn { width: 100%; margin: 0 0 22px; cursor: pointer; background: var(--paper); }
+/* Easy reading keeps the header and crisis bar compact so nothing spills off a phone. */
+:root[data-read="easy"] .top, :root[data-read="easy"] .crisis { letter-spacing: 0; word-spacing: 0; }
+:root[data-read="easy"] .wm { font-size: var(--fs-base); }
+:root[data-read="easy"] .crisis-in { gap: 4px; }
+:root[data-read="easy"] .crisis-in a { padding: 4px 5px; }

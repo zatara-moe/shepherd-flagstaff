@@ -9,7 +9,7 @@ import Back from "../components/Back.astro";
 import { CATEGORIES, categoryById } from "../categories";
 import { NEEDS } from "../data/needs";
 import { FAMILY_FOR } from "../data/family";
-import { placesFor, placeSchema, breadcrumb, faqSchema, SITE } from "../lib/site";
+import { placesFor, placeSchema, breadcrumb, faqSchema, verifiedLabel, verifiedDate, SITE } from "../lib/site";
 
 export async function getStaticPaths() {
   return CATEGORIES.map((c) => ({ params: { category: c.id } }));
@@ -29,12 +29,15 @@ const schema = [
   faqSchema(m.faqs),
 ];
 const related = FAMILY_FOR[category] ?? [];
+// The page is as fresh as its most recently checked place.
+const newest = places.map((p) => p.data.verified).sort().at(-1) ?? "";
+schema.push({ "@type": "WebPage", url: `${SITE}/${category}/`, name: m.title, dateModified: verifiedDate(newest) } as any);
 ---
 <Layout title={m.title} description={m.desc} schema={schema}>
   <div class="w">
     <Back />
     <h1 style="margin-top:6px">{m.h1}</h1>
-    <p class="sec-intro">{m.intro} {places.length} places, checked by hand.</p>
+    <p class="sec-intro">{m.intro} {places.length} places, checked by hand. Last checked {verifiedLabel(newest)}.</p>
     {m.tips && (
       <ul class="bullets" style="margin-bottom:18px">
         {m.tips.map((t) => <li>{t}</li>)}

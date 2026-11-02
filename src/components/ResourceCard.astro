@@ -1,8 +1,8 @@
 ---
 import { verifiedLabel, directionsUrl, placeUrl, type Place } from "../lib/site";
-export interface Props { place: Place; showMore?: boolean; main?: boolean }
-const { place, showMore = true, main = false } = Astro.props;
-const H = main ? "h1" : "h3";
+export interface Props { place: Place; showMore?: boolean; main?: boolean; level?: 2 | 3 }
+const { place, showMore = true, main = false, level = 2 } = Astro.props;
+const H = main ? "h1" : level === 3 ? "h3" : "h2";
 const { title, summary, description, tag, phone, phoneRaw, sms, hours, address, website, verified, open, open247 } = place.data;
 const openData = open247 ? "247" : open ? JSON.stringify(open) : "";
 ---
@@ -51,13 +51,13 @@ const openData = open247 ? "247" : open ? JSON.stringify(open) : "";
     {address && (
       <a class="btn btn-ghost" href={directionsUrl(address)} target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>
-        Directions
+        Directions<span class="sr-only"> (opens maps)</span>
       </a>
     )}
     {website && (
       <a class="btn btn-ghost" href={website} target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
-        Website
+        Website<span class="sr-only"> (opens in a new tab)</span>
       </a>
     )}
   </div>

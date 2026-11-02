@@ -30,6 +30,12 @@ import { CATEGORIES, GROUPS } from "../categories";
             <a href="/kids-corner/">Free games for kids</a>
             <a href="/free/">Free things to do</a>
           </div>
+          <div class="menu-group">
+            <div class="menu-h">How it looks</div>
+            <button type="button" class="menu-toggle" data-easyread aria-pressed="false">
+              <span>Easy reading</span><span class="menu-toggle-sub">Clearer letters, more space</span>
+            </button>
+          </div>
           {GROUPS.map((g) => (
             <div class="menu-group">
               <div class="menu-h">{g.name}</div>

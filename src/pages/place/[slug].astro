@@ -18,7 +18,8 @@ const main = categoryById(d.category)!;
 const needs = needsOf(place).map((n) => categoryById(n)!).filter(Boolean);
 const nearby = placesFor(all, d.category).filter((p) => p.slug !== place.slug).slice(0, 4);
 
-const title = `${d.title}, Flagstaff AZ: ${d.summary}`;
+// Short enough for search results: the place, then the town.
+const title = `${d.title} in Flagstaff, AZ`.length <= 60 ? `${d.title} in Flagstaff, AZ` : `${d.title}, Flagstaff`;
 const desc = `${d.description}${d.phone ? ` Call ${d.phone}.` : ""}${d.address ? ` ${d.address}.` : ""}`.slice(0, 300);
 const schema = [
   { ...placeSchema(place) },
@@ -42,6 +43,20 @@ const schema = [
         <div class="fact"><div class="fact-k">Checked</div><div class="fact-v">{verifiedLabel(d.verified)}. Hours change, so call ahead if you can. If this number doesn't work, dial 211.</div></div>
       </div>
 
+      <button type="button" class="btn btn-ghost share-btn" data-share={`${SITE}${placeUrl(place)}`} data-title={d.title}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8h16v-8M12 3v13M7 8l5-5 5 5"/></svg>
+        <span data-share-label>Send this to someone</span>
+      </button>
+      <script is:inline>
+        document.querySelectorAll("[data-share]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var url = b.getAttribute("data-share"), t = b.getAttribute("data-title"), lbl = b.querySelector("[data-share-label]");
+            if (navigator.share) { navigator.share({ title: t, url: url }).catch(function () {}); return; }
+            if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { lbl.textContent = "Link copied"; });
+          });
+        });
+      </script>
+
       <h2 style="font-size:var(--fs-lg)">Listed under</h2>
       <div class="chips" style="margin-bottom:22px">
         {needs.map((n) => <a class="chip" href={`/${n.id}/`}>{n.name}</a>)}
@@ -50,7 +65,7 @@ const schema = [
       {nearby.length > 0 && (
         <>
           <h2>More {main.name.toLowerCase()} help</h2>
-          {nearby.map((p) => <ResourceCard place={p} />)}
+          {nearby.map((p) => <ResourceCard place={p} level={3} />)}
         </>
       )}
       <CallBox />

@@ -1,3 +1,25 @@
+# Shepherd Flagstaff is free public information. Search engines and AI
+# assistants are welcome to read and cite it, so people can find help.
 User-agent: *
 Allow: /
+Disallow: /offline/
+
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://shepherdflagstaff.com/sitemap-index.xml
+# Plain-text summary for AI assistants: https://shepherdflagstaff.com/llms.txt

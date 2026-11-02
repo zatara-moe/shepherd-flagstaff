@@ -17,19 +17,27 @@ export interface Props {
   fullNotice?: boolean;
   /** Reading pages stay a comfortable width on laptops. */
   narrow?: boolean;
+  /** Keep this page out of search results (offline, 404). */
+  noindex?: boolean;
 }
 
-const { title, description, schema = [], fullNotice = false, narrow = false } = Astro.props;
+const { title, description, schema = [], fullNotice = false, narrow = false, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE).toString();
 const ogImage = `${SITE}/og-image.png`;
-const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+// Search engines show about 60 characters. Add the site name only when it fits.
+const withBrand = `${title} | ${SITE_NAME}`;
+const fullTitle = title.includes(SITE_NAME) || withBrand.length > 60 ? title : withBrand;
+// Descriptions: about 155 characters, cut at a word, never mid-number.
+const desc = description.length <= 158 ? description : description.slice(0, 155).replace(/[\s,;:.(]+\S*$/, "") + "...";
 
 // Every page says who publishes it, so answer engines can attribute it.
 const graph = [
   { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: SITE_NAME, inLanguage: "en-US",
-    publisher: { "@id": `${SITE}/#publisher` } },
+    publisher: { "@id": `${SITE}/#publisher` },
+    potentialAction: { "@type": "SearchAction", target: `${SITE}/?q={search_term_string}`, "query-input": "required name=search_term_string" } },
   { "@type": "Organization", "@id": `${SITE}/#publisher`, name: "Hope for Americans", url: "https://hopeforamericans.net",
-    description: "A group of free websites built in Flagstaff, Arizona." },
+    description: "A group of free websites built in Flagstaff, Arizona.", logo: `${SITE}/icon-512.png`,
+    sameAs: ["https://www.digitallutheranchurch.com", "https://mamashepherd.com", "https://freeconstitution.org", "https://freescripture.org", "https://ilovemoe.com"] },
   ...schema,
 ];
 ---
@@ -44,6 +52,7 @@ const graph = [
       try {
         var t = localStorage.getItem("sf-theme"); if (t) document.documentElement.setAttribute("data-theme", t);
         var s = localStorage.getItem("sf-text"); if (s) document.documentElement.setAttribute("data-text", s);
+        if (localStorage.getItem("sf-read") === "easy") document.documentElement.setAttribute("data-read", "easy");
       } catch (e) {}
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -67,14 +76,15 @@ const graph = [
 
     <SEO
       title={fullTitle}
-      description={description}
+      description={desc}
+      noindex={noindex}
       canonical={canonical}
       openGraph={{
         basic: { url: canonical, type: "website", title: fullTitle, image: ogImage },
-        optional: { siteName: SITE_NAME, locale: "en_US", description },
+        optional: { siteName: SITE_NAME, locale: "en_US", description: desc },
         image: { width: 1200, height: 630, alt: "Shepherd Flagstaff, free help in Flagstaff, Arizona" },
       }}
-      twitter={{ card: "summary_large_image", title: fullTitle, description, image: ogImage }}
+      twitter={{ card: "summary_large_image", title: fullTitle, description: desc, image: ogImage }}
     />
 
     <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph })} />
@@ -103,6 +113,25 @@ const graph = [
             var next = sizes[(sizes.indexOf(cur) + 1) % sizes.length];
             next ? root.setAttribute("data-text", next) : root.removeAttribute("data-text");
             save("sf-text", next);
+          });
+        });
+
+        // Easy reading: a font made for legibility (Atkinson Hyperlegible) with
+        // more space between letters, words and lines. Loaded only when chosen.
+        function easyFont() {
+          if (document.getElementById("easyFont")) return;
+          var l = document.createElement("link"); l.id = "easyFont"; l.rel = "stylesheet";
+          l.href = "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap";
+          document.head.appendChild(l);
+        }
+        if (root.getAttribute("data-read") === "easy") easyFont();
+        document.querySelectorAll("[data-easyread]").forEach(function (b) {
+          b.setAttribute("aria-pressed", root.getAttribute("data-read") === "easy" ? "true" : "false");
+          b.addEventListener("click", function () {
+            var on = root.getAttribute("data-read") !== "easy";
+            on ? (root.setAttribute("data-read", "easy"), easyFont()) : root.removeAttribute("data-read");
+            save("sf-read", on ? "easy" : "");
+            document.querySelectorAll("[data-easyread]").forEach(function (x) { x.setAttribute("aria-pressed", on ? "true" : "false"); });
           });
         });
 

@@ -56,7 +56,7 @@ const items = [
     var input = document.getElementById(id), out = document.getElementById(id + "-results");
     var data = []; try { data = JSON.parse(document.getElementById(id + "-index").textContent); } catch (e) {}
     function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-    input.addEventListener("input", function () {
+    function run() {
       var q = input.value.toLowerCase().trim();
       if (q.length < 2) { out.className = "results"; out.innerHTML = ""; return; }
       var words = q.split(/\s+/);
@@ -64,10 +64,13 @@ const items = [
         var score = 0;
         words.forEach(function (w) {
           var stem = w.length > 4 ? w.slice(0, 4) : w;
-          if (d.t.toLowerCase().indexOf(w) > -1) score += 4;
-          else if (d.x.indexOf(w) > -1) score += 3;
-          else if ((" " + d.x).indexOf(" " + stem) > -1) score += 2; // word start only: "dent" finds dental, not student
-          else if (d.y.indexOf(w) > -1) score += 1;
+          // Match at the start of a word only, so "rent" finds renters
+          // but not parent, and "dent" finds dental but not student.
+          var t = " " + d.t.toLowerCase().replace(/[^a-z0-9 ]/g, " "), x = " " + d.x.replace(/[^a-z0-9 ]/g, " "), y = " " + d.y;
+          if (t.indexOf(" " + w) > -1) score += 4;
+          else if (x.indexOf(" " + w) > -1) score += 3;
+          else if (x.indexOf(" " + stem) > -1) score += 2;
+          else if (y.indexOf(" " + w) > -1) score += 1;
           else score -= 10;
         });
         if (d.k === "Need" || d.k === "Safety") score += 1;
@@ -77,6 +80,9 @@ const items = [
         ? hits.map(function (h) { return '<a class="result" href="' + h.d.u + '"><div class="result-k">' + h.d.k + '</div><div class="result-t">' + esc(h.d.t) + '</div><div class="result-s">' + esc(h.d.s) + "</div></a>"; }).join("")
         : '<div class="result"><div class="result-t">No match.</div><div class="result-s">Try another word, or <a href="tel:211" style="text-decoration:underline;font-weight:700">call 211</a> and a person will help.</div></div>';
       out.className = "results on";
-    });
+    }
+    input.addEventListener("input", run);
+    // Links like /?q=rent open with the search already filled in.
+    try { var pre = new URLSearchParams(location.search).get("q"); if (pre && id === "q") { input.value = pre; run(); } } catch (e) {}
   })();
 </script>

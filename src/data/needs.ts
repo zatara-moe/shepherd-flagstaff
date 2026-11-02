@@ -57,7 +57,7 @@ export const NEEDS: Record<string, NeedPage> = {
     ],
   },
   talk: {
-    title: "Someone to talk to in Flagstaff, AZ: crisis lines, counseling, prayer",
+    title: "Crisis lines and counseling in Flagstaff, AZ, any hour",
     desc: "Free crisis lines and counseling for Flagstaff, Arizona: 988, Crisis Text Line, the Northern Arizona crisis line with mobile teams, and prayer any hour.",
     h1: "Someone to talk to", intro: "You don't have to be in crisis to call. Many of these answer day and night.",
     faqs: [
@@ -80,7 +80,7 @@ export const NEEDS: Record<string, NeedPage> = {
     ],
   },
   health: {
-    title: "Free and low-cost clinics in Flagstaff, AZ: medical, dental, mental health",
+    title: "Free clinics in Flagstaff, AZ: medical, dental, mental health",
     desc: "Free and sliding-scale clinics in Flagstaff, Arizona: Elk Ridge Community Health, Poore Medical Clinic, NACA Family Health Center, free dental, mental health and recovery.",
     h1: "Health and recovery", intro: "Clinics that see you without insurance, plus dental, mental health and recovery.",
     faqs: [
@@ -118,7 +118,7 @@ export const NEEDS: Record<string, NeedPage> = {
     ],
   },
   elders: {
-    title: "Help for older adults in Flagstaff, AZ: meals, Medicare, caregiving",
+    title: "Senior help in Flagstaff, AZ: meals, Medicare, caregiving",
     desc: "For older adults in Flagstaff, Arizona: senior lunch, Meals on Wheels, NACOG Area Agency on Aging, free Medicare counseling, reduced bus fare and the senior center.",
     h1: "Older adults", intro: "Meals, help at home, Medicare questions and company.",
     faqs: [
@@ -136,7 +136,7 @@ export const NEEDS: Record<string, NeedPage> = {
     ],
   },
   veterans: {
-    title: "Help for veterans in Flagstaff, AZ: VA clinic, housing, crisis line",
+    title: "Veterans help in Flagstaff, AZ: VA clinic, housing, crisis",
     desc: "For veterans in Flagstaff, Arizona: the Flagstaff VA Clinic with same-day mental health, Nation's Finest housing help, the VA homeless line and the Veterans Crisis Line.",
     h1: "Veterans", intro: "VA care, housing help and someone who understands.",
     faqs: [
