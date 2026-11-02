@@ -862,3 +862,112 @@ h1 { font-size: var(--fs-3xl); }
    the place page), so cards stay short and even. */
 .cards .card .card-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .jump .chip { min-height: 38px; }
+
+/* =================================================================
+   v4.0 Hope for Americans layout: shelves of rows
+   - Each section is a shelf: a header block (icon, title, count), then
+     ONE white panel with thin dividers between rows.
+   - Every row: text on the left, one action column on the right, the
+     same width and the same place on every row. One green button, the
+     rest are plain links.
+   - A sticky "Jump to" bar marks the section you're reading.
+   ================================================================= */
+.secbar { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(26,43,48,.05); }
+.secbar-in { display: flex; gap: 8px; align-items: center; overflow-x: auto; padding-top: 8px; padding-bottom: 8px;
+  scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); }
+.secbar-in::-webkit-scrollbar { display: none; }
+.secbar-h { font-size: var(--fs-sm); font-weight: 700; color: var(--ink3); white-space: nowrap; }
+.secbar-chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; white-space: nowrap;
+  background: var(--paper); border: 1px solid var(--border); font-size: var(--fs-sm); font-weight: 700; color: var(--ink2); }
+.secbar-chip:hover { border-color: var(--sage); }
+.secbar-chip.on { background: var(--sage); border-color: var(--sage); color: var(--on-accent); }
+@media (min-width: 960px) { .secbar-in { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; } }
+
+.shelf { padding-top: 26px; scroll-margin-top: 64px; }
+.shelf:first-child { padding-top: 8px; }
+.shelf-h { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center;
+  background: var(--sand); border-radius: var(--r); padding: 12px var(--pad); margin-bottom: 10px; }
+.shelf-ic { grid-row: span 2; width: 44px; height: 44px; border-radius: 11px; background: var(--paper);
+  display: inline-flex; align-items: center; justify-content: center; }
+.shelf-ic .ic { width: 26px; height: 26px; }
+.shelf-h h2 { font-size: 22px; margin: 0; line-height: 1.2; }
+.shelf-h p { font-size: var(--fs-sm); color: var(--ink3); margin: 2px 0 0; }
+
+.rows { list-style: none; margin: 0; padding: 0; background: var(--paper); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
+.prow { display: grid; gap: 14px; padding: 18px var(--pad); border-top: 1px solid var(--border); scroll-margin-top: 64px; }
+.prow:first-child { border-top: 0; }
+.prow:target { background: #fff8e6; }
+.prow-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.prow-title { font-family: var(--body); font-size: var(--fs-lg); font-weight: 700; line-height: 1.3; margin: 0; color: var(--ink); }
+.prow-title a { color: inherit; }
+.prow-title a:hover { text-decoration: underline; }
+.prow-badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; flex-shrink: 0; }
+.prow-sum { font-size: var(--fs-sm); color: var(--ink3); margin: 2px 0 0; font-weight: 600; }
+.prow-desc { font-size: var(--fs-base); color: var(--ink2); line-height: 1.55; margin: 8px 0 0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.prow-meta { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; font-size: var(--fs-sm); color: var(--ink2); }
+.prow-meta li { display: flex; gap: 8px; }
+.prow-meta .mi { width: 16px; flex-shrink: 0; text-align: center; color: var(--ink3); }
+.prow-check { color: var(--sage-dk) !important; font-weight: 600; }
+.prow-act { display: grid; gap: 4px; align-content: start; }
+.prow-act .btn { width: 100%; flex: none; }
+.prow-links { display: flex; gap: 20px; }
+.prow-links a { display: inline-flex; align-items: center; min-height: 40px; font-size: var(--fs-base); font-weight: 700;
+  color: var(--sage-dk); text-decoration: underline; text-underline-offset: 3px; }
+.prow-guide-main { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: start; }
+.site-ic { width: 40px; height: 40px; border-radius: 10px; box-shadow: var(--shadow); }
+.prow-site { font-size: var(--fs-xs); font-weight: 700; color: var(--ink3); margin: 0 0 1px; }
+.prow-guide .prow-sum { font-weight: 400; }
+@media (min-width: 768px) {
+  .prow { grid-template-columns: minmax(0, 1fr) 17rem; gap: 28px; align-items: start; padding: 20px 24px; }
+  .prow-links { justify-content: center; }
+}
+/* Home: door one, every need as an app-style icon (like HfA's site grid). */
+.door-h { font-size: 26px; margin: 0 0 4px; }
+.needgrid { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.needtile { display: grid; grid-template-columns: 52px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px; align-items: center;
+  height: 100%; min-height: 76px; padding: 12px; background: var(--paper); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); }
+.needtile:hover { border-color: var(--sage); }
+.needtile-ic { grid-row: span 2; width: 52px; height: 52px; border-radius: 13px; background: var(--bg); display: inline-flex; align-items: center; justify-content: center; }
+.needtile-ic .ic { width: 34px; height: 34px; }
+.needtile-name { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.25; align-self: end; }
+.needtile-n { font-size: var(--fs-xs); color: var(--ink3); align-self: start; margin-top: 2px; }
+@media (min-width: 640px) { .needgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .needgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.also { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; }
+.also-h { font-size: var(--fs-sm); font-weight: 700; color: var(--ink3); }
+.also .chip { background: var(--paper); }
+
+/* Home: door two, "Help me choose" (like HfA's need finder). */
+.chooser { background: var(--paper); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); padding: 20px var(--pad); }
+.chooser-k { font-size: var(--fs-sm); font-weight: 700; color: var(--honey-dk); margin: 0 0 2px; }
+.chooser h2 { margin: 0 0 4px; }
+.chooser-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.chooser-list a { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 54px;
+  padding: 8px 14px; border: 1px solid var(--border); border-radius: var(--r-btn); background: var(--bg); font-weight: 700; color: var(--ink); }
+.chooser-list a:hover { border-color: var(--sage); background: var(--paper); }
+.chooser-list .go { color: var(--sage-dk); font-size: 20px; }
+.chooser-list li.more { display: none; }
+.chooser-more { margin-top: 10px; }
+.chooser-more summary { cursor: pointer; list-style: none; display: inline-flex; min-height: 44px; align-items: center; font-weight: 700; color: var(--sage-dk); text-decoration: underline; text-underline-offset: 3px; }
+.chooser-more summary::-webkit-details-marker { display: none; }
+.chooser:has(.chooser-more[open]) li.more { display: block; }
+.chooser:has(.chooser-more[open]) .chooser-more { display: none; }
+@media (min-width: 768px) { .chooser-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .chooser { padding: 28px; } }
+/* Every need tile the same height, row to row. */
+.needgrid { grid-auto-rows: 1fr; }
+/* Phones: need tiles stack icon over name, like apps on a home screen,
+   so long names never squeeze. */
+@media (max-width: 639px) {
+  .needtile { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; }
+  .needtile-ic { width: 48px; height: 48px; }
+  .needtile-name { font-size: 15px; }
+  .needtile-n { margin-top: -4px; }
+}
+@media (max-width: 639px) {
+  .needgrid { grid-auto-rows: auto; }
+  .needtile { min-height: 132px; }
+  .needtile-name, .needtile-n { align-self: flex-start; text-align: left; }
+}

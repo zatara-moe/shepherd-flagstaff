@@ -6,7 +6,7 @@ import FaqList from "../components/FaqList.astro";
 import CallBox from "../components/CallBox.astro";
 import Peaks from "../components/Peaks.astro";
 import Icon from "../components/Icon.astro";
-import { CATEGORIES, GROUPS, catName, catSub, groupName } from "../categories";
+import { CATEGORIES, catName } from "../categories";
 import { GUIDES } from "../data/safety";
 import { GUIDES_ES } from "../data/safety.es";
 import { SITES } from "../data/family";
@@ -39,6 +39,21 @@ const FAQS = es ? [
   { q: "Is Shepherd Flagstaff free?", a: "Yes. No account, no ads and no tracking. Every place is checked by hand, and the date it was last checked is shown on it." },
 ];
 const guides = es ? GUIDES_ES : GUIDES;
+// "Help me choose": each sentence opens the exact section that answers it.
+const SENTENCES = [
+  { en: "I need a place to sleep tonight", es: "Necesito dónde dormir esta noche", to: "/shelter/#tonight", icon: "shelter" },
+  { en: "I'm hungry and need a meal today", es: "Tengo hambre y necesito comer hoy", to: "/food/#today", icon: "food" },
+  { en: "I need to talk to someone right now", es: "Necesito hablar con alguien ahora", to: "/talk/#now", icon: "talk" },
+  { en: "I can't pay my rent or a bill", es: "No puedo pagar la renta o una cuenta", to: "/money/#rent", icon: "money" },
+  { en: "I'm sick or hurt and need a doctor", es: "Estoy enfermo o herido y necesito un médico", to: "/health/#doctor", icon: "health" },
+  { en: "I'm not safe at home", es: "No estoy seguro en casa", to: "/shelter/#unsafe", icon: "safety" },
+  { en: "I'm sleeping outside or in my car", es: "Duermo afuera o en mi carro", to: "/outside/#warm", icon: "outside" },
+  { en: "I'm facing eviction or a legal problem", es: "Me quieren desalojar o tengo un problema legal", to: "/legal/#lawyer", icon: "legal" },
+  { en: "I'm pregnant or have a new baby", es: "Estoy embarazada o tengo un bebé", to: "/kids/#baby", icon: "kids" },
+  { en: "My child may have a delay, autism or ADHD", es: "Mi hijo puede tener un retraso, autismo o TDAH", to: "/disability/#kids", icon: "disability" },
+  { en: "I'm a veteran and need help", es: "Soy veterano y necesito ayuda", to: "/veterans/#now", icon: "veterans" },
+  { en: "I need a ride", es: "Necesito transporte", to: "/transport/#town", icon: "transport" },
+];
 const sites = es ? SITES_ES : SITES;
 const T = es ? {
   title: "Ayuda gratis en Flagstaff, AZ: comida, refugio, renta, crisis",
@@ -80,36 +95,49 @@ const T = es ? {
   </div>
   <div class="rule" aria-hidden="true"></div>
 
-  <section style="padding-top:22px" id="needs">
+  <!-- Door one: "I know what I need." Every need as an app-style icon. -->
+  <section style="padding-top:26px" id="needs">
     <div class="w">
-      <div class="tiles">
-        <a href={lp(lang, "/emergency/")} class="tile tile-urgent"><Icon name="emergency" size={34} class="tile-ic" /><span class="tile-name">{T.t1[0]}</span><span class="tile-sub">{T.t1[1]}</span></a>
-        <a href={lp(lang, "/safety/")} class="tile"><Icon name="safety" size={34} class="tile-ic" /><span class="tile-name">{T.t2[0]}</span><span class="tile-sub">{T.t2[1]}</span></a>
-        <a href={lp(lang, "/quiet/")} class="tile"><Icon name="quiet" size={34} class="tile-ic" /><span class="tile-name">{T.t3[0]}</span><span class="tile-sub">{T.t3[1]}</span></a>
-        <a href={lp(lang, "/kids-corner/")} class="tile"><Icon name="kids-corner" size={34} class="tile-ic" /><span class="tile-name">{T.t4[0]}</span><span class="tile-sub">{T.t4[1]}</span></a>
+      <h2 class="door-h">{es ? "Elija lo que necesita" : "Choose what you need"}</h2>
+      <p class="sec-intro">{es ? "Toque uno. Cada página está ordenada en secciones cortas." : "Tap one. Each page is sorted into short sections."}</p>
+      <ul class="needgrid">
+        {CATEGORIES.map((c) => (
+          <li><a href={lp(lang, `/${c.id}/`)} class="needtile">
+            <span class="needtile-ic"><Icon name={c.id} size={34} /></span>
+            <span class="needtile-name">{catName(c, lang)}</span>
+            <span class="needtile-n">{countFor(c.id)} {T.places}</span>
+          </a></li>
+        ))}
+      </ul>
+      <div class="also">
+        <span class="also-h">{es ? "También:" : "Also:"}</span>
+        <a class="chip" href={lp(lang, "/emergency/")}><Icon name="emergency" size={20} />{T.t1[0]}</a>
+        <a class="chip" href={lp(lang, "/safety/")}><Icon name="safety" size={20} />{T.t2[0]}</a>
+        <a class="chip" href={lp(lang, "/quiet/")}><Icon name="quiet" size={20} />{T.t3[0]}</a>
+        <a class="chip" href={lp(lang, "/kids-corner/")}><Icon name="kids-corner" size={20} />{T.t4[0]}</a>
       </div>
-
-      {GROUPS.map((g) => (
-        <>
-          <h2 class="group-h">{groupName(g, lang)}</h2>
-          <div class="cat-list">
-            {CATEGORIES.filter((c) => c.group === g.id).map((c) => (
-              <a href={lp(lang, `/${c.id}/`)} class="cat-item">
-                <span class="cat-icon"><Icon name={c.id} size={30} /></span>
-                <div class="cat-text">
-                  <div class="cat-name">{catName(c, lang)}</div>
-                  <div class="cat-sub">{catSub(c, lang)} <span class="cat-count">&middot;&nbsp;{countFor(c.id)}&nbsp;{T.places}</span></div>
-                </div>
-                <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-              </a>
-            ))}
-          </div>
-        </>
-      ))}
     </div>
   </section>
 
-  <section><div class="w"><CallBox lang={lang} /></div></section>
+  <!-- Door two: "Help me choose." Pick the sentence that's true for you. -->
+  <section>
+    <div class="w">
+      <div class="chooser">
+        <p class="chooser-k">{es ? "Ayúdeme a elegir" : "Help me choose"}</p>
+        <h2>{es ? "¿No sabe por dónde empezar?" : "Not sure where to start?"}</h2>
+        <p class="sec-intro">{es ? "Elija la frase que es cierta para usted ahora. Le llevamos directo a la sección correcta." : "Pick the sentence that's true for you right now. It takes you straight to the right section."}</p>
+        <ul class="chooser-list">
+          {SENTENCES.map((x, i) => (
+            <li class={i >= 6 ? "more" : undefined}><a href={lp(lang, x.to)}><Icon name={x.icon} size={28} /><span>{es ? x.es : x.en}</span><span class="go" aria-hidden="true">&rsaquo;</span></a></li>
+          ))}
+        </ul>
+        <details class="chooser-more">
+          <summary>{es ? `Ver ${SENTENCES.length - 6} opciones más` : `Show ${SENTENCES.length - 6} more`}</summary>
+        </details>
+      </div>
+    </div>
+  </section>
+
 
   <section>
     <div class="w">

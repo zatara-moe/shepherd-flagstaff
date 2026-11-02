@@ -1,0 +1,27 @@
+---
+// A free guide on one of our sister sites, shown as a row in the same list
+// style as places, with that site's own icon (from Hope for Americans).
+import type { FamilyLink } from "../data/family";
+import { ui, type Lang } from "../i18n";
+export interface Props { link: FamilyLink; lang: Lang }
+const { link, lang } = Astro.props;
+const t = ui(lang);
+const ICON: Record<string, string> = {
+  "Digital Lutheran Church": "digital-lutheran-church.png", "MOE": "moex.svg", "Mama Shepherd": "mama-shepherd.svg",
+  "Free Constitution": "free-constitution.png", "Free Scripture": "free-scripture.svg", "Luther's World": "luthers-world.png",
+};
+const open = lang === "es" ? "Abrir" : "Open";
+---
+<li class="prow prow-guide">
+  <div class="prow-main prow-guide-main">
+    <img class="site-ic" src={`/img/sites/${ICON[link.site]}`} width="40" height="40" alt="" />
+    <div>
+      <p class="prow-site">{link.site}</p>
+      <h3 class="prow-title">{link.title}</h3>
+      <p class="prow-sum">{link.line}</p>
+    </div>
+  </div>
+  <div class="prow-act">
+    <a class="btn btn-ghost" href={link.url} target="_blank" rel="noopener">{open} {link.site} <span aria-hidden="true">&nearr;</span><span class="sr-only">{t.opensTab}</span></a>
+  </div>
+</li>
