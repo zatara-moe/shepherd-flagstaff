@@ -2,7 +2,6 @@
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import ResourceCard from "../components/ResourceCard.astro";
-import LinkList from "../components/LinkList.astro";
 import FaqList from "../components/FaqList.astro";
 import CallBox from "../components/CallBox.astro";
 import Back from "../components/Back.astro";
@@ -10,8 +9,8 @@ import Icon from "../components/Icon.astro";
 import { categoryById, catName } from "../categories";
 import { NEEDS } from "../data/needs";
 import { NEEDS_ES } from "../data/needs.es";
-import { FAMILY_FOR } from "../data/family";
-import { FAMILY_FOR_ES } from "../data/family.es";
+import { SECTIONS } from "../data/sections";
+import { LINKS } from "../data/links";
 import { placesFor, placeSchema, breadcrumb, faqSchema, verifiedDate, linkPhones, pt, SITE } from "../lib/site";
 import { ui, lp, monthLabel, type Lang } from "../i18n";
 export interface Props { lang: Lang; category: string }
@@ -20,7 +19,15 @@ const t = ui(lang);
 const cat = categoryById(category)!;
 const m = (lang === "es" ? NEEDS_ES : NEEDS)[category];
 const places = placesFor(await getCollection("resources"), category);
-const related = (lang === "es" ? FAMILY_FOR_ES : FAMILY_FOR)[category] ?? [];
+// Sections: the page in short, named groups (see src/data/sections.ts).
+const bySlug = Object.fromEntries(places.map((p) => [p.slug, p]));
+const sections = (SECTIONS[category] ?? []).map((sec) => ({
+  ...sec, title: lang === "es" ? sec.es : sec.en,
+  items: sec.places.map((sl) => bySlug[sl]).filter(Boolean),
+  links: (sec.online ?? []).map((k) => LINKS[k]?.[lang]).filter(Boolean),
+}));
+const gl = lang === "es" ? { jump: "Ir a", online: "Guías gratis en línea", n: (k: number) => `${k} ${k === 1 ? "lugar" : "lugares"}` }
+  : { jump: "Jump to", online: "Free guides online", n: (k: number) => `${k} ${k === 1 ? "place" : "places"}` };
 // The page is as fresh as its most recently checked place.
 const newest = places.map((p) => p.data.verified).sort().at(-1) ?? "";
 const url = `${SITE}${lp(lang, `/${category}/`)}`;
@@ -43,28 +50,40 @@ const schema = [
         <ul>{m.tips.map((x) => <li set:html={linkPhones(x)} />)}</ul>
       </div>
     )}
-    {places.length > 5 && (
-      <details class="glance">
-        <summary>{lang === "es" ? `Ver los ${places.length} lugares de un vistazo` : `See all ${places.length} places at a glance`}</summary>
-        <ul>{places.map((p) => <li><a href={`#${p.slug}`}>{p.data.title}</a> <span>{pt(p, "summary", lang)}</span></li>)}</ul>
-      </details>
+    {sections.length > 0 && (
+      <nav class="jump" aria-label={gl.jump}>
+        <span class="jump-h">{gl.jump}</span>
+        {sections.map((sec) => <a class="chip" href={`#${sec.id}`}>{sec.title}</a>)}
+      </nav>
     )}
   </div>
 
   <section style="padding-top:4px">
     <div class="w">
-      <div class="cards">{places.map((p) => <ResourceCard place={p} lang={lang} />)}</div>
+      {sections.length === 0 && <div class="cards">{places.map((p) => <ResourceCard place={p} lang={lang} />)}</div>}
+      {sections.map((sec) => (
+        <div class="need-sec" id={sec.id}>
+          <h2 class="sec-h">{sec.title}{sec.items.length > 0 && <span class="sec-n">{gl.n(sec.items.length)}</span>}</h2>
+          {sec.items.length > 0 && <div class="cards">{sec.items.map((p) => <ResourceCard place={p} lang={lang} level={3} />)}</div>}
+          {sec.links.length > 0 && (
+            <div class="online">
+              <div class="online-h">{gl.online}</div>
+              <div class="online-grid">
+                {sec.links.map((l) => (
+                  <a class="online-card" href={l.url} target="_blank" rel="noopener">
+                    <span class="online-site">{l.site}</span>
+                    <span class="online-title">{l.title}<span class="sr-only">{t.opensTab}</span></span>
+                    <span class="online-line">{l.line}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      ))}
       <CallBox lang={lang} text={t.callboxStuck} />
     </div>
   </section>
-
-  {related.length > 0 && (
-    <section>
-      <div class="w">
-        <LinkList links={related} title={t.onlineHelp} intro={t.onlineHelpIntro} lang={lang} />
-      </div>
-    </section>
-  )}
 
   <section><div class="w"><FaqList faqs={m.faqs} lang={lang} /></div></section>
 </Layout>

@@ -91,7 +91,7 @@ for (const f of copyFiles) {
 
 // ---------- GUARD 5: family links only go to sites we own
 const OWN = ["digitallutheranchurch.com", "ilovemoe.com", "mamashepherd.com", "freeconstitution.org", "freescripture.org", "luthersworld.com", "hopeforamericans.net"];
-const fam = fs.readFileSync(path.join(ROOT, "src/data/family.ts"), "utf8") + fs.readFileSync(path.join(ROOT, "src/data/family.es.ts"), "utf8");
+const fam = ["family.ts", "family.es.ts", "links.ts"].map((f) => fs.readFileSync(path.join(ROOT, "src/data", f), "utf8")).join("\n");
 for (const [, host] of fam.matchAll(/https:\/\/(?:www\.)?([a-z0-9.-]+)/g))
   if (!OWN.includes(host)) fail(`src/data/family.ts: links to ${host}, which isn't a Hope for Americans site.`);
 
@@ -113,6 +113,19 @@ for (const name of [...needIds, "emergency", "safety", "quiet", "kids-corner", "
   ...[...safety.matchAll(/slug: "([a-z-]+)", name:/g)].map((m) => m[1])])
   if (!fs.existsSync(path.join(ROOT, "public/img/icons", `${name}.svg`))) fail(`public/img/icons/${name}.svg is missing (see CREDITS.md there).`);
 if (!fs.existsSync(path.join(ROOT, "public/img/icons/CREDITS.md"))) fail("public/img/icons/CREDITS.md is missing: the MIT notice must ship with the icons.");
+
+// ---------- GUARD 9: need-page sections hold every place exactly once
+const secSrc = fs.readFileSync(path.join(ROOT, "src/data/sections.ts"), "utf8");
+const linkSrc = fs.readFileSync(path.join(ROOT, "src/data/links.ts"), "utf8");
+const linkKeys = new Set([...linkSrc.matchAll(/^  "([a-z0-9-]+)": \{/gm)].map((m) => m[1]));
+for (const [, need, body] of secSrc.matchAll(/\n  ([a-z]+): \[\n([\s\S]*?)\n  \],/g)) {
+  const onPage = places.filter((p) => p.d.category === need || (p.d.also ?? []).includes(need)).map((p) => p.slug);
+  const listed = [...body.matchAll(/places: \[([^\]]*)\]/g)].flatMap((m) => [...m[1].matchAll(/"([a-z0-9-]+)"/g)].map((x) => x[1]));
+  for (const sl of onPage) { const n = listed.filter((x) => x === sl).length; if (n !== 1) fail(`sections.ts ${need}: "${sl}" is in ${n} sections (must be exactly 1).`); }
+  for (const sl of listed) if (!onPage.includes(sl)) fail(`sections.ts ${need}: "${sl}" isn't listed under this need.`);
+  for (const m of body.matchAll(/online: \[([^\]]*)\]/g)) for (const [, k] of m[1].matchAll(/"([a-z0-9-]+)"/g)) if (!linkKeys.has(k)) fail(`sections.ts ${need}: unknown guide "${k}" (add it to links.ts).`);
+  for (const m of body.matchAll(/en: "([^"]+)"/g)) if (m[1].length > 40) fail(`sections.ts ${need}: section title "${m[1]}" is too long for a jump button.`);
+}
 
 if (errors.length) {
   console.error(`\n✗ Shepherd Flagstaff guards stopped the build (${errors.length}):\n`);

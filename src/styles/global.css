@@ -820,3 +820,45 @@ h1 { font-size: var(--fs-3xl); }
 .line-grid .btn { flex: none; height: 52px; }
 /* Step numbers: dark for "do this now", green for "get ready". Red stays for 911 only. */
 .steps.urgent li::before { background: var(--ink); color: var(--paper); }
+
+/* =================================================================
+   v3.9 organized need pages
+   ================================================================= */
+/* Cards in a row are the same height; buttons sit on one line at the bottom. */
+.cards { align-items: stretch; }
+.cards .card { display: flex; flex-direction: column; margin: 0; }
+.cards .card > .actions { margin-top: auto; padding-top: 14px; }
+.cards .card > .meta { margin-bottom: 0; }
+.cards + .online, .cards + .cta-box { margin-top: var(--gap); }
+
+/* Jump to a section. */
+.jump { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 8px; }
+.jump-h { font-size: var(--fs-sm); font-weight: 700; color: var(--ink3); margin-right: 2px; }
+.jump .chip { background: var(--paper); }
+
+/* Sections. */
+.need-sec { padding-top: 22px; scroll-margin-top: 12px; }
+.need-sec:first-child { padding-top: 6px; }
+.sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  font-size: 22px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.sec-n { font-family: var(--body); font-size: var(--fs-sm); font-weight: 600; color: var(--ink3); white-space: nowrap; }
+
+/* Sister-site guides inside the section they help with. */
+.online-h { font-size: var(--fs-sm); font-weight: 700; color: var(--ink3); margin: 0 0 8px; }
+.online-grid { display: grid; gap: var(--gap); }
+.online-card { display: flex; flex-direction: column; gap: 2px; background: var(--paper); border: 1px dashed var(--border-s);
+  border-radius: var(--r); padding: 12px var(--pad); min-height: 74px; }
+.online-card:hover { background: var(--hover); }
+.online-site { font-size: var(--fs-xs); font-weight: 700; color: var(--sage-dk); }
+.online-title { font-size: var(--fs-base); font-weight: 700; color: var(--ink); }
+.online-title::after { content: " \2197"; color: var(--sage-dk); font-weight: 600; }
+.online-line { font-size: var(--fs-sm); color: var(--ink3); }
+@media (min-width: 640px) { .online-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .online-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* In lists, the description is three lines at most (the full text is on
+   the place page), so cards stay short and even. */
+.cards .card .card-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.jump .chip { min-height: 38px; }
