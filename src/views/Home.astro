@@ -5,6 +5,7 @@ import Search from "../components/Search.astro";
 import FaqList from "../components/FaqList.astro";
 import CallBox from "../components/CallBox.astro";
 import Peaks from "../components/Peaks.astro";
+import Icon from "../components/Icon.astro";
 import { CATEGORIES, GROUPS, catName, catSub, groupName } from "../categories";
 import { GUIDES } from "../data/safety";
 import { GUIDES_ES } from "../data/safety.es";
@@ -82,10 +83,10 @@ const T = es ? {
   <section style="padding-top:22px" id="needs">
     <div class="w">
       <div class="tiles">
-        <a href={lp(lang, "/emergency/")} class="tile tile-urgent"><span class="tile-name">{T.t1[0]}</span><span class="tile-sub">{T.t1[1]}</span></a>
-        <a href={lp(lang, "/safety/")} class="tile"><span class="tile-name">{T.t2[0]}</span><span class="tile-sub">{T.t2[1]}</span></a>
-        <a href={lp(lang, "/quiet/")} class="tile"><span class="tile-name">{T.t3[0]}</span><span class="tile-sub">{T.t3[1]}</span></a>
-        <a href={lp(lang, "/kids-corner/")} class="tile"><span class="tile-name">{T.t4[0]}</span><span class="tile-sub">{T.t4[1]}</span></a>
+        <a href={lp(lang, "/emergency/")} class="tile tile-urgent"><Icon name="emergency" size={34} class="tile-ic" /><span class="tile-name">{T.t1[0]}</span><span class="tile-sub">{T.t1[1]}</span></a>
+        <a href={lp(lang, "/safety/")} class="tile"><Icon name="safety" size={34} class="tile-ic" /><span class="tile-name">{T.t2[0]}</span><span class="tile-sub">{T.t2[1]}</span></a>
+        <a href={lp(lang, "/quiet/")} class="tile"><Icon name="quiet" size={34} class="tile-ic" /><span class="tile-name">{T.t3[0]}</span><span class="tile-sub">{T.t3[1]}</span></a>
+        <a href={lp(lang, "/kids-corner/")} class="tile"><Icon name="kids-corner" size={34} class="tile-ic" /><span class="tile-name">{T.t4[0]}</span><span class="tile-sub">{T.t4[1]}</span></a>
       </div>
 
       {GROUPS.map((g) => (
@@ -94,9 +95,7 @@ const T = es ? {
           <div class="cat-list">
             {CATEGORIES.filter((c) => c.group === g.id).map((c) => (
               <a href={lp(lang, `/${c.id}/`)} class="cat-item">
-                <span class={`cat-icon cat-${c.color}`}>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={c.icon} aria-hidden="true" />
-                </span>
+                <span class="cat-icon"><Icon name={c.id} size={30} /></span>
                 <div class="cat-text">
                   <div class="cat-name">{catName(c, lang)}</div>
                   <div class="cat-sub">{catSub(c, lang)} <span class="cat-count">&middot;&nbsp;{countFor(c.id)}&nbsp;{T.places}</span></div>
@@ -118,7 +117,7 @@ const T = es ? {
       <p class="sec-intro">{T.safeI}</p>
       <div class="tiles">
         {guides.map((g) => (
-          <a href={lp(lang, `/safety/${g.slug}/`)} class="tile"><span class="tile-name">{g.name}</span><span class="tile-sub">{g.short}</span></a>
+          <a href={lp(lang, `/safety/${g.slug}/`)} class="tile"><Icon name={g.slug} size={34} class="tile-ic" /><span class="tile-name">{g.name}</span><span class="tile-sub">{g.short}</span></a>
         ))}
       </div>
     </div>

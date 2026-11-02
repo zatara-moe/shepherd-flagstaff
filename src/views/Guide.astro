@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Back from "../components/Back.astro";
+import Icon from "../components/Icon.astro";
 import FaqList from "../components/FaqList.astro";
 import LinkList from "../components/LinkList.astro";
 import { ALERTS_SIGNUP, COUNTY_CALL, type SafetyGuide } from "../data/safety";
@@ -32,7 +33,7 @@ const waiting = (es ? PRAYERS_ES : PRAYERS).filter((p) => /wait for news|anxiety
 <Layout narrow title={g.title} description={g.desc} schema={schema} fullNotice={g.slug === "flood"} og={`/og/${es ? "es/" : ""}safety-${g.slug}.png`}>
   <div class="w">
     <Back lang={lang} href={lp(lang, "/safety/")} label={T.hub} />
-    <h1 style="margin-top:6px">{g.name}</h1>
+    <div class="page-h"><span class="page-ic"><Icon name={g.slug} size={40} /></span><h1>{g.name}</h1></div>
     <p class="sec-intro">{g.intro}</p>
   </div>
   <section style="padding-top:0">

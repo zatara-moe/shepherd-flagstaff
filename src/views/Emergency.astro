@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Back from "../components/Back.astro";
+import Icon from "../components/Icon.astro";
 import { breadcrumb } from "../lib/site";
 import { COUNTY_CALL, ALERTS_SIGNUP } from "../data/safety";
 import { lp, type Lang } from "../i18n";
@@ -48,7 +49,7 @@ const T = es ? {
 <Layout narrow title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.crumb, path: lp(lang, "/emergency/") }], lang)]} og={es ? "/og/es/emergency.png" : "/og/emergency.png"}>
   <div class="w">
     <Back lang={lang} />
-    <h1 style="margin-top:6px">{T.h1}</h1>
+    <div class="page-h"><span class="page-ic"><Icon name="emergency" size={40} /></span><h1>{T.h1}</h1></div>
     <p class="sec-intro">{T.intro}</p>
   </div>
   <section style="padding-top:4px">

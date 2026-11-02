@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Back from "../components/Back.astro";
+import Icon from "../components/Icon.astro";
 import LinkList from "../components/LinkList.astro";
 import { PRAYERS, QUIET, DLC } from "../data/family";
 import { PRAYERS_ES, QUIET_ES } from "../data/family.es";
@@ -30,7 +31,7 @@ const T = es ? {
 <Layout narrow title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/quiet/") }], lang)]} og={es ? "/og/es/quiet.png" : "/og/quiet.png"}>
   <div class="w">
     <Back lang={lang} />
-    <h1 style="margin-top:6px">{T.h1}</h1>
+    <div class="page-h"><span class="page-ic"><Icon name="quiet" size={40} /></span><h1>{T.h1}</h1></div>
     <div class="prose">
       <p>{T.p1}</p>
       <p>{T.p2a} <a href={es ? `${DLC}/es/` : `${DLC}/`} target="_blank" rel="noopener">Digital Lutheran Church</a>{T.p2b}</p>

@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Back from "../components/Back.astro";
+import Icon from "../components/Icon.astro";
 import { breadcrumb } from "../lib/site";
 import { lp, type Lang } from "../i18n";
 export interface Props { lang: Lang }
@@ -46,7 +47,7 @@ const arrow = `<path d="M7 17 17 7M8 7h9v9"/>`;
 <Layout narrow title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/free/") }], lang)]} og={es ? "/og/es/free.png" : "/og/free.png"}>
   <div class="w">
     <Back lang={lang} />
-    <h1 style="margin-top:6px">{T.h1}</h1>
+    <div class="page-h"><span class="page-ic"><Icon name="free" size={40} /></span><h1>{T.h1}</h1></div>
     <p class="sec-intro">{T.intro}</p>
   </div>
   <section style="padding-top:4px">

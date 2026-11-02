@@ -6,6 +6,7 @@ import LinkList from "../components/LinkList.astro";
 import FaqList from "../components/FaqList.astro";
 import CallBox from "../components/CallBox.astro";
 import Back from "../components/Back.astro";
+import Icon from "../components/Icon.astro";
 import { categoryById, catName } from "../categories";
 import { NEEDS } from "../data/needs";
 import { NEEDS_ES } from "../data/needs.es";
@@ -34,7 +35,7 @@ const schema = [
 <Layout title={m.title} description={m.desc} schema={schema} og={`/og/${lang === "es" ? "es/" : ""}${category}.png`}>
   <div class="w">
     <Back lang={lang} />
-    <h1 style="margin-top:6px">{m.h1}</h1>
+    <div class="page-h"><span class="page-ic"><Icon name={category} size={40} /></span><h1>{m.h1}</h1></div>
     <p class="sec-intro">{m.intro} {t.placesCount(places.length)}, {t.checkedByHand} {t.lastChecked} {monthLabel(lang, newest)}.</p>
     {m.tips && (
       <div class="quick">

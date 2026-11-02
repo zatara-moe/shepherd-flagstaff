@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Back from "../components/Back.astro";
+import Icon from "../components/Icon.astro";
 import { GUIDES, ALERTS_SIGNUP, COUNTY_CALL } from "../data/safety";
 import { GUIDES_ES } from "../data/safety.es";
 import { breadcrumb } from "../lib/site";
@@ -24,7 +25,7 @@ const T = es ? {
 <Layout title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/safety/") }], lang)]} fullNotice og={es ? "/og/es/safety.png" : "/og/safety.png"}>
   <div class="w">
     <Back lang={lang} />
-    <h1 style="margin-top:6px">{T.h1}</h1>
+    <div class="page-h"><span class="page-ic"><Icon name="safety" size={40} /></span><h1>{T.h1}</h1></div>
     <p class="sec-intro">{T.intro}</p>
     <div class="actions" style="margin:0 0 20px">
       <a class="btn btn-call" href={ALERTS_SIGNUP} target="_blank" rel="noopener">{T.signup}</a>
@@ -36,7 +37,7 @@ const T = es ? {
       <div class="cat-list">
         {guides.map((g) => (
           <a href={lp(lang, `/safety/${g.slug}/`)} class="cat-item">
-            <span class={`cat-icon cat-${g.color}`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17h.01"/></svg></span>
+            <span class="cat-icon"><Icon name={g.slug} size={30} /></span>
             <div class="cat-text"><div class="cat-name">{g.name}</div><div class="cat-sub">{g.short}</div></div>
             <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
           </a>

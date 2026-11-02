@@ -108,6 +108,12 @@ for (const name of [...needIds, "home", "emergency", "safety", "quiet", "kids-co
   for (const dir of ["og", "og/es"])
     if (!fs.existsSync(path.join(ROOT, "public", dir, `${name}.png`))) fail(`public/${dir}/${name}.png is missing. Run scripts/generate_og_images.py.`);
 
+// ---------- GUARD 8: every icon the pages use exists
+for (const name of [...needIds, "emergency", "safety", "quiet", "kids-corner", "free",
+  ...[...safety.matchAll(/slug: "([a-z-]+)", name:/g)].map((m) => m[1])])
+  if (!fs.existsSync(path.join(ROOT, "public/img/icons", `${name}.svg`))) fail(`public/img/icons/${name}.svg is missing (see CREDITS.md there).`);
+if (!fs.existsSync(path.join(ROOT, "public/img/icons/CREDITS.md"))) fail("public/img/icons/CREDITS.md is missing: the MIT notice must ship with the icons.");
+
 if (errors.length) {
   console.error(`\n✗ Shepherd Flagstaff guards stopped the build (${errors.length}):\n`);
   for (const e of errors) console.error("  - " + e);

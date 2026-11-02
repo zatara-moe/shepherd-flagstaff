@@ -658,3 +658,23 @@ a.tel { color: var(--sage-dk); font-weight: 700; text-decoration: underline; tex
 @media (min-width: 700px) {
   .line { grid-template-columns: 1fr 260px; align-items: center; }
 }
+
+/* =================================================================
+   v3.6 pictures: Fluent Emoji icons in soft app-icon tiles
+   ================================================================= */
+.cat-icon { width: 48px; height: 48px; border-radius: 13px; background: var(--bg) !important;
+  border: 1px solid var(--border); box-shadow: inset 0 -1px 0 rgba(26,43,48,.04); }
+.cat-icon .ic { width: 30px; height: 30px; display: block; }
+.tile { position: relative; padding-top: 14px; }
+.tile-ic { width: 34px; height: 34px; margin-bottom: 4px; display: block; }
+.page-h { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+.page-h h1 { margin: 0; }
+.page-ic { width: 56px; height: 56px; flex-shrink: 0; border-radius: 15px; background: var(--paper);
+  border: 1px solid var(--border); box-shadow: var(--shadow); display: inline-flex; align-items: center; justify-content: center; }
+.page-ic .ic { width: 40px; height: 40px; }
+.page-h + .sec-intro, .page-h + p { margin-top: 10px; }
+.h-ic { display: flex; align-items: center; gap: 10px; }
+.h-ic .ic { width: 28px; height: 28px; }
+.chip .ic { width: 20px; height: 20px; margin-right: 7px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cat-icon { background: var(--sand) !important; } }
+:root[data-theme="dark"] .cat-icon { background: var(--sand) !important; }

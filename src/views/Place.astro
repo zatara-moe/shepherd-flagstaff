@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import ResourceCard from "../components/ResourceCard.astro";
 import Back from "../components/Back.astro";
 import CallBox from "../components/CallBox.astro";
+import Icon from "../components/Icon.astro";
 import { categoryById, catName } from "../categories";
 import { placeSchema, breadcrumb, verifiedDate, needsOf, placesFor, placeUrl, pt, SITE, type Place } from "../lib/site";
 import { ui, lp, monthLabel, type Lang } from "../i18n";
@@ -58,7 +59,7 @@ const schema = [
 
       <h2 style="font-size:var(--fs-lg)">{t.listedUnder}</h2>
       <div class="chips" style="margin-bottom:22px">
-        {needs.map((n) => <a class="chip" href={lp(lang, `/${n.id}/`)}>{catName(n, lang)}</a>)}
+        {needs.map((n) => <a class="chip" href={lp(lang, `/${n.id}/`)}><Icon name={n.id} size={20} />{catName(n, lang)}</a>)}
       </div>
 
       {nearby.length > 0 && (

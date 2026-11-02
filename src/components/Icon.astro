@@ -1,0 +1,7 @@
+---
+// A Fluent Emoji picture (Microsoft, MIT; see public/img/icons/CREDITS.md).
+// Decorative: the text next to it always says what it is, so alt is empty.
+export interface Props { name: string; size?: number; class?: string }
+const { name, size = 30, class: cls } = Astro.props;
+---
+<img src={`/img/icons/${name}.svg`} width={size} height={size} alt="" loading="lazy" decoding="async" class={cls ?? "ic"} />
