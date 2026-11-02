@@ -2,14 +2,18 @@
 // One search box for the whole site: needs, places, safety guides and
 // pages. The index is built at build time and lives in the page, so it
 // works offline and needs no server. Synonyms catch the words people
-// actually type ("diapers", "dentist", "eviction").
+// actually type, in English and in Spanish.
 import { getCollection } from "astro:content";
-import { CATEGORIES } from "../categories";
+import { CATEGORIES, catName, catSub } from "../categories";
 import { GUIDES } from "../data/safety";
-import { placeUrl } from "../lib/site";
+import { GUIDES_ES } from "../data/safety.es";
+import { placeUrl, pt } from "../lib/site";
+import { ui, lp, type Lang } from "../i18n";
 
-export interface Props { placeholder?: string; id?: string }
-const { placeholder = "Type what you need, like food or rent", id = "q" } = Astro.props;
+export interface Props { placeholder?: string; id?: string; lang?: Lang }
+const { id = "q", lang = "en" } = Astro.props;
+const t = ui(lang);
+const placeholder = Astro.props.placeholder ?? t.searchPh;
 
 const SYN: Record<string, string> = {
   food: "eat hungry meal meals lunch dinner breakfast pantry groceries food stamps ebt snap wic",
@@ -26,38 +30,67 @@ const SYN: Record<string, string> = {
   veterans: "veteran va military vet",
   native: "native navajo hopi tribal tribe indian ihs",
   transport: "bus ride rides transportation car mountain line paratransit",
-  phone: "phone internet wifi computer charging lifeline",
+  phone: "phone internet wifi computer lifeline",
   pets: "pet pets dog cat vet animal",
 };
+const SYN_ES: Record<string, string> = {
+  food: "comer comida hambre almuerzo cena desayuno despensa mandado cupones estampillas ebt snap wic",
+  shelter: "dormir cama albergue refugio sin hogar vivienda casa noche motel renta desalojo",
+  outside: "calle afuera carro carpa campamento viaje de paso autobus tren",
+  talk: "crisis suicidio deprimido triste solo soledad ansiedad panico consejeria terapia orar oracion pastor",
+  money: "renta cuentas luz gas agua aps unisource dinero impuestos beneficios",
+  health: "doctor medico clinica enfermo dentista dientes medicina receta hospital emergencia recuperacion alcohol drogas narcan vacuna",
+  legal: "abogado corte tribunal desalojo derechos policia inmigracion antecedentes divorcio custodia inquilino casero",
+  work: "trabajo empleo curriculum escuela colegio universidad estudiante nau ccc",
+  kids: "ninos nino nina bebe bebes panales formula escuela padres crianza embarazada",
+  elders: "mayor mayores ancianos tercera edad medicare cuidador",
+  disability: "autismo autista tdah neurodivergente necesidades especiales iep discapacidad",
+  veterans: "veterano veteranos va militar",
+  native: "nativo nativos navajo hopi tribal tribu indigena ihs",
+  transport: "autobus camion transporte ride viaje carro mountain line",
+  phone: "telefono celular internet wifi computadora lifeline",
+  pets: "mascota mascotas perro gato veterinario animal",
+};
+const syn = lang === "es" ? { ...SYN, ...Object.fromEntries(Object.entries(SYN_ES).map(([k, v]) => [k, `${v} ${SYN[k]}`])) } : SYN;
+const guides = lang === "es" ? GUIDES_ES : GUIDES;
+const P = lang === "es"
+  ? [["Números de emergencia", "911, 988, líneas de crisis", "/emergency/", "emergencia crisis linea 911 988 ayuda ahora"],
+     ["Oración y calma", "Oraciones cortas", "/quiet/", "orar oracion dios iglesia pastor calma"],
+     ["Juegos gratis para niños", "Sin descargar, sin anuncios", "/kids-corner/", "juegos ninos jugar aburrido esperar"],
+     ["Cosas gratis para hacer", "Eventos, senderos, biblioteca", "/free/", "gratis eventos diversion senderos parques museo"]]
+  : [["Emergency numbers", "911, 988, crisis lines", "/emergency/", "emergency crisis hotline 911 988 help now"],
+     ["Prayer and quiet", "Short prayers, a pastor to talk to", "/quiet/", "pray prayer god church pastor quiet calm"],
+     ["Free games for kids", "No download, no ads", "/kids-corner/", "games kids play bored waiting fun"],
+     ["Free things to do", "Events, trails, library", "/free/", "free events fun things to do trails parks museum"]];
 
 const all = await getCollection("resources");
+// x = the item's own words; y = synonyms from its need(s). Own words
+// count for more, so "dentist" finds the dental clinic before AA.
+const fold = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 const items = [
-  // x = the item's own words; y = synonyms from its need(s). Own words
-  // count for more, so "dentist" finds the dental clinic before AA.
-  ...CATEGORIES.map((c) => ({ t: c.name, s: c.sub, u: `/${c.id}/`, k: "Need", x: `${c.name} ${c.sub} ${SYN[c.id] ?? ""}`, y: "" })),
-  ...GUIDES.map((g) => ({ t: g.name, s: g.short, u: `/safety/${g.slug}/`, k: "Safety", x: `${g.name} ${g.short} emergency alert ${g.slug}`, y: "" })),
-  { t: "Emergency numbers", s: "911, 988, crisis lines", u: "/emergency/", k: "Page", x: "emergency crisis hotline 911 988 help now", y: "" },
-  { t: "Prayer and quiet", s: "Short prayers, a pastor to talk to", u: "/quiet/", k: "Page", x: "pray prayer god church pastor quiet calm", y: "" },
-  { t: "Free games for kids", s: "No download, no ads", u: "/kids-corner/", k: "Page", x: "games kids play bored waiting fun", y: "" },
-  { t: "Free things to do", s: "Events, trails, library", u: "/free/", k: "Page", x: "free events fun things to do trails parks museum", y: "" },
-  ...all.map((p) => ({ t: p.data.title, s: p.data.phone ? `${p.data.summary} · ${p.data.phone}` : p.data.summary, u: placeUrl(p), k: "Place",
-    x: `${p.data.title} ${p.data.summary} ${p.data.description} ${p.data.tag ?? ""}`,
-    y: [p.data.category, ...p.data.also].map((n) => SYN[n] ?? "").join(" ") })),
-].map((i) => ({ ...i, x: i.x.toLowerCase(), y: i.y.toLowerCase() }));
+  ...CATEGORIES.map((c) => ({ t: catName(c, lang), s: catSub(c, lang), u: lp(lang, `/${c.id}/`), k: t.kNeed, n: 1, x: `${catName(c, lang)} ${catSub(c, lang)} ${syn[c.id] ?? ""}`, y: "" })),
+  ...guides.map((g) => ({ t: g.name, s: g.short, u: lp(lang, `/safety/${g.slug}/`), k: t.kSafety, n: 1, x: `${g.name} ${g.short} emergency alert ${g.slug}`, y: "" })),
+  ...P.map(([a, b, c, d]) => ({ t: a, s: b, u: lp(lang, c), k: t.kPage, n: 0, x: `${a} ${d}`, y: "" })),
+  ...all.map((p) => ({ t: p.data.title, s: p.data.phone ? `${pt(p, "summary", lang)} · ${p.data.phone}` : pt(p, "summary", lang)!, u: lp(lang, placeUrl(p)), k: t.kPlace, n: 0,
+    x: `${p.data.title} ${pt(p, "summary", lang)} ${pt(p, "description", lang)} ${pt(p, "tag", lang) ?? ""}`,
+    y: [p.data.category, ...p.data.also].map((n) => syn[n] ?? "").join(" ") })),
+].map((i) => ({ ...i, x: fold(i.x), y: fold(i.y) }));
+const L = { none: t.searchNoMatch, tryw: t.searchTry, call: t.searchCall, tail: t.searchTail };
 ---
 <div class="hero-search">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-  <input type="search" id={id} placeholder={placeholder} aria-label="Search for help" autocomplete="off" enterkeyhint="search" />
+  <input type="search" id={id} placeholder={placeholder} aria-label={t.searchAria} autocomplete="off" enterkeyhint="search" />
 </div>
 <div class="results" id={`${id}-results`} aria-live="polite"></div>
 <script type="application/json" id={`${id}-index`} set:html={JSON.stringify(items)} />
-<script is:inline define:vars={{ id }}>
+<script is:inline define:vars={{ id, L }}>
   (function () {
     var input = document.getElementById(id), out = document.getElementById(id + "-results");
     var data = []; try { data = JSON.parse(document.getElementById(id + "-index").textContent); } catch (e) {}
     function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function fold(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
     function run() {
-      var q = input.value.toLowerCase().trim();
+      var q = fold(input.value).trim();
       if (q.length < 2) { out.className = "results"; out.innerHTML = ""; return; }
       var words = q.split(/\s+/);
       var hits = data.map(function (d) {
@@ -66,19 +99,19 @@ const items = [
           var stem = w.length > 4 ? w.slice(0, 4) : w;
           // Match at the start of a word only, so "rent" finds renters
           // but not parent, and "dent" finds dental but not student.
-          var t = " " + d.t.toLowerCase().replace(/[^a-z0-9 ]/g, " "), x = " " + d.x.replace(/[^a-z0-9 ]/g, " "), y = " " + d.y;
+          var t = " " + fold(d.t).replace(/[^a-z0-9 ]/g, " "), x = " " + d.x.replace(/[^a-z0-9 ]/g, " "), y = " " + d.y;
           if (t.indexOf(" " + w) > -1) score += 4;
           else if (x.indexOf(" " + w) > -1) score += 3;
           else if (x.indexOf(" " + stem) > -1) score += 2;
           else if (y.indexOf(" " + w) > -1) score += 1;
           else score -= 10;
         });
-        if (d.k === "Need" || d.k === "Safety") score += 1;
+        if (d.n) score += 1;
         return { d: d, s: score };
       }).filter(function (h) { return h.s > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 8);
       out.innerHTML = hits.length
         ? hits.map(function (h) { return '<a class="result" href="' + h.d.u + '"><div class="result-k">' + h.d.k + '</div><div class="result-t">' + esc(h.d.t) + '</div><div class="result-s">' + esc(h.d.s) + "</div></a>"; }).join("")
-        : '<div class="result"><div class="result-t">No match.</div><div class="result-s">Try another word, or <a href="tel:211" style="text-decoration:underline;font-weight:700">call 211</a> and a person will help.</div></div>';
+        : '<div class="result"><div class="result-t">' + L.none + '</div><div class="result-s">' + L.tryw + ' <a href="tel:211" style="text-decoration:underline;font-weight:700">' + L.call + "</a> " + L.tail + "</div></div>";
       out.className = "results on";
     }
     input.addEventListener("input", run);

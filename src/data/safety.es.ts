@@ -1,0 +1,126 @@
+import type { SafetyGuide } from "./safety";
+
+export const GUIDES_ES: SafetyGuide[] = [
+  {
+    slug: "flood", name: "Inundación", short: "Inundaciones repentinas, zonas quemadas, sacos de arena", color: "blue",
+    title: "Inundaciones en Flagstaff, AZ: sacos de arena y alertas",
+    desc: "Qué hacer en una inundación en Flagstaff: sacos de arena gratis en Thorpe Park, alertas del condado, zonas quemadas, calles cerradas y a quién llamar.",
+    intro: "En Flagstaff el agua sube rápido, sobre todo debajo de las zonas quemadas por incendios antiguos. Un pie (30 cm) de agua puede mover un carro.",
+    now: [
+      "Si el agua sube a su alrededor, vaya a un lugar más alto y llame al 911.",
+      "Nunca maneje ni camine por agua en movimiento. Dé la vuelta.",
+      "Llame al centro de llamadas del condado al (928) 679-8525 para saber de evacuaciones, sacos de arena y el estado de las calles.",
+      "Sacos de arena gratis que usted mismo llena: Thorpe Park, al norte de N. Aztec St, cerca de Frances Short Pond. Traiga una pala.",
+      "Si es adulto mayor o tiene una discapacidad y necesita ayuda con los sacos de arena, llame al (928) 213-2102.",
+    ],
+    ready: [
+      "Inscríbase en las alertas de emergencia del condado de Coconino en su teléfono.",
+      "Averigüe si vive en una zona quemada con riesgo de inundación: Schultz y Pipeline, Pipeline West, Museum, o Pocket y Oak Creek.",
+      "En temporada de monzón, tenga listos sacos de arena, una linterna, agua, medicinas y cargadores de teléfono.",
+      "Tome fotos de su casa y sus papeles ahora, para el seguro y la ayuda después.",
+    ],
+    links: [
+      { title: "Información de inundaciones de la Ciudad de Flagstaff", line: "Sacos de arena, medidores de arroyos, noticias.", url: "https://www.flagstaff.az.gov/4315/Flood-Information", phone: "(928) 213-2102" },
+      { title: "Preparación del condado para inundaciones", line: "Zonas quemadas con riesgo de inundación y cómo prepararse.", url: "https://www.coconino.az.gov/978/Flood-Preparedness-Information" },
+      { title: "Estaciones de sacos de arena del condado", line: "Mapas de todas las estaciones de sacos de arena.", url: "https://www.coconino.az.gov/2936/Sandbag-Information" },
+      { title: "Noticias del Flood Control District", line: "Noticias sobre obras y riesgo de inundación.", url: "https://www.coconino.az.gov/3439/Flood-Control-District-News-and-Updates" },
+      { title: "Riesgo de inundación en zonas quemadas", line: "Del National Weather Service en Flagstaff.", url: "https://www.weather.gov/fgz/FlagstaffBurnScarFloodRisk" },
+      { title: "Pluviómetros en vivo", line: "Cuánta lluvia ha caído y dónde.", url: "https://coconino.jefulleralert.com/jefmap/" },
+      { title: "Mapas de inundación de FEMA", line: "¿Su dirección está en una zona de inundación?", url: "https://msc.fema.gov/portal/home" },
+    ],
+    faqs: [
+      { q: "¿Dónde consigo sacos de arena gratis en Flagstaff?", a: "La Ciudad tiene sacos de arena gratis para llenar usted mismo en Thorpe Park, al norte de N. Aztec St, cerca de Frances Short Pond. Traiga su propia pala. El condado tiene más estaciones en su página de sacos de arena. Si es adulto mayor o tiene una discapacidad, llame al (928) 213-2102 para pedir ayuda." },
+      { q: "¿A quién llamo por inundaciones en Flagstaff?", a: "Llame al 911 si está en peligro. Para saber de evacuaciones, sacos de arena y el estado de las calles, llame al centro de llamadas del condado de Coconino al (928) 679-8525." },
+      { q: "¿Qué zonas de Flagstaff se inundan después de los incendios?", a: "El condado de Coconino tiene cuatro zonas quemadas con riesgo de inundación: Schultz y Pipeline, Pipeline West, Museum, y Pocket y Oak Creek. Una lluvia fuerte sobre una zona quemada puede mandar agua y lodo cuesta abajo en minutos." },
+    ],
+  },
+  {
+    slug: "fire", name: "Incendios y humo", short: "Niveles de evacuación, humo, reglas de fuego", color: "rust",
+    title: "Incendios en Flagstaff, AZ: evacuación, humo y alertas",
+    desc: "Qué significa Ready, Set, Go en Coconino, cómo recibir alertas de evacuación, dónde ver el humo y la calidad del aire, y reglas de fuego cerca de Flagstaff.",
+    intro: "El condado de Coconino usa tres niveles de evacuación: LISTOS (Ready), ATENTOS (Set), YA (Go). Sepa en cuál está usted.",
+    now: [
+      "YA (Go) quiere decir: salga ahora. No espere para empacar. Llame al 911 si no puede salir.",
+      "ATENTOS (Set) quiere decir: empaque el carro y esté listo para salir con poco aviso.",
+      "LISTOS (Ready) quiere decir: conozca su ruta de salida y mantenga su teléfono cargado.",
+      "Si hay mucho humo, quédese adentro con las ventanas y puertas cerradas.",
+      "¿No tiene carro o necesita ayuda para salir? Llame al centro de llamadas del condado al (928) 679-8525.",
+    ],
+    ready: [
+      "Inscríbase en las alertas de emergencia del condado de Coconino.",
+      "Busque su zona de evacuación en el mapa del condado.",
+      "Prepare una mochila de emergencia: agua, medicinas, identificación y papeles, cargadores, una muda de ropa, comida para mascotas.",
+      "Antes de hacer una fogata, revise las reglas de fuego del bosque. Cambian durante la temporada.",
+    ],
+    links: [
+      { title: "Ready, Set, Go (condado)", line: "Qué significa cada nivel de evacuación.", url: "https://www.coconino.az.gov/3129/Ready-Set-Go" },
+      { title: "Mapa de zonas de evacuación", line: "Encuentre su zona.", url: "https://coconinocounty.maps.arcgis.com/apps/instant/sidebar/index.html?appid=c579ef2e9406468d8575a289253d73d9" },
+      { title: "Coconino County Emergency Management", line: "Emergencias actuales y noticias.", url: "https://www.coconino.az.gov/207", phone: "(928) 679-8311" },
+      { title: "Mapa de incendios y humo", line: "Incendios y humo cerca de usted, de AirNow.", url: "https://fire.airnow.gov/" },
+      { title: "Reglas de fuego del Coconino National Forest", line: "Reglas para fogatas y estufas ahora mismo.", url: "https://fs.usda.gov/r03/coconino/fire/prevention/restrictions", phone: "(928) 226-4607" },
+      { title: "Incendios actuales (InciWeb)", line: "Noticias oficiales de incendios.", url: "https://inciweb.wildfire.gov/" },
+      { title: "Arizona Forestry and Fire Management", line: "Noticias y reglas de incendios del estado.", url: "https://dffm.az.gov/newsroom" },
+    ],
+    faqs: [
+      { q: "¿Qué significan Ready, Set, Go en el condado de Coconino?", a: "READY (LISTOS) quiere decir: prepárese ahora. SET (ATENTOS) quiere decir: esté alerta, empaque y esté listo para salir. GO (YA) quiere decir: salga ahora. Inscríbase en las alertas de emergencia del condado para recibir la llamada." },
+      { q: "¿Cómo recibo alertas de evacuación en Flagstaff?", a: "Inscríbase en el Coconino County Emergency Notification System. Manda alertas por llamada, texto y correo electrónico por incendios, inundaciones y otras emergencias." },
+      { q: "¿Dónde puedo ver el humo y la calidad del aire en Flagstaff?", a: "El mapa de incendios y humo de AirNow, en fire.airnow.gov, muestra el humo y la calidad del aire cerca de usted, y se actualiza durante el día." },
+    ],
+  },
+  {
+    slug: "winter", name: "Nieve y frío", short: "Mantenerse caliente, carreteras, refugio", color: "sky",
+    title: "Nieve y frío en Flagstaff, AZ: calor, refugio y carreteras",
+    desc: "Dónde calentarse en Flagstaff, cómo revisar carreteras en AZ511, reglas para estacionarse en invierno, limpieza de nieve y ayuda para pagar la calefacción.",
+    intro: "En Flagstaff las noches pueden ser muy heladas, muy por debajo del punto de congelación. Nadie tiene que quedarse afuera en ese frío.",
+    now: [
+      "Flagstaff Shelter Services está abierto las 24 horas: 4185 E. Huntington Dr, (928) 225-2533.",
+      "Si alguien afuera parece confundido, tiene mucho sueño o no deja de temblar, llame al 911. Son señales de hipotermia.",
+      "Revise las carreteras antes de manejar: llame al 511 o use az511.com.",
+      "Nunca caliente su casa con una estufa, un horno o un asador. El monóxido de carbono mata.",
+      "¿No puede pagar la calefacción? Llame al 211, o vea Dinero y cuentas en este sitio.",
+    ],
+    ready: [
+      "Tenga una cobija, agua, algo de comer y un cargador de teléfono en el carro.",
+      "Del 1 de noviembre al 1 de abril, no se estacione de noche en caminos del condado, y siga las reglas de estacionamiento de invierno de la Ciudad.",
+      "Arizona no prohíbe cortar la luz o el gas en invierno. Si está atrasado, pida ayuda pronto.",
+    ],
+    links: [
+      { title: "Carreteras en AZ511", line: "Cierres y reglas de cadenas, en vivo.", url: "https://www.az511.com/" },
+      { title: "Limpieza de nieve y hielo de la Ciudad", line: "Qué calles se limpian primero.", url: "https://www.flagstaff.az.gov/176/Snow-Ice-Operations" },
+      { title: "Reglas de estacionamiento de invierno de la Ciudad", line: "Evite una multa o una grúa.", url: "https://www.flagstaff.az.gov/4881/Winter-Parking-Ordinance" },
+      { title: "Ayuda con montones de nieve", line: "Para quien no puede quitar la nieve que deja la máquina.", url: "https://www.flagstaff.az.gov/4679/Snow-Berm-Relocation-Assistance" },
+      { title: "Limpieza de nieve del condado", line: "Caminos fuera de la ciudad.", url: "https://www.coconino.az.gov/1500" },
+    ],
+    faqs: [
+      { q: "¿Dónde puedo calentarme de noche en Flagstaff?", a: "Flagstaff Shelter Services, en 4185 E. Huntington Dr, está abierto las 24 horas para adultos. Llame al (928) 225-2533. Si es mujer con niños, llame a Hope Cottage al (928) 774-9270. Cuando hace muy mal tiempo, llame al 211 para preguntar por otros lugares para calentarse." },
+      { q: "¿Cómo reviso las carreteras de Flagstaff cuando hay nieve?", a: "Llame al 511 o entre a az511.com para ver cierres y reglas de cadenas en la I-17, la I-40 y las carreteras del estado." },
+      { q: "¿Me pueden cortar la luz o el gas en invierno en Arizona?", a: "Sí. La pausa de cortes en Arizona es para el verano, no para el invierno. Si está atrasado con un recibo, llame pronto a su compañía y al 211 para pedir ayuda." },
+    ],
+  },
+  {
+    slug: "power-and-water", name: "Luz, gas y agua", short: "Apagones, fugas de gas, problemas de agua", color: "amber",
+    title: "Apagón, fuga de gas o problema de agua en Flagstaff, AZ",
+    desc: "Mapa de apagones de APS, línea de fugas de gas de UniSource, Public Safety Power Shutoffs y el número de emergencias de agua de la Ciudad de Flagstaff.",
+    intro: "A quién llamar cuando se va la luz, la calefacción o el agua.",
+    now: [
+      "¿Huele a gas? Salga de inmediato, luego llame al 911 y a UniSource al (877) 837-4968.",
+      "¿Se fue la luz? Revise el mapa de apagones de APS. Mantenga el refrigerador cerrado.",
+      "¿Se rompió una tubería principal o no tiene agua? Llame a City Water Services al (928) 774-0262.",
+      "Si usa equipo médico que necesita electricidad, tenga un plan para ir a un lugar con luz.",
+    ],
+    ready: [
+      "En temporada de incendios, APS puede cortar la luz a propósito (un Public Safety Power Shutoff). Mantenga cargados sus teléfonos y baterías.",
+      "Tenga una linterna, no velas, donde la pueda encontrar en la oscuridad.",
+    ],
+    links: [
+      { title: "Mapa de apagones de APS", line: "Dónde no hay luz y cuándo debe volver.", url: "https://outagemap.aps.com/outageviewer/" },
+      { title: "Public Safety Power Shutoffs", line: "Por qué APS puede cortar la luz en temporada de incendios.", url: "https://www.flagstaff.az.gov/5115/Public-Safety-Power-Shutoff-PSPS" },
+      { title: "Problemas de gas de UniSource", line: "Problemas con el servicio de gas.", url: "https://www.uesaz.com/outages/", phone: "(877) 837-4968" },
+      { title: "City Water Services", line: "Emergencias de agua.", url: "https://www.flagstaff.az.gov/1275/Water-Services", phone: "(928) 774-0262" },
+    ],
+    faqs: [
+      { q: "¿Qué hago si huele a gas en Flagstaff?", a: "Salga del edificio de inmediato. Desde afuera, llame al 911 y a UniSource Energy Services al (877) 837-4968. No prenda ni apague las luces." },
+      { q: "¿A quién llamo por una emergencia de agua en Flagstaff?", a: "Llame a City of Flagstaff Water Services al (928) 774-0262." },
+    ],
+  },
+];

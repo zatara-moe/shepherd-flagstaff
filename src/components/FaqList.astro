@@ -1,8 +1,10 @@
 ---
 // Visible questions and answers. The same list feeds the FAQPage schema,
 // so what search engines read always matches what people see.
-export interface Props { faqs: { q: string; a: string }[]; title?: string }
-const { faqs, title = "Common questions" } = Astro.props;
+import { ui, type Lang } from "../i18n";
+export interface Props { faqs: { q: string; a: string }[]; title?: string; lang?: Lang }
+const { faqs, lang = "en" } = Astro.props;
+const title = Astro.props.title ?? ui(lang).faqTitle;
 ---
 {faqs.length > 0 && (
   <div>

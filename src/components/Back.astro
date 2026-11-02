@@ -1,6 +1,9 @@
 ---
-export interface Props { href?: string; label?: string }
-const { href = "/", label = "What do you need?" } = Astro.props;
+import { ui, lp, type Lang } from "../i18n";
+export interface Props { href?: string; label?: string; lang?: Lang }
+const { lang = "en" } = Astro.props;
+const href = Astro.props.href ?? lp(lang, "/");
+const label = Astro.props.label ?? ui(lang).back;
 ---
 <a href={href} class="back">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>

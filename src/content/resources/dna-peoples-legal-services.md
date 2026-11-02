@@ -14,5 +14,6 @@ address: "2323 E. Greenlaw Ln, Ste. 1, Flagstaff"
 website: "https://dnalegalservices.org"
 expect: "New cases are taken on Tuesdays. Call (800) 789-5781 toll-free if you are outside Flagstaff."
 order: 1
+es: {"summary": "Ayuda legal civil gratis", "description": "Ayuda legal gratis con desalojos, beneficios, asuntos de familia y problemas como consumidor si no puede pagar un abogado. Atiende al condado de Coconino y a miembros de las tribus Navajo y Hopi.", "tag": "Según ingresos", "hours": "Lun a vie de 8 am a 5 pm. Casos nuevos: mar de 9 a 11 am y de 1 a 3 pm.", "expect": "Los casos nuevos se reciben los martes. Llame gratis al (800) 789-5781 si está fuera de Flagstaff."}
 verified: "2026-11"
 ---

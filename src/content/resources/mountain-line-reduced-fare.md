@@ -10,5 +10,6 @@ phoneRaw: "9287796624"
 address: "216 W. Phoenix Ave, Flagstaff"
 website: "https://mountainline.az.gov/fares-passes-online/"
 order: 2
+es: {"summary": "Pasaje de autobús a mitad de precio", "description": "Jóvenes de 7-17 años, adultos de 60 años o más, personas con discapacidad o con Medicare, y veteranos o militares activos pagan $0.60 por viaje, $1.25 por día o $17 por 30 días. Muestre una identificación, como su tarjeta de Medicare con identificación con foto o una carta de SSDI."}
 verified: "2026-11"
 ---

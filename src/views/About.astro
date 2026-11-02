@@ -1,0 +1,58 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Back from "../components/Back.astro";
+import { breadcrumb } from "../lib/site";
+import { DLC } from "../data/family";
+import { lp, type Lang } from "../i18n";
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === "es";
+const count = (await getCollection("resources")).length;
+const dlc = es ? `${DLC}/es/` : `${DLC}/`;
+---
+{es ? (
+<Layout narrow title="Sobre Shepherd Flagstaff" description="Quién hace Shepherd Flagstaff, cómo se revisa cada lugar y cómo avisarnos si un número está mal." schema={[breadcrumb([{ name: "Acerca de", path: lp(lang, "/about/") }], lang)]}>
+  <div class="w"><Back lang={lang} /><h1 style="margin-top:6px">Sobre Shepherd Flagstaff</h1></div>
+  <section style="padding-top:4px">
+    <div class="w prose">
+      <div class="card"><h2 class="card-title">Qué es esto</h2>
+        <p class="card-desc">Una guía gratis de ayuda real en Flagstaff, Arizona: {count} lugares para comida, refugio, cuentas, salud, ayuda legal, familias y más, además de guías para incendios, inundaciones y nieve. Está hecha para el teléfono, porque es lo que la mayoría de la gente trae consigo.</p>
+        <p class="card-desc">Sin cuenta, sin anuncios, sin rastreo y nada que vender.</p></div>
+      <div class="card"><h2 class="card-title">En español</h2>
+        <p class="card-desc">Toda esta guía está en español. Los nombres de los lugares están en inglés porque así se llaman. Muchos lugares atienden solo en inglés; el 211 tiene personal que habla español y le puede ayudar a llamar.</p></div>
+      <div class="card"><h2 class="card-title">Quién la hace</h2>
+        <p class="card-desc">Hope for Americans, un grupo de sitios web gratis hechos en Flagstaff. Las mismas personas hacen <a href={dlc} target="_blank" rel="noopener">Digital Lutheran Church</a>, MOE, Mama Shepherd, Free Constitution y Free Scripture.</p>
+        <p class="card-desc">Este trabajo nace de la creencia luterana de que la gracia no se gana, y la ayuda tampoco debería ganarse. No tiene que compartir esa fe, ni ninguna, para usar este sitio. A nadie que llame a un número de aquí le van a preguntar qué cree.</p></div>
+      <div class="card"><h2 class="card-title">Cómo se revisa</h2>
+        <p class="card-desc">Cada lugar se revisa a mano con su propio sitio web o con una fuente oficial del condado o del estado. La fecha "Revisado" en cada lugar es la última vez que se hizo. El sitio no se publica si algún lugar pasa más de seis meses sin revisión.</p>
+        <p class="card-desc">Los horarios cambian, sobre todo en días festivos y emergencias. Si puede, llame antes.</p></div>
+      <div class="card"><h2 class="card-title">Iglesias</h2>
+        <p class="card-desc">Este sitio incluye programas comunitarios abiertos a todos, aunque algunos los manejen grupos de fe, como el Salvation Army y Sunshine Rescue Mission. No incluye ni compara congregaciones locales. Las oraciones de este sitio llevan a Digital Lutheran Church, la iglesia en línea que hicimos para quien no puede ir a una en persona.</p></div>
+      <div class="card"><h2 class="card-title">¿Algo está mal?</h2>
+        <p class="card-desc">Si un número no funciona o un lugar se mudó, avísenos por <a href="https://hopeforamericans.net" target="_blank" rel="noopener">Hope for Americans</a> y lo arreglamos. Mientras tanto, el 211 siempre le puede ayudar.</p></div>
+    </div>
+  </section>
+</Layout>
+) : (
+<Layout narrow title="About Shepherd Flagstaff" description="Who builds Shepherd Flagstaff, how every listing gets checked, and how to report a wrong number." schema={[breadcrumb([{ name: "About", path: "/about/" }])]}>
+  <div class="w"><Back lang={lang} /><h1 style="margin-top:6px">About Shepherd Flagstaff</h1></div>
+  <section style="padding-top:4px">
+    <div class="w prose">
+      <div class="card"><h2 class="card-title">What this is</h2>
+        <p class="card-desc">A free guide to real help in Flagstaff, Arizona: {count} places for food, shelter, bills, health, legal help, families and more, plus guides for fire, flood and snow. It's built for a phone, because that's what most people have with them. The whole guide is also in Spanish.</p>
+        <p class="card-desc">No account, no ads, no tracking, and nothing to sell.</p></div>
+      <div class="card"><h2 class="card-title">Who builds it</h2>
+        <p class="card-desc">Hope for Americans, a group of free websites built in Flagstaff. The same people build <a href={dlc} target="_blank" rel="noopener">Digital Lutheran Church</a>, MOE, Mama Shepherd, Free Constitution and Free Scripture.</p>
+        <p class="card-desc">The work comes from the Lutheran belief that grace isn't earned, and help shouldn't have to be either. You don't need to share that faith, or any faith, to use this site. Nobody who calls a number here will be asked what they believe.</p></div>
+      <div class="card"><h2 class="card-title">How listings are checked</h2>
+        <p class="card-desc">Every place is checked by hand against its own website or an official county or state source. The "Checked" date on each place is the last time that happened. The site won't publish if any listing goes more than six months without a check.</p>
+        <p class="card-desc">Hours change, especially around holidays and emergencies. If you can, call ahead.</p></div>
+      <div class="card"><h2 class="card-title">Churches</h2>
+        <p class="card-desc">This site lists community programs that serve anyone, including some run by faith groups, such as the Salvation Army and Sunshine Rescue Mission. It doesn't list or rank local congregations. The prayers on this site link to Digital Lutheran Church, the online church we built for people who can't get to one in person.</p></div>
+      <div class="card"><h2 class="card-title">Something wrong?</h2>
+        <p class="card-desc">If a number doesn't work or a place has moved, tell us through <a href="https://hopeforamericans.net" target="_blank" rel="noopener">Hope for Americans</a> and it'll be fixed. In the meantime, 211 can always help.</p></div>
+    </div>
+  </section>
+</Layout>
+)}

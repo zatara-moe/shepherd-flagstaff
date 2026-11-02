@@ -11,5 +11,6 @@ sms: "741741"
 open247: true
 website: "https://www.crisistextline.org"
 order: 2
+es: {"summary": "Mande un texto en lugar de hablar", "description": "Apoyo gratis en crisis por mensaje de texto, para cuando no puede hablar en voz alta. Mande la palabra HOME al 741741 para empezar.", "tag": "24/7"}
 verified: "2026-11"
 ---

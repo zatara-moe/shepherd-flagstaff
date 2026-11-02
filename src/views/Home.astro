@@ -1,0 +1,134 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Search from "../components/Search.astro";
+import FaqList from "../components/FaqList.astro";
+import CallBox from "../components/CallBox.astro";
+import { CATEGORIES, GROUPS, catName, catSub, groupName } from "../categories";
+import { GUIDES } from "../data/safety";
+import { GUIDES_ES } from "../data/safety.es";
+import { SITES } from "../data/family";
+import { SITES_ES } from "../data/family.es";
+import { placesFor, faqSchema } from "../lib/site";
+import { lp, type Lang } from "../i18n";
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === "es";
+
+const all = await getCollection("resources");
+const countFor = (id: string) => placesFor(all, id).length;
+
+// Visible on the page and fed to FAQPage schema from this one list.
+const FAQS = es ? [
+  { q: "¿Dónde consigo comida gratis en Flagstaff, Arizona?", a: "Flagstaff Family Food Center sirve una cena caliente gratis todos los días, de 4 a 5:30 pm, en 1903 N. 2nd St. No piden papeles. Sunshine Rescue Mission sirve comidas a las 7 am, 12 pm y 6 pm, abiertas a todos." },
+  { q: "¿Hay un refugio de emergencia abierto esta noche en Flagstaff?", a: "Sí. Flagstaff Shelter Services, en 4185 E. Huntington Dr, está abierto las 24 horas para adultos. El registro empieza a las 4:30 pm. Llame al (928) 225-2533." },
+  { q: "¿Dónde consigo ayuda para pagar la renta o la luz en Flagstaff?", a: "Llame a Coconino County Human Services al (928) 679-7453, o marque 211. APS y UniSource tienen descuentos mensuales para hogares de bajos ingresos." },
+  { q: "¿Hay clínicas gratis en Flagstaff, Arizona?", a: "Sí. Poore Medical Clinic es gratis para residentes del condado sin seguro que califican: (928) 213-5543. Elk Ridge Community Health, antes North Country HealthCare, cobra según sus ingresos: (928) 522-9400." },
+  { q: "¿Hay ayuda en español en Flagstaff?", a: "Sí. El 211 atiende en español y en inglés, y le dice a dónde ir. La línea 988 también atiende en español. Muchos otros lugares atienden solo en inglés, así que el 211 es un buen primer paso." },
+  { q: "¿Cómo recibo alertas de incendios e inundaciones en Flagstaff?", a: "Inscríbase en el Coconino County Emergency Notification System. Envía alertas de evacuación e inundación por llamada, texto y correo. Durante una emergencia, el centro de llamadas del condado es el (928) 679-8525." },
+  { q: "¿Shepherd Flagstaff es gratis?", a: "Sí. Sin cuenta, sin anuncios y sin rastreo. Cada lugar se revisa a mano, y la fecha de la última revisión aparece en cada uno." },
+] : [
+  { q: "Where can I get free food in Flagstaff, Arizona?", a: "Flagstaff Family Food Center serves a free hot dinner every day, 4 to 5:30 pm, at 1903 N. 2nd St. No paperwork. Sunshine Rescue Mission serves meals at 7 am, noon and 6 pm, open to anyone." },
+  { q: "Is there an emergency shelter in Flagstaff open tonight?", a: "Yes. Flagstaff Shelter Services at 4185 E. Huntington Dr is open 24 hours for adults. Check-in begins at 4:30 pm. Call (928) 225-2533." },
+  { q: "Where can I get help paying rent or utilities in Flagstaff?", a: "Call Coconino County Human Services at (928) 679-7453, or dial 211. APS and UniSource both offer monthly discounts for low-income households." },
+  { q: "Are there free clinics in Flagstaff, Arizona?", a: "Yes. Poore Medical Clinic is free for uninsured county residents who qualify: (928) 213-5543. Elk Ridge Community Health, formerly North Country HealthCare, charges on a sliding scale: (928) 522-9400." },
+  { q: "What crisis lines are available in Flagstaff?", a: "Call or text 988 any time. Text HOME to 741741. The Coconino County crisis line, (877) 756-4090, can send a mobile team to you. Dial 211 for any other help, in English or Spanish." },
+  { q: "How do I get emergency alerts for fire and flood in Flagstaff?", a: "Sign up for the Coconino County Emergency Notification System. It sends evacuation and flood alerts by call, text and email. During an emergency, the county call center is (928) 679-8525." },
+  { q: "Is Shepherd Flagstaff free?", a: "Yes. No account, no ads and no tracking. Every place is checked by hand, and the date it was last checked is shown on it." },
+];
+const guides = es ? GUIDES_ES : GUIDES;
+const sites = es ? SITES_ES : SITES;
+const T = es ? {
+  title: "Ayuda gratis en Flagstaff, AZ: comida, refugio, renta, crisis",
+  desc: `Ayuda gratis en Flagstaff, Arizona, revisada a mano: ${all.length} lugares para comida, refugio, renta y cuentas, clínicas, ayuda legal, líneas de crisis y más.`,
+  h1: "¿Qué necesita?", lead: "Ayuda gratis cerca de usted. Cada lugar tiene su horario, un número para llamar y la fecha de la última revisión.",
+  t1: ["Números de emergencia", "911, 988, líneas de crisis"], t2: ["Incendios, inundaciones y nieve", "Qué hacer, alertas, sacos de arena"],
+  t3: ["Oración y calma", "Para un momento difícil"], t4: ["Juegos para niños", "Gratis, sin descargar"],
+  safeH: "Listos para incendios, inundaciones y nieve", safeI: "Qué hacer y dónde están los avisos oficiales.",
+  famH: "Más ayuda gratis, en cualquier lugar", famI: "Sitios gratis de las mismas personas que hicieron este. Sin anuncios, sin cuentas.",
+  places: "lugares", kicker: "Flagstaff, Arizona",
+  esNote: "Muchos lugares atienden solo en inglés. El 211 tiene personal que habla español y le puede ayudar.",
+} : {
+  title: "Free help in Flagstaff, AZ: food, shelter, rent, crisis",
+  desc: `Free help in Flagstaff, Arizona, checked by hand: ${all.length} places for food, shelter, rent and bills, clinics, legal aid, crisis lines, veterans, families and more.`,
+  h1: "What do you need?", lead: "Free help near you. Every place has its hours, a number to call, and the date we last checked it.",
+  t1: ["Emergency numbers", "911, 988, crisis lines"], t2: ["Fire, flood and snow", "What to do, alerts, sandbags"],
+  t3: ["Prayer and quiet", "For a hard moment"], t4: ["Games for kids", "Free, no download"],
+  safeH: "Ready for fire, flood and snow", safeI: "What to do, and where the official updates are.",
+  famH: "More free help, anywhere", famI: "Free sites from the same people who built this one. No ads, no accounts.",
+  places: "places", kicker: "Flagstaff, Arizona", esNote: "",
+};
+---
+<Layout title={T.title} description={T.desc} schema={[faqSchema(FAQS)]} fullNotice og={es ? "/og/es/home.png" : "/og/home.png"}>
+  <div class="hero">
+    <div class="w">
+      <span class="kicker">{T.kicker}</span>
+      <h1>{T.h1}</h1>
+      <p class="lead">{T.lead}</p>
+      {T.esNote && <p class="lead es-note">{T.esNote}</p>}
+      <Search lang={lang} />
+    </div>
+  </div>
+
+  <section style="padding-top:0">
+    <div class="w">
+      <div class="tiles">
+        <a href={lp(lang, "/emergency/")} class="tile tile-urgent"><span class="tile-name">{T.t1[0]}</span><span class="tile-sub">{T.t1[1]}</span></a>
+        <a href={lp(lang, "/safety/")} class="tile"><span class="tile-name">{T.t2[0]}</span><span class="tile-sub">{T.t2[1]}</span></a>
+        <a href={lp(lang, "/quiet/")} class="tile"><span class="tile-name">{T.t3[0]}</span><span class="tile-sub">{T.t3[1]}</span></a>
+        <a href={lp(lang, "/kids-corner/")} class="tile"><span class="tile-name">{T.t4[0]}</span><span class="tile-sub">{T.t4[1]}</span></a>
+      </div>
+
+      {GROUPS.map((g) => (
+        <>
+          <h2 class="group-h">{groupName(g, lang)}</h2>
+          <div class="cat-list">
+            {CATEGORIES.filter((c) => c.group === g.id).map((c) => (
+              <a href={lp(lang, `/${c.id}/`)} class="cat-item">
+                <span class={`cat-icon cat-${c.color}`}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={c.icon} aria-hidden="true" />
+                </span>
+                <div class="cat-text">
+                  <div class="cat-name">{catName(c, lang)}</div>
+                  <div class="cat-sub">{catSub(c, lang)} <span class="cat-count">&middot;&nbsp;{countFor(c.id)}&nbsp;{T.places}</span></div>
+                </div>
+                <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </a>
+            ))}
+          </div>
+        </>
+      ))}
+    </div>
+  </section>
+
+  <section><div class="w"><CallBox lang={lang} /></div></section>
+
+  <section>
+    <div class="w">
+      <h2>{T.safeH}</h2>
+      <p class="sec-intro">{T.safeI}</p>
+      <div class="tiles">
+        {guides.map((g) => (
+          <a href={lp(lang, `/safety/${g.slug}/`)} class="tile"><span class="tile-name">{g.name}</span><span class="tile-sub">{g.short}</span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <h2>{T.famH}</h2>
+      <p class="sec-intro">{T.famI}</p>
+      <div class="cat-list">
+        {sites.map((s) => (
+          <a href={s.url} class="cat-item" target="_blank" rel="noopener">
+            <div class="cat-text"><div class="cat-name">{s.name}</div><div class="cat-sub">{s.line}</div></div>
+            <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section><div class="w"><FaqList faqs={FAQS} lang={lang} /></div></section>
+</Layout>

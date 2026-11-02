@@ -10,5 +10,6 @@ phoneRaw: "18779278387"
 open247: true
 website: "https://www.vetcenter.va.gov/"
 order: 5
+es: {"summary": "Hable con otro veterano de combate", "description": "Los veteranos de combate y sus familias pueden llamar a cualquier hora para hablar sobre la vida militar o el regreso a casa. Quienes contestan son veteranos de combate o sus familiares."}
 verified: "2026-11"
 ---

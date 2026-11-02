@@ -12,5 +12,6 @@ address: "11665 N. Highway 89, Flagstaff"
 website: "https://highcountryhumane.org/pet-food-bank/"
 bring: "Proof of AHCCCS, WIC, SNAP, SSI, SSDI or unemployment."
 order: 1
+es: {"summary": "Comida gratis para perros y gatos, cada mes", "description": "Una vez al mes, hasta 10 lbs de comida para perro o 5 lbs de comida para gato por mascota. Traiga comprobante de AHCCCS, WIC, SNAP, SSI, SSDI o desempleo.", "hours": "Jue a mar de 11 am a 5 pm. Cerrado los miércoles.", "bring": "Comprobante de AHCCCS, WIC, SNAP, SSI, SSDI o desempleo."}
 verified: "2026-11"
 ---

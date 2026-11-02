@@ -10,5 +10,6 @@ phoneRaw: "9282132730"
 address: "3481 N. Fanning Dr, Flagstaff"
 website: "https://www.flagstaff.az.gov/4372/Housing-Section"
 order: 6
+es: {"summary": "Section 8 y vivienda pública", "description": "Solicite vales de Section 8 (ayuda para la renta) y vivienda pública. Las listas de espera son largas, así que solicite temprano, aun antes de necesitarlo. Llame antes para saber el horario de la oficina.", "tag": "Solicite temprano"}
 verified: "2026-11"
 ---

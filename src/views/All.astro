@@ -1,0 +1,52 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Back from "../components/Back.astro";
+import Search from "../components/Search.astro";
+import { CATEGORIES, catName } from "../categories";
+import { placesFor, placeUrl, pt, breadcrumb } from "../lib/site";
+import { lp, type Lang } from "../i18n";
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === "es";
+const all = await getCollection("resources");
+const grouped = CATEGORIES.map((c) => ({ cat: c, items: placesFor(all, c.id) }));
+const T = es ? {
+  title: "Todos los recursos gratis de Flagstaff, AZ, en una lista",
+  desc: `Los ${all.length} lugares gratis de Flagstaff, Arizona en una página: comida, refugio, cuentas, clínicas, ayuda legal, líneas de crisis, veteranos, familias y más.`,
+  h1: "Todos los lugares", intro: `Los ${all.length} lugares. Busque, o vaya a una necesidad.`, ph: "Buscar en todos los lugares",
+} : {
+  title: "Every free resource in Flagstaff, AZ, in one list",
+  desc: `All ${all.length} free places in Flagstaff, Arizona on one page: food, shelter, bills, clinics, legal aid, crisis lines, veterans, families and more.`,
+  h1: "Every place, one list", intro: `All ${all.length} places. Search, or jump to a need.`, ph: "Search every place",
+};
+---
+<Layout title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/all/") }], lang)]}>
+  <div class="w">
+    <Back lang={lang} />
+    <h1 style="margin-top:6px">{T.h1}</h1>
+    <p class="sec-intro">{T.intro}</p>
+    <Search id="qa" placeholder={T.ph} lang={lang} />
+    <div class="chips" style="margin:16px 0 4px">
+      {CATEGORIES.map((c) => <a class="chip" href={`#${c.id}`}>{catName(c, lang)}</a>)}
+    </div>
+  </div>
+  {grouped.map(({ cat, items }) => (
+    <section style="padding-top:18px">
+      <div class="w">
+        <h2 id={cat.id}><a href={lp(lang, `/${cat.id}/`)}>{catName(cat, lang)}</a></h2>
+        <div class="cat-list">
+          {items.map((p) => (
+            <a href={lp(lang, placeUrl(p))} class="cat-item">
+              <div class="cat-text">
+                <div class="cat-name">{p.data.title}</div>
+                <div class="cat-sub">{pt(p, "summary", lang)}{p.data.phone && <span class="cat-count"> &middot; {p.data.phone}</span>}</div>
+              </div>
+              <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+</Layout>

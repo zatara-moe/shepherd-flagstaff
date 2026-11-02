@@ -12,5 +12,6 @@ open: [{"days": ["Mo", "Tu", "We", "Th"], "opens": "07:00", "closes": "12:00"}, 
 address: "2625 N. King St, Flagstaff"
 website: "https://www.coconino.az.gov/235/Teen-Sexual-Health-Services"
 order: 4
+es: {"summary": "Vacunas para niños y salud para adolescentes", "description": "Todas las vacunas recomendadas para niños. Los jóvenes de 13-19 años pueden recibir anticonceptivos, pruebas de infecciones de transmisión sexual (ITS) y pruebas de embarazo sin permiso de sus padres. Gratis para jóvenes de 17 años o menos, $20 para jóvenes de 18-19 años.", "hours": "Lun a jue de 7 am a 12 pm (mediodía) y de 1 a 6 pm. Jóvenes sin cita mié y jue de 1 a 5 pm."}
 verified: "2026-11"
 ---

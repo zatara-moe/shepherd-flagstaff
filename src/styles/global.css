@@ -517,3 +517,19 @@ h2 { font-family: var(--display); font-size: var(--fs-2xl); font-weight: 500;
 :root[data-read="easy"] .wm { font-size: var(--fs-base); }
 :root[data-read="easy"] .crisis-in { gap: 4px; }
 :root[data-read="easy"] .crisis-in a { padding: 4px 5px; }
+
+/* v3.3: language button and Spanish note */
+.lang-btn { font-weight: 700; color: var(--sage-dk); border: 1.5px solid var(--border); }
+.es-note { font-size: var(--fs-base-tight); color: var(--ink3); margin-top: 8px; }
+@media (max-width: 380px) { .menu-word { display: none; } .lang-btn { padding: 0 8px; } }
+.lang-short { display: none; }
+@media (max-width: 480px) {
+  .lang-long, .menu-word { display: none; }
+  .lang-short { display: inline; }
+  .top-in { padding: 0 12px; }
+  .top-tools { gap: 2px; }
+  .tool-btn { min-width: 42px; padding: 0 8px; }
+  .wm { font-size: var(--fs-base); }
+  .crisis-in { gap: 2px; padding: 6px 8px; }
+  .crisis-in a { padding: 4px 6px; font-size: var(--fs-sm); }
+}

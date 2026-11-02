@@ -10,5 +10,6 @@ phone: "(855) 432-7587"
 phoneRaw: "8554327587"
 website: "https://www.healthearizonaplus.gov"
 order: 6
+es: {"summary": "Seguro médico gratis del estado", "description": "Cobertura médica gratis o a muy bajo costo. Muchas familias que trabajan califican. Cubre doctor, dentista, medicinas y salud mental. Solicite en línea o por teléfono.", "tag": "Solicite en línea"}
 verified: "2026-11"
 ---

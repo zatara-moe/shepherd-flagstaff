@@ -9,5 +9,6 @@ phone: "(928) 679-7428"
 phoneRaw: "9286797428"
 website: "https://www.coconino.az.gov/151/Senior-Nutrition-Programs"
 order: 3
+es: {"summary": "Almuerzo a domicilio para adultos mayores que no pueden salir", "description": "Almuerzos entre semana llevados a adultos mayores que no pueden salir de casa en Flagstaff y Williams. Llame a Coconino County Senior Services para ver si califica."}
 verified: "2026-11"
 ---

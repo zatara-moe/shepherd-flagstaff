@@ -9,5 +9,6 @@ phone: "(928) 526-2211"
 phoneRaw: "9285262211"
 website: "https://hotfood.org"
 order: 3
+es: {"summary": "Comida que llega a su vecindario", "description": "Comida gratis en paradas por todo Flagstaff cada semana, incluyendo escuelas y Coconino Community College. Llame para saber las paradas de esta semana.", "tag": "Móvil"}
 verified: "2026-11"
 ---

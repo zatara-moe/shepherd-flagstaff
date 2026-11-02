@@ -1,0 +1,68 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Back from "../components/Back.astro";
+import { breadcrumb } from "../lib/site";
+import { COUNTY_CALL, ALERTS_SIGNUP } from "../data/safety";
+import { lp, type Lang } from "../i18n";
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === "es";
+
+// Every number here was checked against the line's own site, Nov 2026.
+// This page is saved for offline use the first time anyone opens the site.
+const lines = es ? [
+  { name: "Emergencia", num: "911", href: "tel:911", note: "Policía, bomberos o una emergencia médica que está pasando ahora." },
+  { name: "988 Línea de Prevención del Suicidio y Crisis", num: "988", href: "tel:988", note: "Llame o mande mensaje, a cualquier hora. Para español, marque 2. No tiene que estar en crisis para llamar." },
+  { name: "Crisis Text Line", num: "Mande AYUDA al 741741", href: "sms:741741", note: "Apoyo por mensaje de texto, para cuando no puede hablar en voz alta." },
+  { name: "Línea de crisis del condado de Coconino", num: "(877) 756-4090", href: "tel:18777564090", note: "Crisis de salud mental. Un equipo móvil puede ir a donde usted está." },
+  { name: "Línea de violencia doméstica", num: "(800) 799-7233", href: "tel:18007997233", note: "Ayuda confidencial y un plan de seguridad, a cualquier hora. Hablan español." },
+  { name: "Línea de crisis para veteranos", num: "988, luego 1", href: "tel:988", note: "Para veteranos, militares y sus familias. O mande mensaje al 838255." },
+  { name: "Control de envenenamiento", num: "(800) 222-1222", href: "tel:18002221222", note: "Si tragó algo o tiene una mala reacción. Gratis, a cualquier hora." },
+  { name: "Línea de ayuda de SAMHSA", num: "(800) 662-4357", href: "tel:18006624357", note: "Uso de drogas o alcohol y salud mental, a cualquier hora, en español e inglés." },
+  { name: "Centro de llamadas de emergencia del condado", num: COUNTY_CALL.phone, href: `tel:${COUNTY_CALL.raw}`, note: "Durante incendios e inundaciones: evacuaciones, sacos de arena, calles cerradas." },
+  { name: "211 Arizona", num: "211", href: "tel:211", note: "Una persona real que le dice a dónde ir. En español e inglés." },
+] : [
+  { name: "Emergency", num: "911", href: "tel:911", note: "Police, fire, or a medical emergency happening now." },
+  { name: "988 Suicide and Crisis Lifeline", num: "988", href: "tel:988", note: "Call or text, any time. You don't have to be in crisis to reach out." },
+  { name: "Crisis Text Line", num: "Text HOME to 741741", href: "sms:741741", note: "For when you can't talk out loud." },
+  { name: "Coconino County crisis line", num: "(877) 756-4090", href: "tel:18777564090", note: "Mental health crisis. A mobile team can come to you." },
+  { name: "Domestic violence hotline", num: "(800) 799-7233", href: "tel:18007997233", note: "Confidential help and safety planning, any time. Or text START to 88788." },
+  { name: "Veterans Crisis Line", num: "988, then press 1", href: "tel:988", note: "For veterans, service members and families. Or text 838255." },
+  { name: "Poison Control", num: "(800) 222-1222", href: "tel:18002221222", note: "Swallowed something, or a bad reaction. Free, any time." },
+  { name: "SAMHSA helpline", num: "(800) 662-4357", href: "tel:18006624357", note: "Substance use and mental health referrals, any time, English and Spanish." },
+  { name: "County emergency call center", num: COUNTY_CALL.phone, href: `tel:${COUNTY_CALL.raw}`, note: "During fires and floods: evacuations, sandbags, road closures." },
+  { name: "211 Arizona", num: "211", href: "tel:211", note: "A real person who can point you to the right help. English and Spanish." },
+];
+const T = es ? {
+  title: "Números de emergencia y crisis en Flagstaff, AZ",
+  desc: "Números de emergencia para Flagstaff, Arizona: 911, 988 (marque 2 para español), línea de crisis del condado (877) 756-4090, violencia doméstica, veteranos y 211.",
+  h1: "Números de emergencia", intro: "Gratis y confidencial. Toque para llamar o mandar mensaje. Esta página funciona sin señal después de abrirla una vez.",
+  call: "Llamar al", alerts: "inscríbase en las alertas de emergencia del condado de Coconino", alertsPre: "Para recibir alertas de incendios e inundaciones en su teléfono,", crumb: "Números de emergencia",
+} : {
+  title: "Emergency and crisis numbers for Flagstaff, AZ",
+  desc: "Emergency and crisis numbers for Flagstaff, Arizona: 911, 988, Crisis Text Line, Coconino County crisis line (877) 756-4090, domestic violence, veterans and 211.",
+  h1: "Emergency numbers", intro: "Free and confidential. Tap to call or text. This page works even with no signal once you've opened it.",
+  call: "Call", alerts: "sign up for Coconino County emergency alerts", alertsPre: "For fire and flood alerts on your phone,", crumb: "Emergency numbers",
+};
+---
+<Layout narrow title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.crumb, path: lp(lang, "/emergency/") }], lang)]} og={es ? "/og/es/emergency.png" : "/og/emergency.png"}>
+  <div class="w">
+    <Back lang={lang} />
+    <h1 style="margin-top:6px">{T.h1}</h1>
+    <p class="sec-intro">{T.intro}</p>
+  </div>
+  <section style="padding-top:4px">
+    <div class="w">
+      {lines.map((l) => (
+        <article class="card">
+          <h2 class="card-title" style="margin:0">{l.name}</h2>
+          <p class="card-desc">{l.note}</p>
+          <div class="actions">
+            <a class="btn btn-call" href={l.href}>{/^(Text|Mande)/.test(l.num) ? l.num : `${T.call} ${l.num}`}</a>
+          </div>
+        </article>
+      ))}
+      <p class="sec-intro">{T.alertsPre} <a href={ALERTS_SIGNUP} target="_blank" rel="noopener" style="color:var(--sage-dk);font-weight:700;text-decoration:underline">{T.alerts}</a>.</p>
+    </div>
+  </section>
+</Layout>

@@ -12,5 +12,6 @@ open: [{"days": ["Tu", "We", "Th", "Fr", "Sa"], "opens": "09:00", "closes": "13:
 address: "3805 E. Huntington Dr, Flagstaff"
 website: "https://hotfood.org"
 order: 2
+es: {"summary": "Cajas de comida de emergencia", "description": "Cajas de comida de emergencia gratis para llevar a casa.", "tag": "Cajas de comida", "hours": "Cajas de comida mar a sáb de 9 am a 1 pm."}
 verified: "2026-11"
 ---

@@ -6,6 +6,10 @@
 // smoke, winter), so the "what to do" is always one tap away.
 // If the request fails (no signal, NWS down), nothing shows and nothing
 // breaks: the safety pages still have every official link.
+import { ui, lp, NWS_ES, type Lang } from "../i18n";
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui(lang);
 ---
 <div class="alert" id="nwsAlert" role="status" aria-live="polite" hidden>
   <div class="alert-in">
@@ -14,16 +18,16 @@
       <div class="alert-title" id="nwsAlertTitle"></div>
       <div class="alert-when" id="nwsAlertWhen"></div>
       <div class="alert-links">
-        <a href="/safety/" id="nwsAlertGuide">What to do</a>
+        <a href={lp(lang, "/safety/")} id="nwsAlertGuide">{t.alertWhat}</a>
         <span aria-hidden="true">&middot;</span>
-        <a href="tel:9286798525">County line (928) 679-8525</a>
+        <a href="tel:9286798525">{t.alertCounty}</a>
         <span aria-hidden="true">&middot;</span>
-        <a href="https://forecast.weather.gov/MapClick.php?lat=35.1983&lon=-111.6513" target="_blank" rel="noopener">Weather Service</a>
+        <a href="https://forecast.weather.gov/MapClick.php?lat=35.1983&lon=-111.6513" target="_blank" rel="noopener">{t.alertNws}</a>
       </div>
     </div>
   </div>
 </div>
-<script is:inline>
+<script is:inline define:vars={{ L: { now: t.alertNow, until: t.alertUntil, per: t.alertPer, es: lang === "es", map: lang === "es" ? NWS_ES : {}, pre: lang === "es" ? "/es" : "" } }}>
   (function () {
     var box = document.getElementById("nwsAlert");
     if (!box || !window.fetch) return;
@@ -50,16 +54,16 @@
         var seen = {}, names = [];
         list.forEach(function (p) { if (!seen[p.event]) { seen[p.event] = 1; names.push(p.event); } });
         var top = list[0];
-        document.getElementById("nwsAlertTitle").textContent = "Now in Flagstaff: " + names.slice(0, 3).join(", ");
+        document.getElementById("nwsAlertTitle").textContent = L.now + names.slice(0, 3).map(function (n) { return L.map[n] || n; }).join(", ");
         var until = top.ends || top.expires;
         if (until) {
           try {
-            document.getElementById("nwsAlertWhen").textContent = "Until " + new Date(until).toLocaleString("en-US", {
-              timeZone: "America/Phoenix", weekday: "short", hour: "numeric", minute: "2-digit" }) + ", per the National Weather Service";
+            document.getElementById("nwsAlertWhen").textContent = L.until + new Date(until).toLocaleString(L.es ? "es-US" : "en-US", {
+              timeZone: "America/Phoenix", weekday: "short", hour: "numeric", minute: "2-digit" }) + L.per;
           } catch (e) {}
         }
         for (var i = 0; i < GUIDES.length; i++) {
-          if (GUIDES[i][0].test(top.event)) { document.getElementById("nwsAlertGuide").href = GUIDES[i][1]; break; }
+          if (GUIDES[i][0].test(top.event)) { document.getElementById("nwsAlertGuide").href = L.pre + GUIDES[i][1]; break; }
         }
         box.hidden = false;
       })

@@ -1,0 +1,73 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ResourceCard from "../components/ResourceCard.astro";
+import Back from "../components/Back.astro";
+import CallBox from "../components/CallBox.astro";
+import { categoryById, catName } from "../categories";
+import { placeSchema, breadcrumb, verifiedDate, needsOf, placesFor, placeUrl, pt, SITE, type Place } from "../lib/site";
+import { ui, lp, monthLabel, type Lang } from "../i18n";
+export interface Props { lang: Lang; place: Place; all: Place[] }
+const { lang, place, all } = Astro.props;
+const t = ui(lang);
+const d = place.data;
+const main = categoryById(d.category)!;
+const needs = needsOf(place).map((n) => categoryById(n)!).filter(Boolean);
+const nearby = placesFor(all, d.category).filter((p) => p.slug !== place.slug).slice(0, 4);
+const here = lp(lang, placeUrl(place));
+const expect = pt(place, "expect", lang), bring = pt(place, "bring", lang), languages = pt(place, "languages", lang);
+
+// Short enough for search results: the place, then the town.
+const town = lang === "es" ? "en Flagstaff, AZ" : "in Flagstaff, AZ";
+const title = `${d.title} ${town}`.length <= 60 ? `${d.title} ${town}` : lang === "es" ? `${d.title}: ayuda en Flagstaff` : `${d.title}, Flagstaff`;
+const desc = `${pt(place, "description", lang)}${d.phone ? ` ${lang === "es" ? "Llame al" : "Call"} ${d.phone}.` : ""}${d.address ? ` ${d.address}.` : ""}`;
+const schema = [
+  { ...placeSchema(place, lang) },
+  { "@type": "WebPage", "@id": `${SITE}${here}`, url: `${SITE}${here}`, name: title, inLanguage: lang === "es" ? "es-US" : "en-US",
+    dateModified: verifiedDate(d.verified), about: { "@id": `${SITE}${placeUrl(place)}#place` } },
+  breadcrumb([{ name: catName(main, lang), path: lp(lang, `/${main.id}/`) }, { name: d.title, path: here }], lang),
+];
+---
+<Layout narrow title={title} description={desc} schema={schema} og={`/og/${lang === "es" ? "es/" : ""}${d.category}.png`}>
+  <div class="w">
+    <Back lang={lang} href={lp(lang, `/${main.id}/`)} label={catName(main, lang)} />
+  </div>
+  <section style="padding-top:4px">
+    <div class="w">
+      <ResourceCard place={place} showMore={false} main lang={lang} />
+
+      <div class="facts">
+        {expect && <div class="fact"><div class="fact-k">{t.goodToKnow}</div><div class="fact-v">{expect}</div></div>}
+        {bring && <div class="fact"><div class="fact-k">{t.bring}</div><div class="fact-v">{bring}</div></div>}
+        {languages && <div class="fact"><div class="fact-k">{t.languages}</div><div class="fact-v">{languages}</div></div>}
+        <div class="fact"><div class="fact-k">{t.checked.replace(/ en$/, "")}</div><div class="fact-v">{t.checkedNote(monthLabel(lang, d.verified))}</div></div>
+      </div>
+
+      <button type="button" class="btn btn-ghost share-btn" data-share={`${SITE}${here}`} data-title={d.title} data-done={t.copied}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8h16v-8M12 3v13M7 8l5-5 5 5"/></svg>
+        <span data-share-label>{t.share}</span>
+      </button>
+      <script is:inline>
+        document.querySelectorAll("[data-share]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var url = b.getAttribute("data-share"), t = b.getAttribute("data-title"), lbl = b.querySelector("[data-share-label]");
+            if (navigator.share) { navigator.share({ title: t, url: url }).catch(function () {}); return; }
+            if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { lbl.textContent = b.getAttribute("data-done"); });
+          });
+        });
+      </script>
+
+      <h2 style="font-size:var(--fs-lg)">{t.listedUnder}</h2>
+      <div class="chips" style="margin-bottom:22px">
+        {needs.map((n) => <a class="chip" href={lp(lang, `/${n.id}/`)}>{catName(n, lang)}</a>)}
+      </div>
+
+      {nearby.length > 0 && (
+        <>
+          <h2>{t.moreHelp(catName(main, lang))}</h2>
+          {nearby.map((p) => <ResourceCard place={p} level={3} lang={lang} />)}
+        </>
+      )}
+      <CallBox lang={lang} />
+    </div>
+  </section>
+</Layout>

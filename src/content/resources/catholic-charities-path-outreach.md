@@ -12,5 +12,6 @@ open: [{"days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "08:00", "closes": "16:
 address: "2101 N. 4th St, Flagstaff"
 website: "https://www.catholiccharitiesaz.org/flagstaff/homelessness"
 order: 2
+es: {"summary": "Ayuda para personas que viven en la calle", "description": "Trabajadores de alcance visitan a personas que viven a la intemperie en el condado de Coconino con tiendas de campaña, bolsas de dormir y agua. Se enfocan en personas con enfermedades mentales graves y le pueden conectar con tratamiento o albergue, con transporte.", "hours": "Lun a vie de 8 am a 4 pm."}
 verified: "2026-11"
 ---

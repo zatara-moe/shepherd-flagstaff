@@ -8,5 +8,6 @@ hours: "Mon-Fri 8 am-5 pm."
 open: [{"days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "08:00", "closes": "17:00"}]
 address: "110 E. Cherry Ave, Flagstaff"
 order: 6
+es: {"summary": "Guarde sus papeles de baja militar, gratis", "description": "Registre su DD-214 (papeles de baja militar) con el County Recorder (registro del condado) sin costo. Le regresan sus originales, y las copias certificadas extra también son gratis.", "hours": "Lun a vie de 8 am a 5 pm."}
 verified: "2026-11"
 ---

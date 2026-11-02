@@ -10,5 +10,6 @@ phoneRaw: "988"
 open247: true
 website: "https://988lifeline.org"
 order: 1
+es: {"summary": "Gratis, confidencial, todos los días", "description": "Llame o mande un texto al 988, o chatee en 988lifeline.org. Consejeros capacitados. No tiene que estar en crisis para llamar. Necesitar hablar con alguien es razón suficiente.", "tag": "24/7"}
 verified: "2026-11"
 ---

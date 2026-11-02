@@ -1,0 +1,39 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Back from "../components/Back.astro";
+import LinkList from "../components/LinkList.astro";
+import { KIDS_GAMES, KIDS_TOGETHER } from "../data/family";
+import { KIDS_GAMES_ES, KIDS_TOGETHER_ES } from "../data/family.es";
+import { breadcrumb } from "../lib/site";
+import { lp, type Lang } from "../i18n";
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === "es";
+const T = es ? {
+  title: "Juegos gratis para niños en el teléfono: sin descargar",
+  desc: "Juegos tranquilos y gratis para que los niños jueguen en el teléfono mientras esperan en una fila, una comida o una cita. Sin descargar, sin cuenta, sin anuncios.",
+  h1: "Juegos gratis para niños", intro: "Para la espera: en la fila para comer, en una cita, en el autobús. Se juegan en el navegador del teléfono. Sin descargar, sin cuenta, sin anuncios y nada que comprar.",
+  calm: "Juegos tranquilos", calmI: "De MOE. Hechos para ser suaves, sin relojes y sin perder.", together: "Para jugar juntos", togetherI: "Para dos o más, o toda la mesa.",
+  more: "¿Necesita más para su familia? Vea", kids: "Niños y familias", more2: "para ayuda con la escuela, WIC y crianza.",
+} : {
+  title: "Free games for kids on a phone: no download, no ads",
+  desc: "Free, calm games kids can play on a parent's phone while you wait in line, at a meal or at an appointment. No download, no account, no ads.",
+  h1: "Free games for kids", intro: "For the wait: in line for a meal, at an appointment, on the bus. They play in your phone's browser. No download, no account, no ads, and nothing to buy.",
+  calm: "Calm games", calmI: "From MOE. Made to be gentle, with no timers and no losing.", together: "Play together", togetherI: "For two or more, or a whole table.",
+  more: "Need more for your family? See", kids: "Kids and families", more2: "for school help, WIC and parenting support.",
+};
+---
+<Layout narrow title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/kids-corner/") }], lang)]} og={es ? "/og/es/kids-corner.png" : "/og/kids-corner.png"}>
+  <div class="w">
+    <Back lang={lang} />
+    <h1 style="margin-top:6px">{T.h1}</h1>
+    <p class="sec-intro">{T.intro}</p>
+  </div>
+  <section style="padding-top:4px">
+    <div class="w">
+      <LinkList links={es ? KIDS_GAMES_ES : KIDS_GAMES} title={T.calm} intro={T.calmI} showSite={false} lang={lang} />
+      <LinkList links={es ? KIDS_TOGETHER_ES : KIDS_TOGETHER} title={T.together} intro={T.togetherI} lang={lang} />
+      <p class="sec-intro" style="margin-top:20px">{T.more} <a href={lp(lang, "/kids/")} style="color:var(--sage-dk);font-weight:700;text-decoration:underline">{T.kids}</a> {T.more2}</p>
+    </div>
+  </section>
+</Layout>

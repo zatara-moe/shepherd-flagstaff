@@ -7,6 +7,7 @@ import AlertBanner from "../components/AlertBanner.astro";
 import Notices from "../components/Notices.astro";
 import Footer from "../components/Footer.astro";
 import { SITE, SITE_NAME } from "../lib/site";
+import { ui, otherPath, type Lang } from "../i18n";
 
 export interface Props {
   title: string;
@@ -19,11 +20,19 @@ export interface Props {
   narrow?: boolean;
   /** Keep this page out of search results (offline, 404). */
   noindex?: boolean;
+  /** Share image path, like /og/food.png. */
+  og?: string;
 }
 
-const { title, description, schema = [], fullNotice = false, narrow = false, noindex = false } = Astro.props;
+const { title, description, schema = [], fullNotice = false, narrow = false, noindex = false, og } = Astro.props;
+// Language comes from the address: /es/... is Spanish.
+const lang: Lang = Astro.url.pathname.startsWith("/es/") || Astro.url.pathname === "/es" ? "es" : "en";
+const t = ui(lang);
 const canonical = new URL(Astro.url.pathname, SITE).toString();
-const ogImage = `${SITE}/og-image.png`;
+const other = otherPath(Astro.url.pathname);
+const enUrl = new URL(lang === "en" ? Astro.url.pathname : other.path, SITE).toString();
+const esUrl = new URL(lang === "es" ? Astro.url.pathname : other.path, SITE).toString();
+const ogImage = `${SITE}${og ?? "/og-image.png"}`;
 // Search engines show about 60 characters. Add the site name only when it fits.
 const withBrand = `${title} | ${SITE_NAME}`;
 const fullTitle = title.includes(SITE_NAME) || withBrand.length > 60 ? title : withBrand;
@@ -32,7 +41,7 @@ const desc = description.length <= 158 ? description : description.slice(0, 155)
 
 // Every page says who publishes it, so answer engines can attribute it.
 const graph = [
-  { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: SITE_NAME, inLanguage: "en-US",
+  { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: SITE_NAME, inLanguage: ["en-US", "es-US"],
     publisher: { "@id": `${SITE}/#publisher` },
     potentialAction: { "@type": "SearchAction", target: `${SITE}/?q={search_term_string}`, "query-input": "required name=search_term_string" } },
   { "@type": "Organization", "@id": `${SITE}/#publisher`, name: "Hope for Americans", url: "https://hopeforamericans.net",
@@ -43,7 +52,7 @@ const graph = [
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={t.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -66,6 +75,9 @@ const graph = [
     <meta name="geo.position" content="35.1983;-111.6513" />
     <meta name="ICBM" content="35.1983, -111.6513" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    {!noindex && <link rel="alternate" hreflang="en-US" href={enUrl} />}
+    {!noindex && <link rel="alternate" hreflang="es-US" href={esUrl} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={enUrl} />}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -81,8 +93,8 @@ const graph = [
       canonical={canonical}
       openGraph={{
         basic: { url: canonical, type: "website", title: fullTitle, image: ogImage },
-        optional: { siteName: SITE_NAME, locale: "en_US", description: desc },
-        image: { width: 1200, height: 630, alt: "Shepherd Flagstaff, free help in Flagstaff, Arizona" },
+        optional: { siteName: SITE_NAME, locale: t.ogLocale, localeAlternate: [lang === "es" ? "en_US" : "es_US"], description: desc },
+        image: { width: 1200, height: 630, alt: title },
       }}
       twitter={{ card: "summary_large_image", title: fullTitle, description: desc, image: ogImage }}
     />
@@ -90,15 +102,15 @@ const graph = [
     <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph })} />
   </head>
   <body>
-    <a href="#main" class="skip">Skip to help</a>
-    <Header />
-    <CrisisBar />
-    <AlertBanner />
-    <Notices compact={!fullNotice} />
+    <a href="#main" class="skip">{t.skip}</a>
+    <Header lang={lang} />
+    <CrisisBar lang={lang} />
+    <AlertBanner lang={lang} />
+    {lang === "en" && <Notices compact={!fullNotice} />}
     <main id="main" class={narrow ? "narrow" : undefined}>
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
 
     <script is:inline>
       (function () {
@@ -163,7 +175,8 @@ const graph = [
                 });
               } catch (e) { return; }
             }
-            badge.textContent = open ? (raw === "247" ? "Open 24/7" : "Open now") : "Closed now";
+            var es = document.documentElement.lang === "es";
+            badge.textContent = open ? (raw === "247" ? (es ? "Abierto 24/7" : "Open 24/7") : (es ? "Abierto ahora" : "Open now")) : (es ? "Cerrado ahora" : "Closed now");
             badge.className = "open-badge " + (open ? "is-open" : "is-closed");
             badge.hidden = false;
           });

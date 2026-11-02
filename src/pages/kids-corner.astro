@@ -1,25 +1,4 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Back from "../components/Back.astro";
-import LinkList from "../components/LinkList.astro";
-import { KIDS_GAMES, KIDS_TOGETHER } from "../data/family";
-import { breadcrumb } from "../lib/site";
+import View from "../views/Kids.astro";
 ---
-<Layout narrow
-  title="Free games for kids on a phone: no download, no ads"
-  description="Free, calm games kids can play on a parent's phone while you wait in line, at a meal or at an appointment. No download, no account, no ads."
-  schema={[breadcrumb([{ name: "Games for kids", path: "/kids-corner/" }])]}
->
-  <div class="w">
-    <Back />
-    <h1 style="margin-top:6px">Free games for kids</h1>
-    <p class="sec-intro">For the wait: in line for a meal, at an appointment, on the bus. They play in your phone's browser. No download, no account, no ads, and nothing to buy.</p>
-  </div>
-  <section style="padding-top:4px">
-    <div class="w">
-      <LinkList links={KIDS_GAMES} title="Calm games" intro="From MOE. Made to be gentle, with no timers and no losing." showSite={false} />
-      <LinkList links={KIDS_TOGETHER} title="Play together" intro="For two or more, or a whole table." />
-      <p class="sec-intro" style="margin-top:20px">Need more for your family? See <a href="/kids/" style="color:var(--sage-dk);font-weight:700;text-decoration:underline">Kids and families</a> for school help, WIC and parenting support.</p>
-    </div>
-  </section>
-</Layout>
+<View lang="en" />

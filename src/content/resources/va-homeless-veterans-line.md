@@ -10,5 +10,6 @@ phoneRaw: "18774243838"
 open247: true
 website: "https://www.va.gov/homeless/nationalcallcenter.asp"
 order: 4
+es: {"summary": "A cualquier hora, si está perdiendo su vivienda", "description": "Los veteranos sin hogar o a punto de perder su vivienda pueden llamar a cualquier hora. El personal busca ayuda de vivienda y servicios del VA cerca de usted."}
 verified: "2026-11"
 ---

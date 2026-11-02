@@ -10,5 +10,6 @@ open247: true
 address: "1200 N. Beaver St, Flagstaff"
 website: "https://www.nahealth.com/emergency-department/contact-emergency-department/"
 order: 7
+es: {"summary": "Sala de emergencias 24 horas", "description": "La sala de emergencias del hospital principal del norte de Arizona. En una emergencia, llame al 911."}
 verified: "2026-11"
 ---

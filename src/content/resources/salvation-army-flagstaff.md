@@ -13,5 +13,6 @@ address: "507 N. Humphreys St, Flagstaff"
 website: "https://www.salvationarmyusa.org/az/flagstaff/"
 bring: "Photo ID."
 order: 4
+es: {"summary": "Caja de comida y ayuda con recibos de servicios", "description": "Una caja de comida de emergencia una vez al mes. Traiga identificación y llene una solicitud. También ayuda con recibos de servicios de emergencia, incluyendo dinero federal de LIHEAP (ayuda para pagar la luz y el gas). Llame para preguntar qué hay disponible.", "hours": "Lun a jue de 9 am a 4 pm. Llame primero.", "bring": "Identificación con foto."}
 verified: "2026-11"
 ---

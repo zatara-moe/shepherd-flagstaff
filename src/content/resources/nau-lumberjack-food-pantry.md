@@ -12,5 +12,6 @@ hours: "Grab-and-go bags Mon-Fri 8 am-5 pm."
 address: "Lumberjack CARE Center (Sechrist Annex), NAU campus"
 website: "https://in.nau.edu/dean-of-students/louies-cupboard/"
 order: 3
+es: {"summary": "Comida gratis para estudiantes y personal de NAU", "description": "Comida gratis y artículos básicos para estudiantes, personal y maestros de NAU. Bolsas para llevar entre semana, y repartos más grandes los viernes.", "tag": "NAU", "hours": "Bolsas para llevar lun a vie de 8 am a 5 pm."}
 verified: "2026-11"
 ---

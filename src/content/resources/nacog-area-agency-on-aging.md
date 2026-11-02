@@ -14,5 +14,6 @@ address: "43 S. San Francisco St, Flagstaff"
 website: "https://nacog.org/aaa"
 expect: "Local line: (928) 213-5215."
 order: 1
+es: {"summary": "Comidas, cuidado y ayuda con Medicare", "description": "Comidas a domicilio, ayuda en casa, apoyo para quienes cuidan a alguien y consejería gratis sobre Medicare para personas de 60 años o más o que viven con una discapacidad.", "tag": "Gratis", "hours": "Lun a vie de 8 am a 5 pm.", "expect": "Línea local: (928) 213-5215."}
 verified: "2026-11"
 ---

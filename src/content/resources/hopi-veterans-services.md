@@ -9,5 +9,6 @@ phone: "(928) 734-3461"
 phoneRaw: "9287343461"
 website: "https://www.hopi-nsn.gov/tribal-services/hopi-veterans-services/"
 order: 5
+es: {"summary": "Ayuda con reclamos del VA y transporte gratis al VA", "description": "Ayuda a veteranos Hopi y Tewa inscritos y a sus familias con reclamos del VA, expedientes, beneficios de entierro y préstamos para casa. Transporte gratis a centros médicos y clínicas del VA."}
 verified: "2026-11"
 ---

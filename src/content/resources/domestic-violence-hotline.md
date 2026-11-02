@@ -11,5 +11,6 @@ phoneRaw: "18007997233"
 open247: true
 website: "https://www.thehotline.org"
 order: 3
+es: {"summary": "Gratis, confidencial, a cualquier hora", "description": "Apoyo y un plan de seguridad, esté donde esté en su situación. Mande la palabra START al 88788. Intérpretes en más de 200 idiomas.", "tag": "24/7"}
 verified: "2026-11"
 ---

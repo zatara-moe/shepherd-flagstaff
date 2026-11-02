@@ -1,0 +1,9 @@
+---
+import { getCollection } from "astro:content";
+import View from "../../../views/Place.astro";
+export async function getStaticPaths() {
+  const all = await getCollection("resources");
+  return all.map((p) => ({ params: { slug: p.slug }, props: { place: p, all } }));
+}
+---
+<View lang="es" place={Astro.props.place} all={Astro.props.all} />

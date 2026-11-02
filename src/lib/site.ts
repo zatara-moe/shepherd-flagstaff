@@ -1,4 +1,5 @@
 import type { CollectionEntry } from "astro:content";
+import type { Lang } from "../i18n";
 
 export const SITE = "https://shepherdflagstaff.com";
 export const SITE_NAME = "Shepherd Flagstaff";
@@ -22,6 +23,13 @@ export function verifiedDate(v: string) {
 }
 
 export const placeUrl = (p: Place) => `/place/${p.slug}/`;
+
+type TextField = "summary" | "description" | "tag" | "hours" | "expect" | "bring" | "languages";
+/** A listing's text in the reader's language. Spanish falls back to English. */
+export function pt(p: Place, field: TextField, lang: Lang = "en"): string | undefined {
+  if (lang === "es") { const v = (p.data.es as Record<string, string | undefined> | undefined)?.[field]; if (v) return v; }
+  return p.data[field] as string | undefined;
+}
 
 /** Every need page a place shows on: its main need plus any "also". */
 export const needsOf = (p: Place) => [p.data.category, ...p.data.also];
@@ -48,7 +56,7 @@ const DAY_SCHEMA: Record<string, string> = {
 };
 
 /** schema.org node for one place. The type matches what the place is. */
-export function placeSchema(p: Place) {
+export function placeSchema(p: Place, lang: Lang = "en") {
   const d = p.data;
   const type =
     d.kind === "government" ? "GovernmentOrganization"
@@ -59,7 +67,7 @@ export function placeSchema(p: Place) {
     "@type": type,
     "@id": `${SITE}${placeUrl(p)}#place`,
     name: d.title,
-    description: d.description,
+    description: pt(p, "description", lang),
     url: d.website ?? `${SITE}${placeUrl(p)}`,
     areaServed: { "@type": "City", name: "Flagstaff, Arizona" },
   };
@@ -78,10 +86,10 @@ export function placeSchema(p: Place) {
   return node;
 }
 
-export function breadcrumb(items: { name: string; path: string }[]) {
+export function breadcrumb(items: { name: string; path: string }[], lang: Lang = "en") {
   return {
     "@type": "BreadcrumbList",
-    itemListElement: [{ name: "Home", path: "/" }, ...items].map((it, i) => ({
+    itemListElement: [lang === "es" ? { name: "Inicio", path: "/es/" } : { name: "Home", path: "/" }, ...items].map((it, i) => ({
       "@type": "ListItem", position: i + 1, name: it.name, item: `${SITE}${it.path}`,
     })),
   };

@@ -12,5 +12,6 @@ open: [{"days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "08:00", "closes": "17:
 address: "2625 N. King St, Flagstaff"
 website: "https://www.coconino.az.gov/239/Healthy-Families"
 order: 2
+es: {"summary": "Para padres nuevos y los que esperan bebé", "description": "Visitas a domicilio gratis y apoyo para padres, desde el embarazo hasta los 5 años del niño. Inscríbase durante el embarazo o en los primeros 3 meses de su bebé.", "tag": "Visitas a casa", "hours": "Lun a vie de 8 am a 5 pm."}
 verified: "2026-11"
 ---

@@ -13,5 +13,6 @@ open247: true
 address: "4185 E. Huntington Dr, Flagstaff"
 website: "https://www.flagshelter.org"
 order: 1
+es: {"summary": "El albergue más grande del norte de Arizona", "description": "Albergue de emergencia para adultos de 18 años o más. Abierto 24 horas, todos los días. El registro de entrada empieza a las 4:30 pm. Llame antes para preguntar si hay camas.", "tag": "Abierto 24/7", "hours": "Abierto 24 horas. El registro de entrada empieza a las 4:30 pm."}
 verified: "2026-11"
 ---

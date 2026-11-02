@@ -11,5 +11,6 @@ open: [{"days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "08:00", "closes": "17:
 address: "216 W. Phoenix Ave, Flagstaff"
 website: "https://mountainline.az.gov/fares-passes-online/"
 order: 1
+es: {"summary": "Autobús de la ciudad de Flagstaff", "description": "El pasaje para adultos cuesta $1.25 por viaje, $2.50 por un pase de día o $34 por 30 días. Los transbordos no son gratis, así que compre un pase de día si necesita más de un autobús. Los pases también se venden en el Visitor Center del centro.", "hours": "Oficina lun a vie de 8 am a 5 pm."}
 verified: "2026-11"
 ---

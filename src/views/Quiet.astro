@@ -1,0 +1,49 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Back from "../components/Back.astro";
+import LinkList from "../components/LinkList.astro";
+import { PRAYERS, QUIET, DLC } from "../data/family";
+import { PRAYERS_ES, QUIET_ES } from "../data/family.es";
+import { breadcrumb } from "../lib/site";
+import { lp, type Lang } from "../i18n";
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === "es";
+const T = es ? {
+  title: "Oración y calma: una oración para un día difícil",
+  desc: "Oraciones cortas en español para la ansiedad, la soledad, el duelo, la enfermedad y la espera de noticias, y herramientas de calma. Gratis, a cualquier hora, sin cuenta.",
+  h1: "Oración y calma",
+  p1: "Para un momento difícil, dondequiera que esté esta noche. No tiene que creer nada para usar este sitio, y nadie le va a preguntar. Si orar le ayuda, aquí están estas oraciones.",
+  p2a: "Vienen de", p2b: ", una iglesia en línea hecha por las mismas personas que este sitio, para quien no puede ir a una iglesia en persona.",
+  now: "Una oración para ahora", more: "Más calma",
+  crisis: "Si está pensando en quitarse la vida,", crisis2: "por favor llame o mande mensaje al 988 ahora. Para español, marque 2. Alguien le va a contestar.", call: "Llamar al 988",
+} : {
+  title: "Prayer and quiet: a prayer for a hard day",
+  desc: "Short prayers for anxiety, loneliness, grief, sickness and waiting for news, a pastor to talk to, and calm tools for a hard moment. Free, any hour, no account.",
+  h1: "Prayer and quiet",
+  p1: "For a hard moment, wherever you are tonight. You don't have to believe anything to use this site, and nobody will ask. If prayer helps you, these are here.",
+  p2a: "They come from", p2b: ", an online church built by the same people as this site, for anyone who can't get to a church in person.",
+  now: "A prayer for right now", more: "More quiet",
+  crisis: "If you're thinking about ending your life,", crisis2: "please call or text 988 now. Someone will answer.", call: "Call 988",
+};
+---
+<Layout narrow title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/quiet/") }], lang)]} og={es ? "/og/es/quiet.png" : "/og/quiet.png"}>
+  <div class="w">
+    <Back lang={lang} />
+    <h1 style="margin-top:6px">{T.h1}</h1>
+    <div class="prose">
+      <p>{T.p1}</p>
+      <p>{T.p2a} <a href={es ? `${DLC}/es/` : `${DLC}/`} target="_blank" rel="noopener">Digital Lutheran Church</a>{T.p2b}</p>
+    </div>
+  </div>
+  <section style="padding-top:4px">
+    <div class="w">
+      <LinkList links={es ? PRAYERS_ES : PRAYERS} title={T.now} showSite={false} lang={lang} />
+      <LinkList links={es ? QUIET_ES : QUIET} title={T.more} lang={lang} />
+      <div class="cta-box" style="margin-top:24px">
+        <p><strong>{T.crisis}</strong> {T.crisis2}</p>
+        <a href="tel:988" class="btn btn-call">{T.call}</a>
+      </div>
+    </div>
+  </section>
+</Layout>

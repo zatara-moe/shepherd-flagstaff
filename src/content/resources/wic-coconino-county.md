@@ -13,5 +13,6 @@ open: [{"days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "08:00", "closes": "17:
 address: "2625 N. King St, Flagstaff"
 website: "https://www.coconino.az.gov/251/WIC"
 order: 4
+es: {"summary": "Para mamás embarazadas y niños menores de 5 años", "description": "Comida gratis, ayuda con fórmula y apoyo para dar pecho si está embarazada o tiene un hijo menor de 5 años. Según ingresos.", "tag": "Familia", "hours": "Lun a vie de 8 am a 5 pm."}
 verified: "2026-11"
 ---

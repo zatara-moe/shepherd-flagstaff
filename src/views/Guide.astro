@@ -1,0 +1,71 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Back from "../components/Back.astro";
+import FaqList from "../components/FaqList.astro";
+import LinkList from "../components/LinkList.astro";
+import { ALERTS_SIGNUP, COUNTY_CALL, type SafetyGuide } from "../data/safety";
+import { PRAYERS } from "../data/family";
+import { PRAYERS_ES } from "../data/family.es";
+import { breadcrumb, faqSchema } from "../lib/site";
+import { lp, type Lang } from "../i18n";
+export interface Props { lang: Lang; g: SafetyGuide }
+const { lang, g } = Astro.props;
+const es = lang === "es";
+const T = es ? {
+  hub: "Incendios, inundaciones y nieve", now: "Haga esto ahora", ready: "Prepárese antes de que pase", call: "Llamar al 911", county: "Condado",
+  signup: "Inscribirse en alertas del condado", print: "Imprimir esta página", official: "Avisos oficiales",
+  officialI: "Estas agencias publican lo más reciente, en inglés. Ponemos el enlace en vez de copiar, para que siempre vea lo actual.",
+  wait: "Mientras espera", waitI: "Si orar le ayuda, aquí hay dos oraciones cortas.",
+} : {
+  hub: "Fire, flood and snow", now: "Do this now", ready: "Get ready before it happens", call: "Call 911", county: "County",
+  signup: "Sign up for county alerts", print: "Print this page", official: "Official updates",
+  officialI: "These agencies post the latest. We link to them instead of copying, so you always see what's current.",
+  wait: "While you wait", waitI: "If prayer helps you, here are two short ones.",
+};
+const schema = [
+  breadcrumb([{ name: T.hub, path: lp(lang, "/safety/") }, { name: g.name, path: lp(lang, `/safety/${g.slug}/`) }], lang),
+  { "@type": "HowTo", name: g.title, step: g.now.map((t, i) => ({ "@type": "HowToStep", position: i + 1, text: t })) },
+  faqSchema(g.faqs),
+];
+const waiting = (es ? PRAYERS_ES : PRAYERS).filter((p) => /wait for news|anxiety|esperando|ansiedad/.test(p.title));
+---
+<Layout narrow title={g.title} description={g.desc} schema={schema} fullNotice={g.slug === "flood"} og={`/og/${es ? "es/" : ""}safety-${g.slug}.png`}>
+  <div class="w">
+    <Back lang={lang} href={lp(lang, "/safety/")} label={T.hub} />
+    <h1 style="margin-top:6px">{g.name}</h1>
+    <p class="sec-intro">{g.intro}</p>
+  </div>
+  <section style="padding-top:0">
+    <div class="w">
+      <h2>{T.now}</h2>
+      <ol class="steps urgent">{g.now.map((s) => <li>{s}</li>)}</ol>
+      <div class="actions" style="margin:12px 0 24px">
+        <a class="btn btn-call" href="tel:911">{T.call}</a>
+        <a class="btn btn-ghost" href={`tel:${COUNTY_CALL.raw}`}>{T.county} {COUNTY_CALL.phone}</a>
+      </div>
+
+      <h2>{T.ready}</h2>
+      <ol class="steps">{g.ready.map((s) => <li>{s}</li>)}</ol>
+      <div class="actions" style="margin:12px 0 24px">
+        <a class="btn btn-ghost" href={ALERTS_SIGNUP} target="_blank" rel="noopener">{T.signup}</a>
+        <button type="button" class="btn btn-ghost" onclick="window.print()">{T.print}</button>
+      </div>
+
+      <h2>{T.official}</h2>
+      <p class="sec-intro">{T.officialI}</p>
+      <div class="cat-list" style="margin-bottom:24px">
+        {g.links.map((l) => (
+          <a href={l.url} class="cat-item" target="_blank" rel="noopener">
+            <div class="cat-text"><div class="cat-name">{l.title}</div><div class="cat-sub">{l.line}{l.phone && <span class="cat-count"> &middot; {l.phone}</span>}</div></div>
+            <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        ))}
+      </div>
+
+      <FaqList faqs={g.faqs} lang={lang} />
+      <div style="margin-top:24px">
+        <LinkList links={waiting} title={T.wait} intro={T.waitI} lang={lang} />
+      </div>
+    </div>
+  </section>
+</Layout>

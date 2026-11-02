@@ -12,5 +12,6 @@ open: [{"days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "07:00", "closes": "17:
 address: "1300 W. University Ave, Suite 200, Flagstaff"
 website: "https://www.va.gov/northern-arizona-health-care/locations/flagstaff-va-clinic/"
 order: 2
+es: {"summary": "Atención del VA y salud mental el mismo día", "description": "Atención primaria, salud mental, atención para PTSD (trastorno de estrés postraumático), atención para mujeres y análisis de laboratorio para veteranos inscritos. Ayuda de salud mental el mismo día, con o sin cita.", "hours": "Lun a vie de 7 am a 5 pm."}
 verified: "2026-11"
 ---

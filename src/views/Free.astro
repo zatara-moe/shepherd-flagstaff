@@ -1,0 +1,76 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Back from "../components/Back.astro";
+import { breadcrumb } from "../lib/site";
+import { lp, type Lang } from "../i18n";
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === "es";
+// Links to calendars that their owners keep current, plus places that are
+// always free. Nothing here needs a weekly update from us. Checked Nov 2026.
+const calendars = es ? [
+  { title: "Calendario de la Ciudad de Flagstaff", line: "Eventos de la ciudad y programas de la biblioteca (en inglés).", url: "https://www.flagstaff.az.gov/calendar.aspx?CID=50" },
+  { title: "Eventos de la Biblioteca de Flagstaff", line: "Clases gratis, programas para niños y más (en inglés).", url: "https://flagstaffpubliclibrary.libcal.com/calendar?cid=8542" },
+  { title: "Free FLG", line: "Eventos gratis por temporada, de Discover Flagstaff (en inglés).", url: "https://www.flagstaffarizona.org/freeflg" },
+] : [
+  { title: "City of Flagstaff calendar", line: "City events, plus library programs like story time.", url: "https://www.flagstaff.az.gov/calendar.aspx?CID=50" },
+  { title: "Flagstaff Public Library events", line: "Free classes, kids' programs and more.", url: "https://flagstaffpubliclibrary.libcal.com/calendar?cid=8542" },
+  { title: "Free FLG", line: "Free events by season, from Discover Flagstaff.", url: "https://www.flagstaffarizona.org/freeflg" },
+];
+const always = es ? [
+  { title: "Senderos urbanos de Flagstaff (FUTS)", line: "Senderos gratis para caminar y andar en bici por toda la ciudad.", url: "https://www.flagstaff.az.gov/1521/Flagstaff-Urban-Trails-Bikeways-Map" },
+  { title: "Parques de la ciudad", line: "25 parques, con dirección y lo que tiene cada uno.", url: "https://www.flagstaff.az.gov/1923/Parks" },
+  { title: "Biblioteca Pública de Flagstaff", line: "Libros, películas, wifi, computadoras y un lugar cálido para sentarse. Gratis.", url: "https://flagstaffpubliclibrary.org" },
+  { title: "Museum of Northern Arizona", line: "Gratis con tarjeta SNAP EBT y una identificación con foto.", url: "https://musnaz.org/plan-your-visit/special-offers/" },
+] : [
+  { title: "Flagstaff Urban Trails (FUTS)", line: "Free walking and biking trails across town. Map and trail guide.", url: "https://www.flagstaff.az.gov/1521/Flagstaff-Urban-Trails-Bikeways-Map" },
+  { title: "City parks", line: "25 parks, with addresses and what each one has.", url: "https://www.flagstaff.az.gov/1923/Parks" },
+  { title: "Flagstaff Public Library", line: "Books, movies, wifi, computers and a warm place to sit. Free.", url: "https://flagstaffpubliclibrary.org" },
+  { title: "Museum of Northern Arizona", line: "Free with a SNAP EBT card and photo ID.", url: "https://musnaz.org/plan-your-visit/special-offers/" },
+];
+const T = es ? {
+  title: "Cosas gratis para hacer en Flagstaff, AZ",
+  desc: "Cosas gratis para hacer en Flagstaff, Arizona: calendarios de la ciudad y la biblioteca, eventos Free FLG, senderos, parques, la biblioteca y museo gratis con SNAP EBT.",
+  h1: "Cosas gratis para hacer", intro: "La vida no son solo días difíciles. Esto no cuesta nada.",
+  events: "Eventos de esta semana", eventsI: "Estos calendarios los mantienen las mismas personas que hacen los eventos.", always: "Siempre gratis",
+  kids: "Juegos gratis para niños", kidsS: "En cualquier teléfono, sin descargar.",
+} : {
+  title: "Free things to do in Flagstaff, AZ",
+  desc: "Free things to do in Flagstaff, Arizona: city and library event calendars, Free FLG events, urban trails, parks, the library, and free museum entry with SNAP EBT.",
+  h1: "Free things to do", intro: "Life isn't only hard days. These cost nothing.",
+  events: "This week's events", eventsI: "These calendars are kept up by the people who run the events.", always: "Always free",
+  kids: "Free games for kids", kidsS: "On any phone, no download.",
+};
+const arrow = `<path d="M7 17 17 7M8 7h9v9"/>`;
+---
+<Layout narrow title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/free/") }], lang)]} og={es ? "/og/es/free.png" : "/og/free.png"}>
+  <div class="w">
+    <Back lang={lang} />
+    <h1 style="margin-top:6px">{T.h1}</h1>
+    <p class="sec-intro">{T.intro}</p>
+  </div>
+  <section style="padding-top:4px">
+    <div class="w">
+      <h2>{T.events}</h2>
+      <p class="sec-intro">{T.eventsI}</p>
+      <div class="cat-list" style="margin-bottom:24px">
+        {calendars.map((l) => (
+          <a href={l.url} class="cat-item" target="_blank" rel="noopener">
+            <div class="cat-text"><div class="cat-name">{l.title}</div><div class="cat-sub">{l.line}</div></div>
+            <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={arrow} />
+          </a>
+        ))}
+      </div>
+      <h2>{T.always}</h2>
+      <div class="cat-list" style="margin-bottom:24px">
+        {always.map((l) => (
+          <a href={l.url} class="cat-item" target="_blank" rel="noopener">
+            <div class="cat-text"><div class="cat-name">{l.title}</div><div class="cat-sub">{l.line}</div></div>
+            <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={arrow} />
+          </a>
+        ))}
+      </div>
+      <a href={lp(lang, "/kids-corner/")} class="tile" style="margin-bottom:8px"><span class="tile-name">{T.kids}</span><span class="tile-sub">{T.kidsS}</span></a>
+    </div>
+  </section>
+</Layout>

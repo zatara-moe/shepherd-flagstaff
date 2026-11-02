@@ -12,5 +12,6 @@ open: [{"days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "08:00", "closes": "17:
 address: "1515 E. Cedar Ave, Suite A-5, Flagstaff"
 website: "https://nationsfinest.org/flagstaff"
 order: 3
+es: {"summary": "Ayuda de vivienda para veteranos", "description": "Ayuda de vivienda, manejo de casos y salud mental para veteranos y sus familias en el condado de Coconino y áreas cercanas.", "hours": "Lun a vie de 8 am a 5 pm."}
 verified: "2026-11"
 ---

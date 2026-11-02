@@ -69,6 +69,26 @@ Only fill in `open` when the place itself publishes those hours.
 
 Run them alone with `npm run guards`.
 
+## English and Spanish
+
+Every page is in both languages: `/food/` and `/es/food/`. The language
+button in the header switches between them, and search engines are told
+the two pages are translations of each other (hreflang).
+
+- Listing text in Spanish lives in each listing's `es:` line (summary,
+  description, and tag/hours/expect/bring when the English has them).
+  Names, phone numbers and addresses are shared.
+- Need-page copy: `src/data/needs.es.ts`. Safety guides: `src/data/safety.es.ts`.
+  Family links: `src/data/family.es.ts`. Buttons and labels: `src/i18n.ts`.
+- The build stops if a listing is missing its Spanish, so /es/ never shows
+  half-English cards.
+
+## Share pictures
+
+Each need, guide and main page has its own 1200x630 picture in
+`public/og/` (English) and `public/og/es/` (Spanish). If you add a need,
+re-run `scripts/generate_og_images.py`; the build stops if one is missing.
+
 ## Live warnings (no upkeep)
 
 The yellow bar at the top of every page comes straight from the National

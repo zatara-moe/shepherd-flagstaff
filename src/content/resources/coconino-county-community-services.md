@@ -13,5 +13,6 @@ open: [{"days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "08:00", "closes": "13:
 address: "2625 N. King St, Flagstaff"
 website: "https://www.coconino.az.gov/socialservices"
 order: 1
+es: {"summary": "Ayuda con renta, servicios y emergencias", "description": "Ayuda con la renta y los servicios de luz, gas y agua, ayuda de emergencia y referencias para conseguir comida. Traiga sus recibos e identificación si los tiene.", "tag": "Sin cita", "hours": "Lun a vie de 8 am a 5 pm, cerrado de 1 a 2 pm para comer."}
 verified: "2026-11"
 ---

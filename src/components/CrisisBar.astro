@@ -1,15 +1,18 @@
 ---
 // Pinned under the header on every page. These never move, so a person
 // in danger never has to hunt for them.
+import { ui, type Lang } from "../i18n";
+export interface Props { lang: Lang }
+const t = ui(Astro.props.lang);
+const hrefs = ["tel:911", "tel:988", "sms:741741", "tel:211"];
 ---
-<div class="crisis" role="region" aria-label="Emergency numbers">
+<div class="crisis" role="region" aria-label={t.crisisAria}>
   <div class="crisis-in">
-    <a href="tel:911">911</a>
-    <span class="crisis-sep" aria-hidden="true">&middot;</span>
-    <a href="tel:988">988 crisis</a>
-    <span class="crisis-sep" aria-hidden="true">&middot;</span>
-    <a href="sms:741741">Text 741741</a>
-    <span class="crisis-sep" aria-hidden="true">&middot;</span>
-    <a href="tel:211">211 help</a>
+    {t.crisis.map((label, i) => (
+      <>
+        {i > 0 && <span class="crisis-sep" aria-hidden="true">&middot;</span>}
+        <a href={hrefs[i]}>{label}</a>
+      </>
+    ))}
   </div>
 </div>

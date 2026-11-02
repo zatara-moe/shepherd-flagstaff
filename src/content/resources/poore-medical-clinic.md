@@ -10,5 +10,6 @@ hours: "By appointment."
 address: "120 W. Fine Ave, Flagstaff"
 website: "https://pooremedicalclinic.org/"
 order: 2
+es: {"summary": "Atención gratis si no tiene seguro", "description": "Una clínica gratis para residentes del condado de Coconino sin seguro médico y con ingresos del hogar de hasta 250% del nivel de pobreza. Si tiene AHCCCS, Medicare, VA o IHS, no califica. Primero le hacen una evaluación.", "hours": "Con cita."}
 verified: "2026-11"
 ---

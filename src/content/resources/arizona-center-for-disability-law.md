@@ -10,5 +10,6 @@ phoneRaw: "18009272260"
 address: "1515 E. Cedar Ave, Suite D1, Flagstaff"
 website: "https://www.azdisabilitylaw.org/getting-help/"
 order: 4
+es: {"summary": "Ayuda legal gratis sobre derechos de personas con discapacidad", "description": "Consejos legales gratis y ayuda limitada con educación especial, abuso, vivienda, trabajo, animales de servicio y salud mental. Llame o use el formulario en línea."}
 verified: "2026-11"
 ---

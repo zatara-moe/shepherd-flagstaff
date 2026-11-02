@@ -43,6 +43,12 @@ const resources = defineCollection({
     expect: z.string().optional(),
     bring: z.string().optional(),
     languages: z.string().optional(),
+    // Spanish text for /es/ pages. Names, numbers and addresses stay as above.
+    es: z.object({
+      summary: z.string(), description: z.string(),
+      tag: z.string().optional(), hours: z.string().optional(), expect: z.string().optional(),
+      bring: z.string().optional(), languages: z.string().optional(),
+    }).optional(),
     order: z.number().default(99),
     // Month this listing was last checked, shown as a trust signal.
     // The build stops if any listing goes more than 6 months unchecked.

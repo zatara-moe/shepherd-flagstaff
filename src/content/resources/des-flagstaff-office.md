@@ -13,5 +13,6 @@ open: [{"days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "08:00", "closes": "17:
 address: "1701 N. 4th St, Flagstaff"
 website: "https://des.az.gov/na"
 order: 5
+es: {"summary": "SNAP, ayuda en efectivo y beneficios, en persona", "description": "Ayuda en persona para solicitar SNAP (cupones de comida), ayuda en efectivo y otros beneficios. Traiga una identificación y comprobante de ingresos si lo tiene.", "tag": "En persona", "hours": "Lun a vie de 8 am a 5 pm."}
 verified: "2026-11"
 ---

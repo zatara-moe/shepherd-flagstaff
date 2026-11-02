@@ -1,0 +1,8 @@
+---
+import View from "../../../views/Guide.astro";
+import { GUIDES_ES } from "../../../data/safety.es";
+export function getStaticPaths() {
+  return GUIDES_ES.map((g) => ({ params: { guide: g.slug }, props: { g } }));
+}
+---
+<View lang="es" g={Astro.props.g} />

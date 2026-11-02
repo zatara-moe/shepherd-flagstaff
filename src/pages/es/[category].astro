@@ -1,0 +1,8 @@
+---
+import View from "../../views/Need.astro";
+import { CATEGORIES } from "../../categories";
+export function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { category: c.id } }));
+}
+---
+<View lang="es" category={Astro.params.category!} />

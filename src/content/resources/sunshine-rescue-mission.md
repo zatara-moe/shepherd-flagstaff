@@ -12,5 +12,6 @@ hours: "Meals 7 am, 12 pm, 6 pm. Intake 4-6 pm."
 address: "124 S. San Francisco St, Flagstaff"
 website: "https://www.srm-hc.org"
 order: 2
+es: {"summary": "Albergue para hombres, comidas abiertas a todos", "description": "Albergue de emergencia para hombres. Tres comidas al día, abiertas al público. Ambiente libre de alcohol y drogas. Ingreso de 4 a 6 pm.", "tag": "Solo hombres", "hours": "Comidas 7 am, 12 pm, 6 pm. Ingreso de 4 a 6 pm."}
 verified: "2026-11"
 ---

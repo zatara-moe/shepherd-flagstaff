@@ -60,11 +60,22 @@ for (const id of needIds) {
 }
 const needsSrc = fs.readFileSync(path.join(ROOT, "src/data/needs.ts"), "utf8");
 for (const id of needIds) if (!new RegExp(`\\n  ${id}: \\{`).test(needsSrc)) fail(`src/data/needs.ts: no page copy for need "${id}".`);
+const needsEs = fs.readFileSync(path.join(ROOT, "src/data/needs.es.ts"), "utf8");
+for (const id of needIds) if (!new RegExp(`\\n  ${id}: \\{`).test(needsEs)) fail(`src/data/needs.es.ts: no Spanish page copy for need "${id}".`);
+
+// ---------- GUARD 3b: every listing reads fully in Spanish on /es/
+for (const p of places) {
+  if (!p.d.es || !p.d.es.summary || !p.d.es.description) fail(`${p.file}: missing Spanish (es: summary and description), so /es/ would show English.`);
+  for (const k of ["tag", "hours", "expect", "bring", "languages"])
+    if (p.d[k] && !(p.d.es && p.d.es[k])) fail(`${p.file}: has ${k} in English but no es.${k}.`);
+}
 
 // ---------- GUARD 4: house rules for visitor copy
 const copyFiles = [
   ...files.map((f) => path.join(RES, f)),
-  ...["needs.ts", "safety.ts", "family.ts"].map((f) => path.join(ROOT, "src/data", f)),
+  ...["needs.ts", "safety.ts", "family.ts", "needs.es.ts", "safety.es.ts", "family.es.ts"].map((f) => path.join(ROOT, "src/data", f)),
+  path.join(ROOT, "src/i18n.ts"),
+  ...fs.readdirSync(path.join(ROOT, "src/views")).filter((f) => f.endsWith(".astro")).map((f) => path.join(ROOT, "src/views", f)),
   ...fs.readdirSync(path.join(ROOT, "src/pages"), { recursive: true })
     .filter((f) => String(f).endsWith(".astro")).map((f) => path.join(ROOT, "src/pages", String(f))),
 ];
@@ -80,7 +91,7 @@ for (const f of copyFiles) {
 
 // ---------- GUARD 5: family links only go to sites we own
 const OWN = ["digitallutheranchurch.com", "ilovemoe.com", "mamashepherd.com", "freeconstitution.org", "freescripture.org", "luthersworld.com", "hopeforamericans.net"];
-const fam = fs.readFileSync(path.join(ROOT, "src/data/family.ts"), "utf8");
+const fam = fs.readFileSync(path.join(ROOT, "src/data/family.ts"), "utf8") + fs.readFileSync(path.join(ROOT, "src/data/family.es.ts"), "utf8");
 for (const [, host] of fam.matchAll(/https:\/\/(?:www\.)?([a-z0-9.-]+)/g))
   if (!OWN.includes(host)) fail(`src/data/family.ts: links to ${host}, which isn't a Hope for Americans site.`);
 
@@ -90,6 +101,12 @@ for (const [, until] of safety.matchAll(/until: "(\d{4}-\d{2}-\d{2})"/g)) {
   const days = (new Date(until) - today) / 864e5;
   if (days > 31) fail(`src/data/safety.ts: notice runs to ${until}. Keep emergency notices to 31 days or less.`);
 }
+
+// ---------- GUARD 7: every page has its share picture, in both languages
+for (const name of [...needIds, "home", "emergency", "safety", "quiet", "kids-corner", "free",
+  ...[...safety.matchAll(/slug: "([a-z-]+)", name:/g)].map((m) => `safety-${m[1]}`)])
+  for (const dir of ["og", "og/es"])
+    if (!fs.existsSync(path.join(ROOT, "public", dir, `${name}.png`))) fail(`public/${dir}/${name}.png is missing. Run scripts/generate_og_images.py.`);
 
 if (errors.length) {
   console.error(`\n✗ Shepherd Flagstaff guards stopped the build (${errors.length}):\n`);
@@ -101,7 +118,8 @@ if (errors.length) {
 // ---------- llms.txt
 const SITE = "https://shepherdflagstaff.com";
 const label = (v) => new Date(v + "-15").toLocaleString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
-const names = Object.fromEntries([...catSrc.matchAll(/\{ id: "([a-z-]+)", group: "[a-z-]+", name: "([^"]+)", sub: "([^"]+)"/g)].map((m) => [m[1], [m[2], m[3]]]));
+const names = Object.fromEntries([...catSrc.matchAll(/\{ id: "([a-z-]+)", group: "[a-z-]+", es: \{ name: "([^"]+)", sub: "([^"]+)" \}, name: "([^"]+)", sub: "([^"]+)"/g)].map((m) => [m[1], [m[4], m[5], m[2], m[3]]]));
+if (Object.keys(names).length !== needIds.length) fail("categories.ts: couldn't read every need's English and Spanish names.");
 let out = `# Shepherd Flagstaff
 
 > Free help in Flagstaff, Arizona and Coconino County, built for a phone.
@@ -132,6 +150,14 @@ out += `
 - [Free games for kids](${SITE}/kids-corner/): no download, no ads
 - [Free things to do](${SITE}/free/)
 - [Every place, one list](${SITE}/all/)
+
+## En español
+Every page is also in Spanish at /es/ (same paths). Place names stay in
+English; descriptions, hours and guides are in Spanish.
+- [Ayuda gratis en Flagstaff](${SITE}/es/)
+${needIds.map((id) => `- [${names[id][2]}](${SITE}/es/${id}/): ${names[id][3]}`).join("\n")}
+- [Números de emergencia](${SITE}/es/emergency/)
+- [Incendios, inundaciones y nieve](${SITE}/es/safety/)
 
 ## Places
 `;

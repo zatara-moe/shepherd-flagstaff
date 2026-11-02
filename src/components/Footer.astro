@@ -1,29 +1,35 @@
 ---
 import { SITES } from "../data/family";
+import { SITES_ES } from "../data/family.es";
+import { ui, lp, type Lang } from "../i18n";
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui(lang);
+const sites = lang === "es" ? SITES_ES : SITES;
 ---
 <footer class="foot">
   <div class="foot-in">
     <p class="foot-trust">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-      Every place checked by hand. The date is on each one.
+      {t.footTrust}
     </p>
-    <nav class="foot-links" aria-label="Quick links">
-      <a href="/emergency/">Emergency numbers</a>
-      <a href="/safety/">Fire, flood and snow</a>
-      <a href="/all/">Every place</a>
-      <a href="/quiet/">Prayer and quiet</a>
-      <a href="/kids-corner/">Games for kids</a>
-      <a href="/about/">About</a>
+    <nav class="foot-links" aria-label={t.menu}>
+      <a href={lp(lang, "/emergency/")}>{t.footLinks.emergency}</a>
+      <a href={lp(lang, "/safety/")}>{t.footLinks.safety}</a>
+      <a href={lp(lang, "/all/")}>{t.footLinks.all}</a>
+      <a href={lp(lang, "/quiet/")}>{t.footLinks.quiet}</a>
+      <a href={lp(lang, "/kids-corner/")}>{t.footLinks.kids}</a>
+      <a href={lp(lang, "/about/")}>{t.footLinks.about}</a>
     </nav>
     <div class="foot-family">
-      <div class="foot-h">More free sites from Hope for Americans</div>
+      <div class="foot-h">{t.footFamily}</div>
       <div class="foot-family-links">
-        {SITES.map((s) => <a href={s.url} target="_blank" rel="noopener">{s.name}</a>)}
+        {sites.map((s) => <a href={s.url} target="_blank" rel="noopener">{s.name}</a>)}
       </div>
     </div>
     <p class="foot-attr">
-      Free. No account, no ads, no tracking.<br />
-      Built in Flagstaff by <a href="https://hopeforamericans.net" target="_blank" rel="noopener">Hope for Americans</a>.
+      {t.footFree}<br />
+      {t.footBuilt} <a href="https://hopeforamericans.net" target="_blank" rel="noopener">Hope for Americans</a>.
     </p>
   </div>
 </footer>

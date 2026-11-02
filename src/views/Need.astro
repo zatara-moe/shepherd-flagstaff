@@ -1,0 +1,62 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import ResourceCard from "../components/ResourceCard.astro";
+import LinkList from "../components/LinkList.astro";
+import FaqList from "../components/FaqList.astro";
+import CallBox from "../components/CallBox.astro";
+import Back from "../components/Back.astro";
+import { categoryById, catName } from "../categories";
+import { NEEDS } from "../data/needs";
+import { NEEDS_ES } from "../data/needs.es";
+import { FAMILY_FOR } from "../data/family";
+import { FAMILY_FOR_ES } from "../data/family.es";
+import { placesFor, placeSchema, breadcrumb, faqSchema, verifiedDate, SITE } from "../lib/site";
+import { ui, lp, monthLabel, type Lang } from "../i18n";
+export interface Props { lang: Lang; category: string }
+const { lang, category } = Astro.props;
+const t = ui(lang);
+const cat = categoryById(category)!;
+const m = (lang === "es" ? NEEDS_ES : NEEDS)[category];
+const places = placesFor(await getCollection("resources"), category);
+const related = (lang === "es" ? FAMILY_FOR_ES : FAMILY_FOR)[category] ?? [];
+// The page is as fresh as its most recently checked place.
+const newest = places.map((p) => p.data.verified).sort().at(-1) ?? "";
+const url = `${SITE}${lp(lang, `/${category}/`)}`;
+const schema = [
+  breadcrumb([{ name: m.h1, path: lp(lang, `/${category}/`) }], lang),
+  { "@type": "ItemList", name: m.title, url,
+    itemListElement: places.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: placeSchema(p, lang) })) },
+  faqSchema(m.faqs),
+  { "@type": "WebPage", url, name: m.title, inLanguage: lang === "es" ? "es-US" : "en-US", dateModified: verifiedDate(newest) },
+];
+---
+<Layout title={m.title} description={m.desc} schema={schema} og={`/og/${lang === "es" ? "es/" : ""}${category}.png`}>
+  <div class="w">
+    <Back lang={lang} />
+    <h1 style="margin-top:6px">{m.h1}</h1>
+    <p class="sec-intro">{m.intro} {t.placesCount(places.length)}, {t.checkedByHand} {t.lastChecked} {monthLabel(lang, newest)}.</p>
+    {m.tips && (
+      <ul class="bullets" style="margin-bottom:18px">
+        {m.tips.map((x) => <li>{x}</li>)}
+      </ul>
+    )}
+  </div>
+
+  <section style="padding-top:4px">
+    <div class="w">
+      <div class="cards">{places.map((p) => <ResourceCard place={p} lang={lang} />)}</div>
+      <CallBox lang={lang} text={t.callboxStuck} />
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section>
+      <div class="w">
+        <LinkList links={related} title={t.onlineHelp} intro={t.onlineHelpIntro} lang={lang} />
+      </div>
+    </section>
+  )}
+
+  <section><div class="w"><FaqList faqs={m.faqs} lang={lang} /></div></section>
+</Layout>
