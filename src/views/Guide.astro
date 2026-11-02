@@ -6,7 +6,7 @@ import LinkList from "../components/LinkList.astro";
 import { ALERTS_SIGNUP, COUNTY_CALL, type SafetyGuide } from "../data/safety";
 import { PRAYERS } from "../data/family";
 import { PRAYERS_ES } from "../data/family.es";
-import { breadcrumb, faqSchema } from "../lib/site";
+import { breadcrumb, faqSchema, linkPhones } from "../lib/site";
 import { lp, type Lang } from "../i18n";
 export interface Props { lang: Lang; g: SafetyGuide }
 const { lang, g } = Astro.props;
@@ -38,14 +38,14 @@ const waiting = (es ? PRAYERS_ES : PRAYERS).filter((p) => /wait for news|anxiety
   <section style="padding-top:0">
     <div class="w">
       <h2>{T.now}</h2>
-      <ol class="steps urgent">{g.now.map((s) => <li>{s}</li>)}</ol>
+      <ol class="steps urgent">{g.now.map((s) => <li set:html={linkPhones(s)} />)}</ol>
       <div class="actions" style="margin:12px 0 24px">
         <a class="btn btn-call" href="tel:911">{T.call}</a>
         <a class="btn btn-ghost" href={`tel:${COUNTY_CALL.raw}`}>{T.county} {COUNTY_CALL.phone}</a>
       </div>
 
       <h2>{T.ready}</h2>
-      <ol class="steps">{g.ready.map((s) => <li>{s}</li>)}</ol>
+      <ol class="steps">{g.ready.map((s) => <li set:html={linkPhones(s)} />)}</ol>
       <div class="actions" style="margin:12px 0 24px">
         <a class="btn btn-ghost" href={ALERTS_SIGNUP} target="_blank" rel="noopener">{T.signup}</a>
         <button type="button" class="btn btn-ghost" onclick="window.print()">{T.print}</button>

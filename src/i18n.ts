@@ -52,7 +52,7 @@ export const UI = {
     onlineHelp: "Free help online", onlineHelpIntro: "From the Hope for Americans family of free sites.",
     goodToKnow: "Good to know", bring: "Bring", languages: "Languages",
     checkedNote: (m: string) => `${m}. Hours change, so call ahead if you can. If this number doesn't work, dial 211.`,
-    share: "Send this to someone", copied: "Link copied", listedUnder: "Listed under", moreHelp: (n: string) => `More ${n.toLowerCase()} help`,
+    share: "Send this to someone", copied: "Link copied", listedUnder: "Listed under", moreHelp: (n: string) => `More places for ${n.toLowerCase()}`,
     footTrust: "Every place checked by hand. The date is on each one.", footFamily: "More free sites from Hope for Americans",
     footFree: "Free. No account, no ads, no tracking.", footBuilt: "Built in Flagstaff by",
     footLinks: { emergency: "Emergency numbers", safety: "Fire, flood and snow", all: "Every place", quiet: "Prayer and quiet", kids: "Games for kids", about: "About" },

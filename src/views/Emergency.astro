@@ -53,13 +53,18 @@ const T = es ? {
   </div>
   <section style="padding-top:4px">
     <div class="w">
-      {lines.map((l) => (
-        <article class="card">
-          <h2 class="card-title" style="margin:0">{l.name}</h2>
-          <p class="card-desc">{l.note}</p>
-          <div class="actions">
-            <a class="btn btn-call" href={l.href}>{/^(Text|Mande)/.test(l.num) ? l.num : `${T.call} ${l.num}`}</a>
-          </div>
+      <h2 class="group-h">{es ? "Ahora mismo" : "Right now"}</h2>
+      {lines.slice(0, 3).map((l, i) => (
+        <article class={i === 0 ? "line line-urgent" : "line"}>
+          <div class="line-text"><h3 class="line-name">{l.name}</h3><p class="line-note">{l.note}</p></div>
+          <a class={i === 0 ? "btn btn-urgent" : "btn btn-call"} href={l.href}>{/^(Text|Mande)/.test(l.num) ? l.num : `${T.call} ${l.num}`}</a>
+        </article>
+      ))}
+      <h2 class="group-h">{es ? "Más líneas de ayuda" : "More help lines"}</h2>
+      {lines.slice(3).map((l) => (
+        <article class="line">
+          <div class="line-text"><h3 class="line-name">{l.name}</h3><p class="line-note">{l.note}</p></div>
+          <a class="btn btn-call" href={l.href}>{/^(Text|Mande)/.test(l.num) ? l.num : `${T.call} ${l.num}`}</a>
         </article>
       ))}
       <p class="sec-intro">{T.alertsPre} <a href={ALERTS_SIGNUP} target="_blank" rel="noopener" style="color:var(--sage-dk);font-weight:700;text-decoration:underline">{T.alerts}</a>.</p>

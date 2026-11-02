@@ -1,4 +1,5 @@
 ---
+import { linkPhones } from "../lib/site";
 // Visible questions and answers. The same list feeds the FAQPage schema,
 // so what search engines read always matches what people see.
 import { ui, type Lang } from "../i18n";
@@ -13,7 +14,7 @@ const title = Astro.props.title ?? ui(lang).faqTitle;
       {faqs.map((f) => (
         <details class="faq-item">
           <summary class="faq-q">{f.q}</summary>
-          <p class="faq-a">{f.a}</p>
+          <p class="faq-a" set:html={linkPhones(f.a)} />
         </details>
       ))}
     </div>

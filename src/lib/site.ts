@@ -24,6 +24,16 @@ export function verifiedDate(v: string) {
 
 export const placeUrl = (p: Place) => `/place/${p.slug}/`;
 
+/** Escape text, then turn phone numbers like (928) 225-2533 into tap-to-call
+ *  links and keep each number on one line. For tips, steps and answers. */
+export function linkPhones(text: string) {
+  const esc = text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  return esc.replace(/(\(\d{3}\) \d{3}-\d{4}|\b\d{3}-\d{3}-\d{4}\b)/g, (m) => {
+    const d = m.replace(/\D/g, "");
+    return `<a class="tel" href="tel:${d}">${m}</a>`;
+  });
+}
+
 type TextField = "summary" | "description" | "tag" | "hours" | "expect" | "bring" | "languages";
 /** A listing's text in the reader's language. Spanish falls back to English. */
 export function pt(p: Place, field: TextField, lang: Lang = "en"): string | undefined {

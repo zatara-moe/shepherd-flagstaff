@@ -11,7 +11,7 @@ import { NEEDS } from "../data/needs";
 import { NEEDS_ES } from "../data/needs.es";
 import { FAMILY_FOR } from "../data/family";
 import { FAMILY_FOR_ES } from "../data/family.es";
-import { placesFor, placeSchema, breadcrumb, faqSchema, verifiedDate, SITE } from "../lib/site";
+import { placesFor, placeSchema, breadcrumb, faqSchema, verifiedDate, linkPhones, pt, SITE } from "../lib/site";
 import { ui, lp, monthLabel, type Lang } from "../i18n";
 export interface Props { lang: Lang; category: string }
 const { lang, category } = Astro.props;
@@ -37,9 +37,16 @@ const schema = [
     <h1 style="margin-top:6px">{m.h1}</h1>
     <p class="sec-intro">{m.intro} {t.placesCount(places.length)}, {t.checkedByHand} {t.lastChecked} {monthLabel(lang, newest)}.</p>
     {m.tips && (
-      <ul class="bullets" style="margin-bottom:18px">
-        {m.tips.map((x) => <li>{x}</li>)}
-      </ul>
+      <div class="quick">
+        <div class="quick-h">{lang === "es" ? "Respuestas rápidas" : "Quick answers"}</div>
+        <ul>{m.tips.map((x) => <li set:html={linkPhones(x)} />)}</ul>
+      </div>
+    )}
+    {places.length > 5 && (
+      <details class="glance">
+        <summary>{lang === "es" ? `Ver los ${places.length} lugares de un vistazo` : `See all ${places.length} places at a glance`}</summary>
+        <ul>{places.map((p) => <li><a href={`#${p.slug}`}>{p.data.title}</a> <span>{pt(p, "summary", lang)}</span></li>)}</ul>
+      </details>
     )}
   </div>
 

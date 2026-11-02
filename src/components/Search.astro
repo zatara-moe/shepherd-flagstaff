@@ -71,7 +71,7 @@ const items = [
   ...CATEGORIES.map((c) => ({ t: catName(c, lang), s: catSub(c, lang), u: lp(lang, `/${c.id}/`), k: t.kNeed, n: 1, x: `${catName(c, lang)} ${catSub(c, lang)} ${syn[c.id] ?? ""}`, y: "" })),
   ...guides.map((g) => ({ t: g.name, s: g.short, u: lp(lang, `/safety/${g.slug}/`), k: t.kSafety, n: 1, x: `${g.name} ${g.short} emergency alert ${g.slug}`, y: "" })),
   ...P.map(([a, b, c, d]) => ({ t: a, s: b, u: lp(lang, c), k: t.kPage, n: 0, x: `${a} ${d}`, y: "" })),
-  ...all.map((p) => ({ t: p.data.title, s: p.data.phone ? `${pt(p, "summary", lang)} · ${p.data.phone}` : pt(p, "summary", lang)!, u: lp(lang, placeUrl(p)), k: t.kPlace, n: 0,
+  ...all.map((p) => ({ t: p.data.title, s: pt(p, "summary", lang)!, ph: p.data.phone ?? "", u: lp(lang, placeUrl(p)), k: t.kPlace, n: 0,
     x: `${p.data.title} ${pt(p, "summary", lang)} ${pt(p, "description", lang)} ${pt(p, "tag", lang) ?? ""}`,
     y: [p.data.category, ...p.data.also].map((n) => syn[n] ?? "").join(" ") })),
 ].map((i) => ({ ...i, x: fold(i.x), y: fold(i.y) }));
@@ -110,7 +110,7 @@ const L = { none: t.searchNoMatch, tryw: t.searchTry, call: t.searchCall, tail: 
         return { d: d, s: score };
       }).filter(function (h) { return h.s > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 8);
       out.innerHTML = hits.length
-        ? hits.map(function (h) { return '<a class="result" href="' + h.d.u + '"><div class="result-k">' + h.d.k + '</div><div class="result-t">' + esc(h.d.t) + '</div><div class="result-s">' + esc(h.d.s) + "</div></a>"; }).join("")
+        ? hits.map(function (h) { return '<a class="result" href="' + h.d.u + '"><div class="result-k">' + h.d.k + '</div><div class="result-t">' + esc(h.d.t) + '</div><div class="result-s">' + esc(h.d.s) + (h.d.ph ? ' · <span class="nowrap">' + esc(h.d.ph) + "</span>" : "") + "</div></a>"; }).join("")
         : '<div class="result"><div class="result-t">' + L.none + '</div><div class="result-s">' + L.tryw + ' <a href="tel:211" style="text-decoration:underline;font-weight:700">' + L.call + "</a> " + L.tail + "</div></div>";
       out.className = "results on";
     }

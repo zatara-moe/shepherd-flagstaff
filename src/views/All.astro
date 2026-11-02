@@ -40,7 +40,7 @@ const T = es ? {
             <a href={lp(lang, placeUrl(p))} class="cat-item">
               <div class="cat-text">
                 <div class="cat-name">{p.data.title}</div>
-                <div class="cat-sub">{pt(p, "summary", lang)}{p.data.phone && <span class="cat-count"> &middot; {p.data.phone}</span>}</div>
+                <div class="cat-sub">{pt(p, "summary", lang)}{p.data.phone && <span class="cat-count"> &middot; <span class="nowrap">{p.data.phone}</span></span>}</div>
               </div>
               <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
             </a>
