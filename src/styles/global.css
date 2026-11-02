@@ -533,3 +533,88 @@ h2 { font-family: var(--display); font-size: var(--fs-2xl); font-weight: 500;
   .crisis-in { gap: 2px; padding: 6px 8px; }
   .crisis-in a { padding: 4px 6px; font-size: var(--fs-sm); }
 }
+
+/* =================================================================
+   v3.4 family look: matches Hope for Americans and Digital Lutheran
+   Church. Source Serif 4 headings (DLC), DM Sans text (HfA), app-icon
+   badges, labeled tool row, centered hero with a line-art emblem.
+   ================================================================= */
+:root {
+  --display: "Source Serif 4", Georgia, serif;
+  --ink: #1a2b30;               /* Hope for Americans ink */
+  --r: 12px; --r-sm: 10px; --r-btn: 10px;
+  --shadow: 0 1px 2px rgba(26, 43, 48, .05), 0 2px 8px rgba(26, 43, 48, .04);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink: #f1eee7; --shadow: none; } }
+:root[data-theme="dark"] { --ink: #f1eee7; --shadow: none; }
+
+h1 { font-family: var(--display); font-weight: 700; letter-spacing: -0.3px; }
+h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.2px; }
+.card-title-main { font-family: var(--display); font-weight: 700; }
+
+/* Header: brand row, then a labeled tool row (like DLC). */
+.top { position: static; box-shadow: inset 0 3px 0 var(--sage); }
+.top-in { height: auto; padding: 12px 20px 10px; justify-content: flex-start; }
+.wm { gap: 10px; font-family: var(--display); }
+.wm-badge { width: 38px; height: 38px; border-radius: 11px; background: var(--sage); color: #f4f1ea;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: var(--shadow); }
+.wm-badge svg { width: 24px; height: 24px; color: #f4f1ea; }
+.wm-text { display: flex; flex-direction: column; line-height: 1.1; }
+.wm-name { font-family: var(--display); font-size: 21px; font-weight: 600; color: var(--ink); letter-spacing: -0.2px; }
+.wm-name b { font-weight: 700; color: var(--sage-dk); }
+.wm-tag { font-family: var(--body); font-size: 12.5px; font-weight: 500; color: var(--ink3); margin-top: 3px; }
+.tools-row { border-top: 1px solid var(--border); }
+.tools-in { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); }
+.tool { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-height: 56px; padding: 6px 2px; background: none; border: 0; cursor: pointer; list-style: none;
+  font: 600 12.5px/1.1 var(--body); color: var(--ink2); text-align: center; width: 100%; }
+.tool::-webkit-details-marker { display: none; }
+.tool svg { width: 21px; height: 21px; }
+.tool-aa { font-family: var(--display); font-size: 19px; font-weight: 700; line-height: 21px; }
+.tool:hover, .menu[open] > .tool { background: var(--hover); color: var(--ink); }
+.menu { position: static; }
+.menu-panel { top: auto; right: 12px; margin-top: 2px; }
+.tools-in { position: relative; }
+
+/* Home hero: emblem, headline, two clear actions, then search. */
+.hero-home { padding: 26px 0 24px; text-align: center; }
+.hero-art .peaks { width: 132px; height: 132px; color: var(--honey); margin: 0 auto 8px; display: block; }
+.hero-home h1 { font-size: 36px; line-height: 1.08; margin-bottom: 10px; }
+.hero-home .lead { margin: 0 auto; font-size: 17px; line-height: 1.5; }
+.hero-actions { display: grid; gap: 10px; margin: 20px 0 6px; }
+.btn-primary { background: var(--sage); color: var(--on-accent); border-color: var(--sage); }
+.btn-primary:hover, .btn-primary:focus-visible { background: var(--sage-dk); border-color: var(--sage-dk); }
+.hero-home .es-note { margin: 10px auto 0; max-width: 34em; }
+.hero-home .hero-search { text-align: left; }
+.hero-home .results { text-align: left; }
+.rule { height: 3px; background: var(--honey); opacity: .75; }
+
+/* App-icon style need badges, like the Hope for Americans site tiles. */
+.cat-icon { border-radius: 12px; }
+.card, .cat-list, .tile, .faq-item, .facts, .result { box-shadow: var(--shadow); }
+.card { border-width: 1px; }
+.btn { border-radius: var(--r-btn); }
+.group-h { font-family: var(--display); font-size: 19px; font-weight: 600; color: var(--ink); letter-spacing: 0; margin: 26px 0 10px; }
+.kicker { color: var(--honey-dk); }
+
+/* Laptops: one header row; hero text left, emblem right (like HfA). */
+@media (min-width: 960px) {
+  .top { display: flex; align-items: center; justify-content: space-between;
+    padding: 0 max(20px, calc((100vw - 1040px) / 2)); }
+  .top-in { margin: 0; padding: 12px 0; max-width: none; }
+  .tools-row { border-top: 0; }
+  .tools-in { display: flex; gap: 2px; max-width: none; margin: 0; }
+  .tool { flex-direction: row; gap: 7px; min-height: 44px; padding: 0 12px; font-size: 14px; border-radius: 10px; width: auto; }
+  .menu-panel { right: 0; top: 50px; }
+  .hero-home { padding: 44px 0 40px; text-align: left; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: center; }
+  .hero-art { order: 2; }
+  .hero-art .peaks { width: 280px; height: 280px; margin: 0; }
+  .hero-home h1 { font-size: 48px; }
+  .hero-home .lead, .hero-home .es-note { margin-left: 0; }
+  .hero-actions { display: flex; }
+  .hero-actions .btn { min-width: 200px; }
+}
+/* Easy reading: keep the tool row compact. */
+:root[data-read="easy"] .tool { letter-spacing: 0; word-spacing: 0; }
+:root[data-read="easy"] .wm-name { font-size: 18px; }

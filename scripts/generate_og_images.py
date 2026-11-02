@@ -1,7 +1,7 @@
 # Share images (1200x630) for every page, English and Spanish.
-# Run from a folder that has fonts/ with DM Sans 400/700 and Fraunces 500/600 TTFs
-# (from the @fontsource packages). Writes into public/og/ and public/og/es/.
-# Re-run only when a need or guide is added or renamed.
+# Needs fonts/ with DM Sans 400/700 and Source Serif 4 600/700 TTFs (from
+# @fontsource; the serif files are saved under the old fraunces-* names).
+# Writes into public/og/ and public/og/es/. Re-run when a need or guide is added.
 from PIL import Image, ImageDraw, ImageFont
 import textwrap, os
 F="fonts/"
@@ -16,8 +16,9 @@ def card(path, title, sub, color, lang):
     bg,fg=COL[color]
     # wordmark
     # shepherd's crook: a staff with a hook curling left, like the site logo
-    d.line([(104,96),(104,58)],fill="#4f6f42",width=6); d.arc([78,44,106,72],180,360,fill="#4f6f42",width=6)
-    d.line([(80,57),(80,66)],fill="#4f6f42",width=6)
+    d.rounded_rectangle([64,36,116,88],radius=15,fill="#4f6f42")
+    d.line([(97,80),(97,55)],fill="#f4f1ea",width=5); d.arc([81,46,99,64],180,360,fill="#f4f1ea",width=5)
+    d.line([(83,55),(83,60)],fill="#f4f1ea",width=5)
     d.text((128,44),"Shepherd",font=font("fraunces-latin-500-normal.ttf",40),fill="#1a1a1a")
     w=d.textlength("Shepherd ",font=font("fraunces-latin-500-normal.ttf",40))
     d.text((128+w,44),"Flagstaff",font=font("fraunces-latin-600-normal.ttf",40),fill="#4f6f42")

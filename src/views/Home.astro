@@ -4,6 +4,7 @@ import Layout from "../layouts/Layout.astro";
 import Search from "../components/Search.astro";
 import FaqList from "../components/FaqList.astro";
 import CallBox from "../components/CallBox.astro";
+import Peaks from "../components/Peaks.astro";
 import { CATEGORIES, GROUPS, catName, catSub, groupName } from "../categories";
 import { GUIDES } from "../data/safety";
 import { GUIDES_ES } from "../data/safety.es";
@@ -60,17 +61,25 @@ const T = es ? {
 };
 ---
 <Layout title={T.title} description={T.desc} schema={[faqSchema(FAQS)]} fullNotice og={es ? "/og/es/home.png" : "/og/home.png"}>
-  <div class="hero">
-    <div class="w">
-      <span class="kicker">{T.kicker}</span>
-      <h1>{T.h1}</h1>
-      <p class="lead">{T.lead}</p>
-      {T.esNote && <p class="lead es-note">{T.esNote}</p>}
-      <Search lang={lang} />
+  <div class="hero hero-home">
+    <div class="w hero-grid">
+      <div class="hero-art"><Peaks /></div>
+      <div class="hero-copy">
+        <span class="kicker">{T.kicker}</span>
+        <h1>{T.h1}</h1>
+        <p class="lead">{T.lead}</p>
+        <div class="hero-actions">
+          <a href="#needs" class="btn btn-primary">{es ? "Buscar ayuda ahora" : "Find help now"}</a>
+          <a href="tel:211" class="btn btn-ghost">{es ? "Llamar al 211" : "Call 211"}</a>
+        </div>
+        {T.esNote && <p class="es-note">{T.esNote}</p>}
+        <Search lang={lang} />
+      </div>
     </div>
   </div>
+  <div class="rule" aria-hidden="true"></div>
 
-  <section style="padding-top:0">
+  <section style="padding-top:22px" id="needs">
     <div class="w">
       <div class="tiles">
         <a href={lp(lang, "/emergency/")} class="tile tile-urgent"><span class="tile-name">{T.t1[0]}</span><span class="tile-sub">{T.t1[1]}</span></a>
