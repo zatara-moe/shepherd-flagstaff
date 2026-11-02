@@ -44,7 +44,7 @@ const T = es ? {
 };
 const arrow = `<path d="M7 17 17 7M8 7h9v9"/>`;
 ---
-<Layout narrow title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/free/") }], lang)]} og={es ? "/og/es/free.png" : "/og/free.png"}>
+<Layout title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/free/") }], lang)]} og={es ? "/og/es/free.png" : "/og/free.png"}>
   <div class="w">
     <Back lang={lang} />
     <div class="page-h"><span class="page-ic"><Icon name="free" size={40} /></span><h1>{T.h1}</h1></div>

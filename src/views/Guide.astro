@@ -30,7 +30,7 @@ const schema = [
 ];
 const waiting = (es ? PRAYERS_ES : PRAYERS).filter((p) => /wait for news|anxiety|esperando|ansiedad/.test(p.title));
 ---
-<Layout narrow title={g.title} description={g.desc} schema={schema} fullNotice={g.slug === "flood"} og={`/og/${es ? "es/" : ""}safety-${g.slug}.png`}>
+<Layout title={g.title} description={g.desc} schema={schema} fullNotice={g.slug === "flood"} og={`/og/${es ? "es/" : ""}safety-${g.slug}.png`}>
   <div class="w">
     <Back lang={lang} href={lp(lang, "/safety/")} label={T.hub} />
     <div class="page-h"><span class="page-ic"><Icon name={g.slug} size={40} /></span><h1>{g.name}</h1></div>
@@ -38,18 +38,19 @@ const waiting = (es ? PRAYERS_ES : PRAYERS).filter((p) => /wait for news|anxiety
   </div>
   <section style="padding-top:0">
     <div class="w">
+      <div class="guide-grid">
+      <div class="guide-main">
       <h2>{T.now}</h2>
       <ol class="steps urgent">{g.now.map((s) => <li set:html={linkPhones(s)} />)}</ol>
-      <div class="actions" style="margin:12px 0 24px">
-        <a class="btn btn-call" href="tel:911">{T.call}</a>
-        <a class="btn btn-ghost" href={`tel:${COUNTY_CALL.raw}`}>{T.county} {COUNTY_CALL.phone}</a>
-      </div>
-
       <h2>{T.ready}</h2>
       <ol class="steps">{g.ready.map((s) => <li set:html={linkPhones(s)} />)}</ol>
-      <div class="actions" style="margin:12px 0 24px">
+      </div>
+      <aside class="guide-side">
+        <a class="btn btn-urgent" href="tel:911">{T.call}</a>
+        <a class="btn btn-call" href={`tel:${COUNTY_CALL.raw}`}>{T.county} {COUNTY_CALL.phone}</a>
         <a class="btn btn-ghost" href={ALERTS_SIGNUP} target="_blank" rel="noopener">{T.signup}</a>
         <button type="button" class="btn btn-ghost" onclick="window.print()">{T.print}</button>
+      </aside>
       </div>
 
       <h2>{T.official}</h2>

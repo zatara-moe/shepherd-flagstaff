@@ -28,14 +28,18 @@ const schema = [
   breadcrumb([{ name: catName(main, lang), path: lp(lang, `/${main.id}/`) }, { name: d.title, path: here }], lang),
 ];
 ---
-<Layout narrow title={title} description={desc} schema={schema} og={`/og/${lang === "es" ? "es/" : ""}${d.category}.png`}>
+<Layout title={title} description={desc} schema={schema} og={`/og/${lang === "es" ? "es/" : ""}${d.category}.png`}>
   <div class="w">
     <Back lang={lang} href={lp(lang, `/${main.id}/`)} label={catName(main, lang)} />
     <div class="page-h"><span class="page-ic"><Icon name={main.id} size={40} /></span><h1>{d.title}</h1></div>
   </div>
   <section style="padding-top:4px">
     <div class="w">
+      <div class="place-grid">
+      <div class="place-main">
       <ResourceCard place={place} main lang={lang} />
+      </div>
+      <aside class="place-side">
 
       <div class="facts">
         {expect && <div class="fact"><div class="fact-k">{t.goodToKnow}</div><div class="fact-v">{expect}</div></div>}
@@ -59,14 +63,16 @@ const schema = [
       </script>
 
       <h2 class="group-h">{t.listedUnder}</h2>
-      <div class="chips" style="margin-bottom:22px">
+      <div class="chips">
         {needs.map((n) => <a class="chip" href={lp(lang, `/${n.id}/`)}><Icon name={n.id} size={20} />{catName(n, lang)}</a>)}
+      </div>
+      </aside>
       </div>
 
       {nearby.length > 0 && (
         <>
           <h2>{t.moreHelp(catName(main, lang))}</h2>
-          {nearby.map((p) => <ResourceCard place={p} level={3} lang={lang} />)}
+          <div class="cards">{nearby.map((p) => <ResourceCard place={p} level={3} lang={lang} />)}</div>
         </>
       )}
       <CallBox lang={lang} />

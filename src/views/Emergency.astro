@@ -46,7 +46,7 @@ const T = es ? {
   call: "Call", alerts: "sign up for Coconino County emergency alerts", alertsPre: "For fire and flood alerts on your phone,", crumb: "Emergency numbers",
 };
 ---
-<Layout narrow title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.crumb, path: lp(lang, "/emergency/") }], lang)]} og={es ? "/og/es/emergency.png" : "/og/emergency.png"}>
+<Layout title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.crumb, path: lp(lang, "/emergency/") }], lang)]} og={es ? "/og/es/emergency.png" : "/og/emergency.png"}>
   <div class="w">
     <Back lang={lang} />
     <div class="page-h"><span class="page-ic"><Icon name="emergency" size={40} /></span><h1>{T.h1}</h1></div>
@@ -55,19 +55,23 @@ const T = es ? {
   <section style="padding-top:4px">
     <div class="w">
       <h2 class="group-h">{es ? "Ahora mismo" : "Right now"}</h2>
-      {lines.slice(0, 3).map((l, i) => (
-        <article class={i === 0 ? "line line-urgent" : "line"}>
+      <div class="line-grid line-grid-4">
+      {lines.slice(0, 4).map((l, i) => (
+        <article class="line">
           <div class="line-text"><h3 class="line-name">{l.name}</h3><p class="line-note">{l.note}</p></div>
           <a class={i === 0 ? "btn btn-urgent" : "btn btn-call"} href={l.href}>{/^(Text|Mande)/.test(l.num) ? l.num : `${T.call} ${l.num}`}</a>
         </article>
       ))}
+      </div>
       <h2 class="group-h">{es ? "Más líneas de ayuda" : "More help lines"}</h2>
-      {lines.slice(3).map((l) => (
+      <div class="line-grid">
+      {lines.slice(4).map((l) => (
         <article class="line">
           <div class="line-text"><h3 class="line-name">{l.name}</h3><p class="line-note">{l.note}</p></div>
           <a class="btn btn-call" href={l.href}>{/^(Text|Mande)/.test(l.num) ? l.num : `${T.call} ${l.num}`}</a>
         </article>
       ))}
+      </div>
       <p class="sec-intro">{T.alertsPre} <a href={ALERTS_SIGNUP} target="_blank" rel="noopener" style="color:var(--sage-dk);font-weight:700;text-decoration:underline">{T.alerts}</a>.</p>
     </div>
   </section>

@@ -749,3 +749,74 @@ h1 { font-size: var(--fs-3xl); }
 /* Sub-headings inside a page ("Today", "Right now", "Listed under") share one style. */
 .group-h { font-size: 20px; margin: 24px 0 10px; }
 .chips + h2, .chips + .group-h { margin-top: 24px; }
+
+/* =================================================================
+   v3.8 calmer color and even layouts
+   Color rule: green = actions, red = 911 only, gold = thin accents
+   only, everything else neutral. One width on every page (1040px).
+   ================================================================= */
+:root { --border-s: #7d8487; }   /* neutral outline for secondary buttons (3:1 on cream) */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --border-s: #8d9396; } }
+:root[data-theme="dark"] { --border-s: #8d9396; }
+
+/* Crisis bar: neutral, with 911 the only red. */
+.crisis { background: var(--paper); border-bottom: 1px solid var(--border); }
+.crisis-in a { color: var(--ink); }
+.crisis-in a[href="tel:911"] { color: #b8352a; }
+.crisis-sep { color: var(--ink4); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .crisis-in a[href="tel:911"] { color: #f08c80; } }
+:root[data-theme="dark"] .crisis-in a[href="tel:911"] { color: #f08c80; }
+
+/* Labels and boxes: neutral fills, gold only as a thin edge. */
+.tag { background: var(--sand); color: var(--ink2); }
+.quick { background: var(--paper); border: 1px solid var(--border); border-left: 4px solid var(--honey); }
+.quick-h { color: var(--ink2); }
+.cta-box { background: var(--paper); border: 1px solid var(--border); }
+.tile-urgent { border-color: var(--border); }
+.tile-urgent .tile-name { color: var(--ink); }
+.line-urgent { border: 1px solid var(--border); }
+.menu-urgent { color: #b8352a !important; }
+.btn-ghost:hover, .btn-ghost:focus-visible { background: var(--sand); color: var(--ink); border-color: var(--border-s); }
+
+/* Emergency lines: even grids, every box in a row the same size,
+   the button always at the bottom. */
+.line-grid { display: grid; gap: var(--gap); }
+.line-grid .line { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.line-grid .line-text { flex: 1; }
+.line-grid .line .btn { width: 100%; margin-top: auto; }
+@media (min-width: 640px) { .line-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) {
+  .line-grid { grid-template-columns: repeat(3, 1fr); }
+  .line-grid-4 { grid-template-columns: repeat(4, 1fr); }
+  .line { grid-template-columns: none; }
+}
+
+/* Place page and safety guides on laptops: main column + side panel. */
+.place-side { margin-top: var(--gap); }
+.place-side .facts { margin: 0 0 var(--gap); }
+.place-side .share-btn { margin: 0 0 18px; }
+.guide-side { display: grid; gap: 10px; margin: 16px 0 24px; }
+@media (min-width: 960px) {
+  .place-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+  .place-side { margin-top: 0; position: sticky; top: 16px; }
+  .place-main .card { margin-bottom: 0; }
+  .guide-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
+  .guide-side { position: sticky; top: 16px; margin-top: 0; }
+  .guide-main h2:first-child { margin-top: 0; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: stretch; }
+  .about-grid .card { margin: 0; }
+  /* Link lists (prayers, games, free things) use the two-column grid. */
+  .linklist { max-width: none; }
+}
+/* Equal columns no matter how long a button label is. */
+@media (min-width: 640px) { .line-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) {
+  .line-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .line-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.line-grid .btn { padding-left: 10px; padding-right: 10px; white-space: nowrap; }
+.line-name, .card-title, .cat-name, .tile-name { line-height: 1.3; }
+/* Buttons in the emergency grid never stretch taller than 52px. */
+.line-grid .btn { flex: none; height: 52px; }
+/* Step numbers: dark for "do this now", green for "get ready". Red stays for 911 only. */
+.steps.urgent li::before { background: var(--ink); color: var(--paper); }

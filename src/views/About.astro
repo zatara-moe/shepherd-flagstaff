@@ -13,10 +13,10 @@ const count = (await getCollection("resources")).length;
 const dlc = es ? `${DLC}/es/` : `${DLC}/`;
 ---
 {es ? (
-<Layout narrow title="Sobre Shepherd Flagstaff" description="Quién hace Shepherd Flagstaff, cómo se revisa cada lugar y cómo avisarnos si un número está mal." schema={[breadcrumb([{ name: "Acerca de", path: lp(lang, "/about/") }], lang)]}>
+<Layout title="Sobre Shepherd Flagstaff" description="Quién hace Shepherd Flagstaff, cómo se revisa cada lugar y cómo avisarnos si un número está mal." schema={[breadcrumb([{ name: "Acerca de", path: lp(lang, "/about/") }], lang)]}>
   <div class="w"><Back lang={lang} /><div class="page-h"><span class="page-ic"><Icon name="about" size={40} /></span><h1>Sobre Shepherd Flagstaff</h1></div></div>
   <section style="padding-top:4px">
-    <div class="w prose">
+    <div class="w prose about-grid">
       <div class="card"><h2 class="card-title">Qué es esto</h2>
         <p class="card-desc">Una guía gratis de ayuda real en Flagstaff, Arizona: {count} lugares para comida, refugio, cuentas, salud, ayuda legal, familias y más, además de guías para incendios, inundaciones y nieve. Está hecha para el teléfono, porque es lo que la mayoría de la gente trae consigo.</p>
         <p class="card-desc">Sin cuenta, sin anuncios, sin rastreo y nada que vender.</p></div>
@@ -38,10 +38,10 @@ const dlc = es ? `${DLC}/es/` : `${DLC}/`;
   </section>
 </Layout>
 ) : (
-<Layout narrow title="About Shepherd Flagstaff" description="Who builds Shepherd Flagstaff, how every listing gets checked, and how to report a wrong number." schema={[breadcrumb([{ name: "About", path: "/about/" }])]}>
+<Layout title="About Shepherd Flagstaff" description="Who builds Shepherd Flagstaff, how every listing gets checked, and how to report a wrong number." schema={[breadcrumb([{ name: "About", path: "/about/" }])]}>
   <div class="w"><Back lang={lang} /><div class="page-h"><span class="page-ic"><Icon name="about" size={40} /></span><h1>About Shepherd Flagstaff</h1></div></div>
   <section style="padding-top:4px">
-    <div class="w prose">
+    <div class="w prose about-grid">
       <div class="card"><h2 class="card-title">What this is</h2>
         <p class="card-desc">A free guide to real help in Flagstaff, Arizona: {count} places for food, shelter, bills, health, legal help, families and more, plus guides for fire, flood and snow. It's built for a phone, because that's what most people have with them. The whole guide is also in Spanish.</p>
         <p class="card-desc">No account, no ads, no tracking, and nothing to sell.</p></div>

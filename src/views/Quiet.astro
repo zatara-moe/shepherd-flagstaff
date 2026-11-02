@@ -28,7 +28,7 @@ const T = es ? {
   crisis: "If you're thinking about ending your life,", crisis2: "please call or text 988 now. Someone will answer.", call: "Call 988",
 };
 ---
-<Layout narrow title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/quiet/") }], lang)]} og={es ? "/og/es/quiet.png" : "/og/quiet.png"}>
+<Layout title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/quiet/") }], lang)]} og={es ? "/og/es/quiet.png" : "/og/quiet.png"}>
   <div class="w">
     <Back lang={lang} />
     <div class="page-h"><span class="page-ic"><Icon name="quiet" size={40} /></span><h1>{T.h1}</h1></div>
