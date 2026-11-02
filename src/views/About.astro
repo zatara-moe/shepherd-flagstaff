@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import Back from "../components/Back.astro";
+import Icon from "../components/Icon.astro";
 import { breadcrumb } from "../lib/site";
 import { DLC } from "../data/family";
 import { lp, type Lang } from "../i18n";
@@ -13,7 +14,7 @@ const dlc = es ? `${DLC}/es/` : `${DLC}/`;
 ---
 {es ? (
 <Layout narrow title="Sobre Shepherd Flagstaff" description="Quién hace Shepherd Flagstaff, cómo se revisa cada lugar y cómo avisarnos si un número está mal." schema={[breadcrumb([{ name: "Acerca de", path: lp(lang, "/about/") }], lang)]}>
-  <div class="w"><Back lang={lang} /><h1 style="margin-top:6px">Sobre Shepherd Flagstaff</h1></div>
+  <div class="w"><Back lang={lang} /><div class="page-h"><span class="page-ic"><Icon name="about" size={40} /></span><h1>Sobre Shepherd Flagstaff</h1></div></div>
   <section style="padding-top:4px">
     <div class="w prose">
       <div class="card"><h2 class="card-title">Qué es esto</h2>
@@ -38,7 +39,7 @@ const dlc = es ? `${DLC}/es/` : `${DLC}/`;
 </Layout>
 ) : (
 <Layout narrow title="About Shepherd Flagstaff" description="Who builds Shepherd Flagstaff, how every listing gets checked, and how to report a wrong number." schema={[breadcrumb([{ name: "About", path: "/about/" }])]}>
-  <div class="w"><Back lang={lang} /><h1 style="margin-top:6px">About Shepherd Flagstaff</h1></div>
+  <div class="w"><Back lang={lang} /><div class="page-h"><span class="page-ic"><Icon name="about" size={40} /></span><h1>About Shepherd Flagstaff</h1></div></div>
   <section style="padding-top:4px">
     <div class="w prose">
       <div class="card"><h2 class="card-title">What this is</h2>

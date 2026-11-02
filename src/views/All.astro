@@ -25,7 +25,7 @@ const T = es ? {
 <Layout title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/all/") }], lang)]}>
   <div class="w">
     <Back lang={lang} />
-    <h1 style="margin-top:6px">{T.h1}</h1>
+    <div class="page-h"><span class="page-ic"><Icon name="all" size={40} /></span><h1>{T.h1}</h1></div>
     <p class="sec-intro">{T.intro}</p>
     <Search id="qa" placeholder={T.ph} lang={lang} />
     <div class="chips" style="margin:16px 0 4px">

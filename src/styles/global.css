@@ -678,3 +678,74 @@ a.tel { color: var(--sage-dk); font-weight: 700; text-decoration: underline; tex
 .chip .ic { width: 20px; height: 20px; margin-right: 7px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cat-icon { background: var(--sand) !important; } }
 :root[data-theme="dark"] .cat-icon { background: var(--sand) !important; }
+
+/* =================================================================
+   v3.7 consistency pass: one type scale, one spacing scale, one set
+   of corner radii, one button height, one left edge on every page.
+   Measured with a script across 13 pages at phone and laptop widths.
+   ================================================================= */
+:root {
+  /* Type: 13 small labels · 14 secondary · 16 body · 18 item titles ·
+     24 section headings · 30 page headings. Weights: 400 / 600 / 700. */
+  --fs-2xs: 13px; --fs-xs: 13px; --fs-sm: 14px; --fs-sm2: 14px;
+  --fs-base-tight: 16px; --fs-base: 16px; --fs-lg: 18px; --fs-2xl: 24px; --fs-3xl: 30px;
+  /* Corners: 12 for every box and icon tile, 10 for every button and field. */
+  --r: 12px; --r-sm: 12px; --r-btn: 10px;
+  /* Spacing: 16 inside every box (20 on laptops), 12 between boxes. */
+  --pad: 16px; --gap: 12px;
+}
+body { font-size: 16px; }
+.lead, .cat-sub, .cta-box p, .notice p { font-weight: 400; }
+.hero-home .lead { font-size: 18px; }
+h1 { font-size: var(--fs-3xl); }
+.hero-home h1 { font-size: 36px; }
+
+/* Every box: same padding, same corners, same gap. */
+.card, .line, .quick, .tile, .cta-box, .result { padding: var(--pad); border-radius: var(--r); }
+.card, .line { margin-bottom: var(--gap); }
+.cards { gap: var(--gap); }
+.facts, .faq-item { padding: 0 var(--pad); border-radius: var(--r); }
+.glance, .cat-list, .menu-panel, .linklist .cat-list { border-radius: var(--r); }
+.glance summary { padding: 14px var(--pad); }
+.glance ul { padding: 0 var(--pad) 10px; }
+.faq { gap: var(--gap); }
+.tiles { gap: var(--gap); }
+.quick, .glance { margin-bottom: var(--gap); }
+
+/* Every button and field: same height, same corners, same text. */
+.btn, .btn-sm, .share-btn { min-height: 52px; padding: 12px 18px; font-size: 16px; line-height: 1.25; border-radius: var(--r-btn); }
+.hero-search { border-radius: var(--r-btn); min-height: 52px; padding: 0 16px; }
+.hero-search input { padding: 14px 0; }
+.chip { min-height: 40px; }
+
+/* Icons: 28 in lists and tiles, 40 on page headings, 20 in chips. */
+.cat-icon { width: 46px; height: 46px; border-radius: var(--r); }
+.cat-icon .ic, .tile-ic, .h-ic .ic { width: 28px; height: 28px; }
+.page-ic { width: 56px; height: 56px; border-radius: var(--r); }
+.page-h { margin-top: 4px; min-height: 56px; }
+.page-h h1 { line-height: 1.15; }
+
+/* List rows line up even when one subtitle wraps. */
+.cat-item { min-height: 74px; padding: 12px var(--pad); gap: 14px; }
+
+/* Card text: the name, then one line under it, always the same spacing. */
+.card-head { margin-bottom: 4px; }
+.card-org { margin-top: 2px; font-size: var(--fs-sm); }
+.card-org-main { font-size: var(--fs-base); color: var(--ink2); margin-top: 0; font-weight: 600; }
+.card-desc { margin-top: 8px; font-size: var(--fs-base); }
+.meta { margin-top: 12px; padding-top: 12px; gap: 6px; }
+.actions { margin-top: 14px; gap: 8px; }
+
+@media (min-width: 960px) {
+  :root { --pad: 20px; }
+  /* One left edge on every page: reading pages keep a comfortable line
+     length, but start where every other page starts. */
+  main.narrow .w { max-width: 1040px; }
+  main.narrow .w > *, main.narrow .w > .linklist { max-width: 720px; }
+}
+@media (max-width: 400px) {
+  .card { padding: var(--pad); }
+}
+/* Sub-headings inside a page ("Today", "Right now", "Listed under") share one style. */
+.group-h { font-size: 20px; margin: 24px 0 10px; }
+.chips + h2, .chips + .group-h { margin-top: 24px; }

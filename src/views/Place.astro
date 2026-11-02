@@ -31,10 +31,11 @@ const schema = [
 <Layout narrow title={title} description={desc} schema={schema} og={`/og/${lang === "es" ? "es/" : ""}${d.category}.png`}>
   <div class="w">
     <Back lang={lang} href={lp(lang, `/${main.id}/`)} label={catName(main, lang)} />
+    <div class="page-h"><span class="page-ic"><Icon name={main.id} size={40} /></span><h1>{d.title}</h1></div>
   </div>
   <section style="padding-top:4px">
     <div class="w">
-      <ResourceCard place={place} showMore={false} main lang={lang} />
+      <ResourceCard place={place} main lang={lang} />
 
       <div class="facts">
         {expect && <div class="fact"><div class="fact-k">{t.goodToKnow}</div><div class="fact-v">{expect}</div></div>}
@@ -57,7 +58,7 @@ const schema = [
         });
       </script>
 
-      <h2 style="font-size:var(--fs-lg)">{t.listedUnder}</h2>
+      <h2 class="group-h">{t.listedUnder}</h2>
       <div class="chips" style="margin-bottom:22px">
         {needs.map((n) => <a class="chip" href={lp(lang, `/${n.id}/`)}><Icon name={n.id} size={20} />{catName(n, lang)}</a>)}
       </div>
