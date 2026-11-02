@@ -1,24 +1,52 @@
 import { z, defineCollection } from "astro:content";
 
-// One markdown file = one resource. Drop a new .md in src/content/resources
-// and it becomes a card, a schema.org entry, and a sitemap URL automatically.
+// One markdown file = one place. Drop a new .md in src/content/resources
+// and it becomes a card on its need page(s), its own page at
+// /place/<file-name>/, a schema.org entry, a search result, a sitemap URL,
+// and a line in llms.txt. Nothing to keep in sync by hand.
+const NEEDS = [
+  "food", "shelter", "outside", "talk",
+  "money", "health", "legal", "work",
+  "kids", "elders", "disability", "veterans", "native",
+  "transport", "phone", "pets",
+] as const;
+
+// Structured hours drive the "Open now" badge. Only fill these in when the
+// place itself publishes the hours. Days: Mo Tu We Th Fr Sa Su.
+const hoursRow = z.object({
+  days: z.array(z.enum(["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"])).min(1),
+  opens: z.string().regex(/^\d{2}:\d{2}$/),
+  closes: z.string().regex(/^\d{2}:\d{2}$/),
+});
+
 const resources = defineCollection({
   type: "content",
   schema: z.object({
     title: z.string(),
-    category: z.enum(["food", "shelter", "money", "kids", "health", "talk", "work", "elders"]),
+    category: z.enum(NEEDS),
+    // Other need pages this place should also appear on.
+    also: z.array(z.enum(NEEDS)).default([]),
     summary: z.string(),
     description: z.string(),
+    // What kind of place this is. Picks the right schema.org type.
+    kind: z.enum(["nonprofit", "government", "clinic", "line", "online", "school"]).default("nonprofit"),
     tag: z.string().optional(),
     phone: z.string().optional(),
     phoneRaw: z.string().optional(),
     sms: z.string().optional(),
     hours: z.string().optional(),
+    open: z.array(hoursRow).optional(),
+    open247: z.boolean().default(false),
     address: z.string().optional(),
     website: z.string().url().optional(),
+    // Plain "what to expect" and "what to bring" lines for the place page.
+    expect: z.string().optional(),
+    bring: z.string().optional(),
+    languages: z.string().optional(),
     order: z.number().default(99),
     // Month this listing was last checked, shown as a trust signal.
-    verified: z.string(),
+    // The build stops if any listing goes more than 6 months unchecked.
+    verified: z.string().regex(/^\d{4}-\d{2}$/),
   }),
 });
 

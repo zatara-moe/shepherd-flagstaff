@@ -1,0 +1,61 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Back from "../../components/Back.astro";
+import FaqList from "../../components/FaqList.astro";
+import LinkList from "../../components/LinkList.astro";
+import { GUIDES, ALERTS_SIGNUP, COUNTY_CALL, type SafetyGuide } from "../../data/safety";
+import { PRAYERS } from "../../data/family";
+import { breadcrumb, faqSchema, SITE } from "../../lib/site";
+
+export function getStaticPaths() {
+  return GUIDES.map((g) => ({ params: { guide: g.slug }, props: { g } }));
+}
+const { g } = Astro.props as { g: SafetyGuide };
+const schema = [
+  breadcrumb([{ name: "Fire, flood and snow", path: "/safety/" }, { name: g.name, path: `/safety/${g.slug}/` }]),
+  { "@type": "HowTo", name: g.title, step: g.now.map((t, i) => ({ "@type": "HowToStep", position: i + 1, text: t })) },
+  faqSchema(g.faqs),
+];
+const waiting = PRAYERS.filter((p) => /wait for news|anxiety/.test(p.title));
+---
+<Layout narrow title={g.title} description={g.desc} schema={schema} fullNotice={g.slug === "flood"}>
+  <div class="w">
+    <Back href="/safety/" label="Fire, flood and snow" />
+    <h1 style="margin-top:6px">{g.name}</h1>
+    <p class="sec-intro">{g.intro}</p>
+  </div>
+  <section style="padding-top:0">
+    <div class="w">
+      <h2>Do this now</h2>
+      <ol class="steps urgent">{g.now.map((s) => <li>{s}</li>)}</ol>
+      <div class="actions" style="margin:12px 0 24px">
+        <a class="btn btn-call" href="tel:911">Call 911</a>
+        <a class="btn btn-ghost" href={`tel:${COUNTY_CALL.raw}`}>County {COUNTY_CALL.phone}</a>
+      </div>
+
+      <h2>Get ready before it happens</h2>
+      <ol class="steps">{g.ready.map((s) => <li>{s}</li>)}</ol>
+      <div class="actions" style="margin:12px 0 24px">
+        <a class="btn btn-ghost" href={ALERTS_SIGNUP} target="_blank" rel="noopener">Sign up for county alerts</a>
+        <button type="button" class="btn btn-ghost" onclick="window.print()">Print this page</button>
+      </div>
+
+      <h2>Official updates</h2>
+      <p class="sec-intro">These agencies post the latest. We link to them instead of copying, so you always see what's current.</p>
+      <div class="cat-list" style="margin-bottom:24px">
+        {g.links.map((l) => (
+          <a href={l.url} class="cat-item" target="_blank" rel="noopener">
+            <div class="cat-text"><div class="cat-name">{l.title}</div><div class="cat-sub">{l.line}{l.phone && <span class="cat-count"> &middot; {l.phone}</span>}</div></div>
+            <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        ))}
+      </div>
+
+      <FaqList faqs={g.faqs} />
+      <div style="margin-top:24px">
+        <LinkList links={waiting} title="While you wait" intro="If prayer helps you, here are two short ones." />
+      </div>
+    </div>
+  </section>
+</Layout>

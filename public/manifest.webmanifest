@@ -1,11 +1,17 @@
 {
-  "name": "Shepherd Flagstaff",
+  "name": "Shepherd Flagstaff: free help in Flagstaff",
   "short_name": "Shepherd",
-  "description": "Free help in Flagstaff, Arizona. Food, shelter, money help, health, and someone to talk to.",
+  "description": "Free help in Flagstaff, Arizona: food, shelter, bills, health, legal help, crisis lines, and fire and flood guides. Works with a weak signal.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f4f1ea",
   "theme_color": "#f4f1ea",
+  "shortcuts": [
+    { "name": "Emergency numbers", "url": "/emergency/" },
+    { "name": "Food", "url": "/food/" },
+    { "name": "A place to sleep", "url": "/shelter/" },
+    { "name": "Fire, flood and snow", "url": "/safety/" }
+  ],
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

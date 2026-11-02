@@ -1,12 +1,13 @@
 ---
 title: "AA Flagstaff"
 category: "health"
-summary: "Alcoholics Anonymous"
-description: "Open AA meetings throughout Flagstaff every day. No fees, no questions, no requirements."
+kind: "nonprofit"
+summary: "Alcoholics Anonymous meetings"
+description: "Open AA meetings around Flagstaff every day. No fees and no sign-up. Call for a meeting near you."
 tag: "Always free"
-phone: "(928) 774-3511"
-phoneRaw: "9287743511"
-website: "https://aaflagstaff.org"
+phone: "(928) 699-4287"
+phoneRaw: "9286994287"
+website: "https://flagstaffaa.org"
 order: 4
-verified: "2026-07"
+verified: "2026-11"
 ---

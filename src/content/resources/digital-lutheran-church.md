@@ -1,10 +1,11 @@
 ---
 title: "Digital Lutheran Church"
 category: "talk"
-summary: "Online prayer and worship, any hour"
-description: "Daily prayer, scripture, and a Lutheran worship community online, open to anyone regardless of denomination. Built for people who can't get to a church in person: the homebound, caregivers, night-shift workers, and travelers."
+kind: "online"
+summary: "Prayer and a pastor, any hour, online"
+description: "Short prayers for hard moments, daily prayer, and a pastor to talk to. Open to anyone, whatever you believe. Built for people who can't get to a church in person."
 tag: "Online, free"
 website: "https://www.digitallutheranchurch.com"
 order: 6
-verified: "2026-09"
+verified: "2026-11"
 ---

@@ -1,21 +1,37 @@
 ---
 import { SEO } from "astro-seo";
 import "../styles/global.css";
+import Header from "../components/Header.astro";
+import CrisisBar from "../components/CrisisBar.astro";
+import AlertBanner from "../components/AlertBanner.astro";
+import Notices from "../components/Notices.astro";
+import Footer from "../components/Footer.astro";
+import { SITE, SITE_NAME } from "../lib/site";
 
 export interface Props {
   title: string;
   description: string;
   /** Optional JSON-LD graph nodes to inject on this page. */
   schema?: object[];
+  /** Show the emergency notice in full (home, safety) instead of one line. */
+  fullNotice?: boolean;
+  /** Reading pages stay a comfortable width on laptops. */
+  narrow?: boolean;
 }
 
-const { title, description, schema } = Astro.props;
-const site = "https://shepherdflagstaff.com";
-const canonical = new URL(Astro.url.pathname, site).toString();
-const ogImage = `${site}/og-image.png`;
-const fullTitle = title.includes("Shepherd Flagstaff")
-  ? title
-  : `${title} | Shepherd Flagstaff`;
+const { title, description, schema = [], fullNotice = false, narrow = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE).toString();
+const ogImage = `${SITE}/og-image.png`;
+const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+
+// Every page says who publishes it, so answer engines can attribute it.
+const graph = [
+  { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: SITE_NAME, inLanguage: "en-US",
+    publisher: { "@id": `${SITE}/#publisher` } },
+  { "@type": "Organization", "@id": `${SITE}/#publisher`, name: "Hope for Americans", url: "https://hopeforamericans.net",
+    description: "A group of free websites built in Flagstaff, Arizona." },
+  ...schema,
+];
 ---
 
 <!doctype html>
@@ -23,15 +39,24 @@ const fullTitle = title.includes("Shepherd Flagstaff")
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>
+      // Before paint, so the page never flashes the wrong size or color.
+      try {
+        var t = localStorage.getItem("sf-theme"); if (t) document.documentElement.setAttribute("data-theme", t);
+        var s = localStorage.getItem("sf-text"); if (s) document.documentElement.setAttribute("data-text", s);
+      } catch (e) {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16181a" media="(prefers-color-scheme: dark)" />
     <meta name="geo.region" content="US-AZ" />
     <meta name="geo.placename" content="Flagstaff, Arizona" />
     <meta name="geo.position" content="35.1983;-111.6513" />
     <meta name="ICBM" content="35.1983, -111.6513" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,17 +71,86 @@ const fullTitle = title.includes("Shepherd Flagstaff")
       canonical={canonical}
       openGraph={{
         basic: { url: canonical, type: "website", title: fullTitle, image: ogImage },
-        optional: { siteName: "Shepherd Flagstaff", locale: "en_US" },
+        optional: { siteName: SITE_NAME, locale: "en_US", description },
         image: { width: 1200, height: 630, alt: "Shepherd Flagstaff, free help in Flagstaff, Arizona" },
       }}
       twitter={{ card: "summary_large_image", title: fullTitle, description, image: ogImage }}
     />
 
-    {schema && (
-      <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": schema })} />
-    )}
+    <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph })} />
   </head>
   <body>
-    <slot />
+    <a href="#main" class="skip">Skip to help</a>
+    <Header />
+    <CrisisBar />
+    <AlertBanner />
+    <Notices compact={!fullNotice} />
+    <main id="main" class={narrow ? "narrow" : undefined}>
+      <slot />
+    </main>
+    <Footer />
+
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        function save(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} }
+
+        // Text size: normal, large, larger, then back.
+        var sizes = ["", "lg", "xl"];
+        document.querySelectorAll("[data-textsize]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var cur = root.getAttribute("data-text") || "";
+            var next = sizes[(sizes.indexOf(cur) + 1) % sizes.length];
+            next ? root.setAttribute("data-text", next) : root.removeAttribute("data-text");
+            save("sf-text", next);
+          });
+        });
+
+        // Night mode toggle. Follows the phone's setting until tapped.
+        document.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var cur = root.getAttribute("data-theme");
+            var dark = cur ? cur === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+            var next = dark ? "light" : "dark";
+            root.setAttribute("data-theme", next); save("sf-theme", next);
+          });
+        });
+
+        // "Open now": hours are Arizona time (no daylight saving).
+        var cards = document.querySelectorAll("[data-open]");
+        if (cards.length && window.Intl) {
+          var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Phoenix", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+          var get = function (t) { return (parts.find(function (p) { return p.type === t; }) || {}).value; };
+          var day = { Mon: "Mo", Tue: "Tu", Wed: "We", Thu: "Th", Fri: "Fr", Sat: "Sa", Sun: "Su" }[get("weekday")];
+          var now = get("hour") + ":" + get("minute");
+          cards.forEach(function (c) {
+            var raw = c.getAttribute("data-open"), badge = c.querySelector(".open-badge");
+            if (!badge || !raw) return;
+            var open = raw === "247";
+            if (!open) {
+              try {
+                JSON.parse(raw).forEach(function (r) {
+                  if (r.days.indexOf(day) > -1 && now >= r.opens && now < r.closes) open = true;
+                });
+              } catch (e) { return; }
+            }
+            badge.textContent = open ? (raw === "247" ? "Open 24/7" : "Open now") : "Closed now";
+            badge.className = "open-badge " + (open ? "is-open" : "is-closed");
+            badge.hidden = false;
+          });
+        }
+
+        // Notices hide themselves once their date has passed.
+        var today = new Date().toISOString().slice(0, 10);
+        document.querySelectorAll("[data-until]").forEach(function (n) {
+          if (n.getAttribute("data-until") < today) n.remove();
+        });
+
+        // Offline: the emergency page and every page you've opened still load.
+        if ("serviceWorker" in navigator && location.protocol === "https:") {
+          window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+        }
+      })();
+    </script>
   </body>
 </html>

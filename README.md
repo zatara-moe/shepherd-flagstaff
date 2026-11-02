@@ -1,83 +1,96 @@
 # Shepherd Flagstaff
 
-Free help in Flagstaff, Arizona. A dispatcher, not a directory: a person picks
-one need and gets a real place, its hours, and a number to call. No account, no
-cost, no ads.
+Free help in Flagstaff, Arizona, built for a phone. A person picks one need
+and gets a real place, its hours, a number to call, directions, and the
+month we last checked it. Plus fire, flood, snow and outage guides, prayer
+for a hard moment, and free games for kids. No account, no cost, no ads.
 
-Built with Astro. Every resource is one markdown file, so adding or fixing a
-listing means editing one small file in GitHub Desktop, no code.
+Version 3.0 (November 2026). Built with Astro.
 
 ## How it is put together
 
 | Folder / file | What it is |
 |---|---|
-| `src/content/resources/*.md` | One file per resource. This is the data. |
-| `src/categories.ts` | The six needs and their order on the home page. |
-| `src/pages/index.astro` | Home. "What do you need?" plus the six choices. |
-| `src/pages/[category].astro` | A need page, like `/food/`. Lists real places. |
-| `src/pages/all.astro` | Everything on one scrollable page. |
-| `src/components/ResourceCard.astro` | The card layout used everywhere. |
-| `src/styles/global.css` | The whole look (the Gerah design system). |
+| `src/content/resources/*.md` | One file per place. This is the data. |
+| `src/categories.ts` | The 16 needs, their groups and order on the home page. |
+| `src/data/needs.ts` | Each need page's title, intro, tips and questions. |
+| `src/data/safety.ts` | Flood, fire, snow and outage guides, and emergency notices. |
+| `src/data/family.ts` | Links to our other free sites (DLC, MOE, Mama Shepherd, Free Constitution, Free Scripture, Luther's World). |
+| `src/pages/` | Home, need pages, a page per place, safety, emergency, prayer, kids' games, free things to do, about. |
+| `scripts/prebuild.mjs` | The guards, and the llms.txt writer. Runs before every build. |
+| `src/styles/global.css` | The whole look, including night mode. |
 
-The sitemap and the search-engine data (schema.org) are generated from the
-markdown. Add a resource and it shows up on its page, in the sitemap, and in
-the structured data automatically. Nothing to keep in sync by hand.
+Each place automatically gets: a card on its need page(s), its own page at
+`/place/<file-name>/`, a search result, schema.org data, a sitemap entry
+dated by its "verified" month, and a line in `llms.txt`.
 
-## Add or change a resource (no code)
+## Add or change a place (no code)
 
 1. In GitHub Desktop, open the repo folder.
 2. Go to `src/content/resources/`.
-3. To add: copy any `.md` file, rename it (lowercase, dashes), and edit the
-   fields. To change: open the file and edit.
-4. Save. In GitHub Desktop, write a short summary and click **Commit**, then
-   **Push**. Vercel rebuilds in about a minute.
-
-A resource file looks like this:
+3. To add: copy any `.md` file, rename it (lowercase, dashes), and edit it.
+   To change: open the file and edit.
+4. Commit and push. The site rebuilds in about a minute.
 
 ```markdown
 ---
 title: "Flagstaff Family Food Center"
-category: "food"          # food, shelter, money, kids, health, or talk
-summary: "The biggest food bank in Northern Arizona"
-description: "Hot dinner every day, sack lunches, and emergency food boxes."
-tag: "Walk-in"            # optional short label
-phone: "(928) 526-2211"   # what people see
-phoneRaw: "9285262211"    # digits only, for the call button
+category: "food"              # the main need (see src/categories.ts)
+also: ["outside"]             # optional: other need pages to show on
+kind: "nonprofit"             # nonprofit, government, clinic, line, online, school
+summary: "Hot dinner every day, no paperwork"
+description: "A free hot dinner every day..."
+tag: "Walk-in"                # optional short label
+phone: "(928) 526-2211"       # what people see
+phoneRaw: "9285262211"        # digits only, what the phone dials (",307" for an extension)
 hours: "Hot dinner 4-5:30 pm daily."
+open: [{"days": ["Mo","Tu","We","Th","Fr"], "opens": "08:00", "closes": "17:00"}]  # optional, drives "Open now"
+open247: true                 # optional, for places open around the clock
 address: "1903 N. 2nd St, Flagstaff"
 website: "https://hotfood.org"
-order: 1                  # position within its category
-verified: "2026-07"       # year and month you last checked it
+expect: "Optional line for the place page."
+bring: "Optional: what to bring."
+order: 1                      # position within its main need
+verified: "2026-11"           # year and month you last checked it
 ---
 ```
 
-Only `title`, `category`, `summary`, `description`, `order`, and `verified` are
-required. Leave out any line you do not have.
+Only fill in `open` when the place itself publishes those hours.
 
-### When you check the list
+## The guards (the build stops if any fail)
 
-Update the `verified` field to the current month, like `"2026-08"`. The card
-shows "Checked August 2026." That date is the trust promise, so keep it honest.
+1. A place goes more than 6 months without a check. Update `verified`.
+2. The phone number shown doesn't match the number the button dials.
+3. A need has no places.
+4. Visitor text has an em dash, mentions Shepherd of the Hills, or calls
+   Hope for Americans a nonprofit.
+5. A family link points outside our own sites.
+6. An emergency notice is set to run more than 31 days.
+
+Run them alone with `npm run guards`.
+
+## Live warnings (no upkeep)
+
+The yellow bar at the top of every page comes straight from the National
+Weather Service. It shows only while an alert is active for Flagstaff
+(flood, fire weather, winter storm, wind and so on), links to the matching
+guide on this site, and disappears by itself when the alert ends. Nobody
+has to turn it on or off.
+
+There are no hand-written notices. `NOTICES` in `src/data/safety.ts` is
+left empty on purpose; if one is ever added, it must expire within 31 days.
+
+## House rules for copy
+
+- No em dashes in anything a visitor reads.
+- Sentence case. Plain words.
+- Say what a place is, not what it is not.
+- Every number checked against the place's own site or an official source.
 
 ## Run it on your computer (optional)
 
 ```
 npm install
 npm run dev      # preview at localhost:4321
-npm run build    # makes the dist/ folder Vercel serves
+npm run build    # guards, then the dist/ folder
 ```
-
-## Deploy
-
-Push to `main`. In Vercel, import the repo with no framework preset changes
-(Astro is detected). Build command `npm run build`, output `dist`. Set the
-domain to `shepherdflagstaff.com`.
-
-## House rules for copy
-
-- No em dashes in anything a visitor reads.
-- Sentence case.
-- Say what a place is, not what it is not.
-- Read it aloud. It should sound like a calm friend, not a brochure.
-
-A Hope for Americans project.

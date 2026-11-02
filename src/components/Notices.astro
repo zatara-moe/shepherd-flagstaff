@@ -1,0 +1,28 @@
+---
+// A short strip for an emergency happening now (see NOTICES in
+// src/data/safety.ts). Past notices are dropped at build time and hidden
+// in the browser after their date, so an old flood never reads as current.
+import { NOTICES } from "../data/safety";
+export interface Props { compact?: boolean }
+const { compact = true } = Astro.props;
+const today = new Date().toISOString().slice(0, 10);
+const live = NOTICES.filter((n) => n.until >= today);
+---
+{live.map((n) => compact ? (
+  <a class="notice-strip" data-until={n.until} href={`/safety/${n.guide}/`}>
+    <span class="notice-dot" aria-hidden="true"></span>
+    <span><b>{n.title}.</b>{" "}{n.short}</span>
+    <span class="notice-go">What to do <span aria-hidden="true">&rsaquo;</span></span>
+  </a>
+) : (
+  <div class="notice" data-until={n.until}>
+    <div class="notice-in">
+      <div class="notice-title">{n.title} <span class="notice-when">{n.when}</span></div>
+      <p>{n.text}</p>
+      <div class="notice-actions">
+        <a class="btn btn-call btn-sm" href={`tel:${n.call.raw}`}>Call {n.call.phone}</a>
+        <a class="btn btn-ghost btn-sm" href={`/safety/${n.guide}/`}>What to do</a>
+      </div>
+    </div>
+  </div>
+))}

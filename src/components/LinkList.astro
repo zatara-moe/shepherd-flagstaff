@@ -1,0 +1,23 @@
+---
+// A list of links out to the Hope for Americans family of free sites.
+import type { FamilyLink } from "../data/family";
+export interface Props { links: FamilyLink[]; title?: string; intro?: string; showSite?: boolean }
+const { links, title, intro, showSite = true } = Astro.props;
+---
+{links.length > 0 && (
+  <div class="linklist">
+    {title && <h2>{title}</h2>}
+    {intro && <p class="sec-intro">{intro}</p>}
+    <div class="cat-list">
+      {links.map((l) => (
+        <a href={l.url} class="cat-item" target="_blank" rel="noopener">
+          <div class="cat-text">
+            <div class="cat-name">{l.title}</div>
+            <div class="cat-sub">{l.line}{showSite && <span class="cat-count"> &middot; {l.site}</span>}</div>
+          </div>
+          <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      ))}
+    </div>
+  </div>
+)}

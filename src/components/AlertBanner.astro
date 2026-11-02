@@ -1,0 +1,68 @@
+---
+// Live National Weather Service alerts for Flagstaff. Free, public, no key,
+// and nobody has to maintain it: the bar appears only while the Weather
+// Service has an alert active for Flagstaff, and disappears when it ends.
+// Each alert links to the matching guide on this site (flood, fire and
+// smoke, winter), so the "what to do" is always one tap away.
+// If the request fails (no signal, NWS down), nothing shows and nothing
+// breaks: the safety pages still have every official link.
+---
+<div class="alert" id="nwsAlert" role="status" aria-live="polite" hidden>
+  <div class="alert-in">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17h.01"/></svg>
+    <div>
+      <div class="alert-title" id="nwsAlertTitle"></div>
+      <div class="alert-when" id="nwsAlertWhen"></div>
+      <div class="alert-links">
+        <a href="/safety/" id="nwsAlertGuide">What to do</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="tel:9286798525">County line (928) 679-8525</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="https://forecast.weather.gov/MapClick.php?lat=35.1983&lon=-111.6513" target="_blank" rel="noopener">Weather Service</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var box = document.getElementById("nwsAlert");
+    if (!box || !window.fetch) return;
+    // Which guide fits which kind of alert.
+    var GUIDES = [
+      [/flood|rain|debris|mud/i, "/safety/flood/"],
+      [/fire|red flag|smoke|air quality|dust/i, "/safety/fire/"],
+      [/winter|snow|blizzard|ice|freez|frost|cold|chill/i, "/safety/winter/"],
+      [/wind|power/i, "/safety/power-and-water/"],
+    ];
+    // Most urgent first, so a Flash Flood Warning beats a Wind Advisory.
+    var RANK = { Extreme: 0, Severe: 1, Moderate: 2, Minor: 3, Unknown: 4 };
+    fetch("https://api.weather.gov/alerts/active?point=35.1983,-111.6513", {
+      headers: { Accept: "application/geo+json" },
+    })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.features || !j.features.length) return;
+        var now = Date.now();
+        var list = j.features.map(function (f) { return f.properties || {}; })
+          .filter(function (p) { return p.event && (!p.ends || Date.parse(p.ends) > now) && Date.parse(p.expires || p.ends || now + 1) > now; })
+          .sort(function (a, b) { return (RANK[a.severity] ?? 4) - (RANK[b.severity] ?? 4); });
+        if (!list.length) return;
+        var seen = {}, names = [];
+        list.forEach(function (p) { if (!seen[p.event]) { seen[p.event] = 1; names.push(p.event); } });
+        var top = list[0];
+        document.getElementById("nwsAlertTitle").textContent = "Now in Flagstaff: " + names.slice(0, 3).join(", ");
+        var until = top.ends || top.expires;
+        if (until) {
+          try {
+            document.getElementById("nwsAlertWhen").textContent = "Until " + new Date(until).toLocaleString("en-US", {
+              timeZone: "America/Phoenix", weekday: "short", hour: "numeric", minute: "2-digit" }) + ", per the National Weather Service";
+          } catch (e) {}
+        }
+        for (var i = 0; i < GUIDES.length; i++) {
+          if (GUIDES[i][0].test(top.event)) { document.getElementById("nwsAlertGuide").href = GUIDES[i][1]; break; }
+        }
+        box.hidden = false;
+      })
+      .catch(function () {});
+  })();
+</script>

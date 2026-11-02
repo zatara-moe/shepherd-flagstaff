@@ -1,14 +1,16 @@
 ---
-title: "NAU Lumberjack Food Pantry"
-category: "food"
-summary: "For NAU students"
-description: "Free food, basic-needs supplies, and emergency funds for NAU students. Walk in."
-tag: "Students"
+title: "Louie's Cupboard (NAU)"
+category: "work"
+also: ["food"]
+kind: "school"
+summary: "Free food for NAU students and staff"
+description: "Free food and basic needs for NAU students, staff and faculty. Grab-and-go bags on weekdays, bigger distributions on Fridays."
+tag: "NAU"
 phone: "(928) 523-5181"
 phoneRaw: "9285235181"
-hours: "Mon-Fri during the academic year."
-address: "University Union, Room 219, NAU campus"
-website: "https://nau.edu/dean-of-students/basic-needs"
+hours: "Grab-and-go bags Mon-Fri 8 am-5 pm."
+address: "Lumberjack CARE Center (Sechrist Annex), NAU campus"
+website: "https://in.nau.edu/dean-of-students/louies-cupboard/"
 order: 3
-verified: "2026-07"
+verified: "2026-11"
 ---

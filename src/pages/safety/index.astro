@@ -1,0 +1,38 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Back from "../../components/Back.astro";
+import { GUIDES, NOTICES, ALERTS_SIGNUP, COUNTY_CALL } from "../../data/safety";
+import { breadcrumb } from "../../lib/site";
+const today = new Date().toISOString().slice(0, 10);
+const live = NOTICES.filter((n) => n.until >= today);
+---
+<Layout
+  title="Fire, flood and snow in Flagstaff, AZ: what to do and who to call"
+  description="Flagstaff emergency guide: flood and sandbags, wildfire evacuation levels and smoke, snow and cold, power and gas outages. How to get Coconino County alerts."
+  schema={[breadcrumb([{ name: "Fire, flood and snow", path: "/safety/" }])]}
+  fullNotice
+>
+  <div class="w">
+    <Back />
+    <h1 style="margin-top:6px">Fire, flood and snow</h1>
+    <p class="sec-intro">What to do, who to call, and where the official updates are. In danger right now? Call 911.</p>
+    <div class="actions" style="margin:0 0 20px">
+      <a class="btn btn-call" href={ALERTS_SIGNUP} target="_blank" rel="noopener">Get county emergency alerts</a>
+      <a class="btn btn-ghost" href={`tel:${COUNTY_CALL.raw}`}>County call center {COUNTY_CALL.phone}</a>
+    </div>
+  </div>
+  <section style="padding-top:0">
+    <div class="w">
+      <div class="cat-list">
+        {GUIDES.map((g) => (
+          <a href={`/safety/${g.slug}/`} class="cat-item">
+            <span class={`cat-icon cat-${g.color}`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17h.01"/></svg></span>
+            <div class="cat-text"><div class="cat-name">{g.name}</div><div class="cat-sub">{g.short}</div></div>
+            <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </a>
+        ))}
+      </div>
+      <p class="sec-intro" style="margin-top:18px">When the National Weather Service has an alert out for Flagstaff, it shows in a yellow bar at the top of every page on this site.</p>
+    </div>
+  </section>
+</Layout>

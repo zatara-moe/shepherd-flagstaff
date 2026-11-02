@@ -1,16 +1,14 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Header from "../components/Header.astro";
-import CrisisBar from "../components/CrisisBar.astro";
+import Search from "../components/Search.astro";
 ---
-<Layout title="Page not found | Shepherd Flagstaff" description="That page moved. Find free help in Flagstaff, Arizona.">
-  <Header />
-  <CrisisBar />
+<Layout narrow title="Page not found" description="That page moved. Find free help in Flagstaff, Arizona.">
   <div class="hero">
     <div class="w">
       <span class="kicker">Flagstaff, Arizona</span>
       <h1>That page moved.</h1>
-      <p class="lead">The help is still here. Start from the top.</p>
+      <p class="lead">The help is still here. Search, or start from the top.</p>
+      <Search />
       <div class="actions" style="margin-top:22px">
         <a href="/" class="btn btn-call" style="flex:none">Go to help</a>
         <a href="tel:211" class="btn btn-ghost">Call 211</a>

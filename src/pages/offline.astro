@@ -1,0 +1,17 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout narrow title="No signal right now" description="You're offline. Emergency numbers still work.">
+  <div class="hero">
+    <div class="w">
+      <h1>No signal right now.</h1>
+      <p class="lead">Calls still work. The emergency numbers and any page you've already opened are saved on this phone.</p>
+      <div class="actions" style="margin-top:22px">
+        <a href="tel:911" class="btn btn-call">Call 911</a>
+        <a href="tel:988" class="btn btn-ghost">Call 988</a>
+        <a href="tel:211" class="btn btn-ghost">Call 211</a>
+        <a href="/emergency/" class="btn btn-ghost">Emergency numbers</a>
+      </div>
+    </div>
+  </div>
+</Layout>

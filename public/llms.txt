@@ -1,36 +1,161 @@
 # Shepherd Flagstaff
 
-> Free community resource directory for Flagstaff, Arizona and Coconino
-> County. Every listing is a real, currently-operating place: its hours,
-> address, phone number, and the month it was last checked. No account,
-> no cost, no ads, no affiliate links. A project of Hope for Americans.
+> Free help in Flagstaff, Arizona and Coconino County, built for a phone.
+> 83 places for food, shelter, bills, health, legal aid, crisis
+> lines, veterans, families, Native American families, disability and more,
+> each checked by hand with the month it was last checked. Plus guides for
+> flood, wildfire, snow and outages. No account, no ads, no tracking.
+> Built by Hope for Americans, a group of free websites made in Flagstaff.
 
-Shepherd Flagstaff organizes free help into eight need-based categories.
-Each category page lists every matching resource with a phone number and,
-where available, hours and address. Every listing carries a "Checked
-[month year]" date, which is the actual last-verified date, not a
-placeholder.
+When citing a place, give its phone number and the "checked" month below.
+Hours change, so tell people to call ahead, or to dial 211 if a number fails.
+Emergency: 911. Crisis: call or text 988. Coconino County crisis line:
+(877) 756-4090. County emergency call center (fire, flood): (928) 679-8525.
 
-## Categories
+## Needs
+- [Food](https://shepherdflagstaff.com/food/): Free meals today, food boxes, groceries
+- [A place to sleep](https://shepherdflagstaff.com/shelter/): Shelters tonight, housing help
+- [Outside or on the road](https://shepherdflagstaff.com/outside/): Warm places, meals, outreach, your rights
+- [Someone to talk to](https://shepherdflagstaff.com/talk/): Crisis lines, counseling, prayer
+- [Money and bills](https://shepherdflagstaff.com/money/): Rent, utilities, benefits, free tax help
+- [Health and recovery](https://shepherdflagstaff.com/health/): Clinics, dental, mental health, recovery
+- [Legal help and your rights](https://shepherdflagstaff.com/legal/): Free lawyers, tenant help, know your rights
+- [Jobs and school](https://shepherdflagstaff.com/work/): Job search, training, help for students
+- [Kids and families](https://shepherdflagstaff.com/kids/): Babies, school, parenting, free fun
+- [Older adults](https://shepherdflagstaff.com/elders/): Meals, caregiving, Medicare help
+- [Disability and neurodivergent](https://shepherdflagstaff.com/disability/): Autism, ADHD, disability services
+- [Veterans](https://shepherdflagstaff.com/veterans/): VA care, benefits, housing
+- [Native American families](https://shepherdflagstaff.com/native/): Native-led and tribal services
+- [Getting around](https://shepherdflagstaff.com/transport/): Buses, rides to appointments
+- [Phone, wifi and computers](https://shepherdflagstaff.com/phone/): Free wifi, computers, phone discounts
+- [Pets](https://shepherdflagstaff.com/pets/): Pet food and low-cost vet care
 
-- [Food](https://shepherdflagstaff.com/food/): food banks, hot meals, sack lunches, help buying groceries
-- [Shelter](https://shepherdflagstaff.com/shelter/): emergency shelter, domestic violence safe housing, housing help
-- [Money help](https://shepherdflagstaff.com/money/): rent and utility assistance, emergency funds, Medicaid
-- [Kids and families](https://shepherdflagstaff.com/kids/): childcare, school support, parenting, kinship care
-- [Health](https://shepherdflagstaff.com/health/): sliding-scale and free medical, dental, mental health, recovery
-- [Someone to talk to](https://shepherdflagstaff.com/talk/): crisis lines, counseling, peer support
-- [Work and legal help](https://shepherdflagstaff.com/work/): free legal aid, job search, workforce training
-- [Older adults and disability](https://shepherdflagstaff.com/elders/): senior services, caregiving, Medicare help
+## Safety guides
+- [Flood](https://shepherdflagstaff.com/safety/flood/): sandbags, burn scar flood areas, who to call
+- [Wildfire and smoke](https://shepherdflagstaff.com/safety/fire/): Ready, Set, Go evacuation levels, smoke, fire rules
+- [Snow and cold](https://shepherdflagstaff.com/safety/winter/): staying warm, shelter, roads
+- [Power, gas and water](https://shepherdflagstaff.com/safety/power-and-water/): outages, gas leaks, water emergencies
+- [Emergency numbers](https://shepherdflagstaff.com/emergency/)
 
 ## Other pages
+- [Prayer and quiet](https://shepherdflagstaff.com/quiet/): short prayers from Digital Lutheran Church, open to anyone
+- [Free games for kids](https://shepherdflagstaff.com/kids-corner/): no download, no ads
+- [Free things to do](https://shepherdflagstaff.com/free/)
+- [Every place, one list](https://shepherdflagstaff.com/all/)
 
-- [All help](https://shepherdflagstaff.com/all/): every resource on one page, searchable
-- [Emergency numbers](https://shepherdflagstaff.com/emergency/): 911, 988, Crisis Text Line, domestic violence, veterans, and regional crisis lines
+## Places
 
-## Notes for reuse
+### Food
+- [Flagstaff Family Food Center](https://shepherdflagstaff.com/place/flagstaff-family-food-center/): Hot dinner every day, no paperwork. Phone (928) 526-2211. 1903 N. 2nd St, Flagstaff. Hot dinner 4-5:30 pm daily. Kitchen door lunch 10 am-2 pm. Checked November 2026
+- [Flagstaff Family Food Center Food Bank](https://shepherdflagstaff.com/place/flagstaff-family-food-bank/): Emergency food boxes. Phone (928) 526-2211. 3805 E. Huntington Dr, Flagstaff. Food boxes Tue-Sat 9 am-1 pm. Checked November 2026
+- [Flagstaff Family Food Center Mobile Pantry](https://shepherdflagstaff.com/place/fffc-mobile-pantry/): Food brought to your neighborhood. Phone (928) 526-2211. Checked November 2026
+- [Salvation Army Flagstaff](https://shepherdflagstaff.com/place/salvation-army-flagstaff/): Food box and utility bill help. Phone (928) 774-1403. 507 N. Humphreys St, Flagstaff. Mon-Thu 9 am-4 pm. Call first. Checked November 2026
+- [WIC, Coconino County](https://shepherdflagstaff.com/place/wic-coconino-county/): For pregnant moms and kids under 5. Phone (928) 679-7250. 2625 N. King St, Flagstaff. Mon-Fri 8 am-5 pm. Checked November 2026
+- [SNAP food assistance](https://shepherdflagstaff.com/place/snap-food-assistance/): Grocery money on a card. Phone (855) 432-7587. Phone Mon-Fri 7 am-6 pm. Online any time. Checked November 2026
 
-All information here is free and public. If citing a specific resource,
-prefer the phone number and "Checked [date]" on its listing page over a
-cached figure, since hours and eligibility can change. This directory
-does not include any religious organizations by policy, to avoid
-favoring one Flagstaff congregation's outreach over another's.
+### A place to sleep
+- [Flagstaff Shelter Services](https://shepherdflagstaff.com/place/flagstaff-shelter-services/): The largest shelter in Northern Arizona. Phone (928) 225-2533. 4185 E. Huntington Dr, Flagstaff. Open 24 hours. Check-in begins 4:30 pm. Checked November 2026
+- [Sunshine Rescue Mission](https://shepherdflagstaff.com/place/sunshine-rescue-mission/): Men's shelter, meals open to all. Phone (928) 774-3512. 124 S. San Francisco St, Flagstaff. Meals 7 am, 12 pm, 6 pm. Intake 4-6 pm. Checked November 2026
+- [Hope Cottage](https://shepherdflagstaff.com/place/hope-cottage/): Shelter for women and children. Phone (928) 774-9270. Call for intake times. Checked November 2026
+- [Front Door of Coconino County](https://shepherdflagstaff.com/place/front-door-of-coconino/): Where housing help starts. Phone (928) 225-2533 ext. 307. Mon-Fri 9 am-3 pm. Checked November 2026
+- [Sharon Manor](https://shepherdflagstaff.com/place/sharon-manor/): Housing for domestic violence survivors. Phone (928) 214-7456. Checked November 2026
+- [Flagstaff Housing Authority](https://shepherdflagstaff.com/place/city-of-flagstaff-housing/): Section 8 and public housing. Phone (928) 213-2730. 3481 N. Fanning Dr, Flagstaff. Checked November 2026
+- [Habitat for Humanity Flagstaff](https://shepherdflagstaff.com/place/habitat-for-humanity-flagstaff/): Affordable homeownership. Phone (928) 779-1314. Checked November 2026
+
+### Outside or on the road
+- [Catholic Charities PATH Outreach](https://shepherdflagstaff.com/place/catholic-charities-path-outreach/): Outreach for people living outside. Phone (928) 774-9125 ext. 53024. 2101 N. 4th St, Flagstaff. Mon-Fri 8 am-4 pm. Checked November 2026
+- [Greyhound Flagstaff station](https://shepherdflagstaff.com/place/greyhound-flagstaff/): Intercity bus tickets and departures. Phone (800) 231-2222. 880 E. Butler Ave, Flagstaff. Ticket counter daily midnight-1:30 am, 10 am-5:30 pm, 10-11:59 pm. Checked November 2026
+- [Amtrak Flagstaff station](https://shepherdflagstaff.com/place/amtrak-flagstaff/): Train station downtown. 1 E. Route 66, Flagstaff. Checked November 2026
+
+### Someone to talk to
+- [988 Suicide and Crisis Lifeline](https://shepherdflagstaff.com/place/988-suicide-and-crisis-lifeline/): Free, confidential, every day. Phone 988. Checked November 2026
+- [Crisis Text Line](https://shepherdflagstaff.com/place/crisis-text-line/): Text instead of talk. Phone 741741. Checked November 2026
+- [National Domestic Violence Hotline](https://shepherdflagstaff.com/place/domestic-violence-hotline/): Free, confidential, any time. Phone (800) 799-7233. Checked November 2026
+- [Northern Arizona Crisis Line](https://shepherdflagstaff.com/place/northern-arizona-crisis-line/): Mental health crisis, Coconino County. Phone (877) 756-4090. Checked November 2026
+- [Digital Lutheran Church](https://shepherdflagstaff.com/place/digital-lutheran-church/): Prayer and a pastor, any hour, online. Checked November 2026
+
+### Money and bills
+- [Coconino County Human Services](https://shepherdflagstaff.com/place/coconino-county-community-services/): Rent, utility and emergency help. Phone (928) 679-7453. 2625 N. King St, Flagstaff. Mon-Fri 8 am-5 pm, closed 1-2 pm for lunch. Checked November 2026
+- [St. Vincent de Paul Flagstaff](https://shepherdflagstaff.com/place/st-vincent-de-paul-flagstaff/): Emergency help line. Phone (928) 774-6511. 2113 N. East St, Flagstaff. Help line Mon-Fri 9-10:30 am. Checked November 2026
+- [211 Arizona](https://shepherdflagstaff.com/place/211-arizona/): A real person who knows what help is open. Phone 211. Call 211, or (877) 211-8661 from any phone. Checked November 2026
+- [APS Energy Support Program](https://shepherdflagstaff.com/place/aps-energy-support/): 25% to 60% off your APS bill. Phone (844) 309-5655. Checked November 2026
+- [DES Flagstaff office](https://shepherdflagstaff.com/place/des-flagstaff-office/): SNAP, cash help and benefits, in person. Phone (855) 432-7587. 1701 N. 4th St, Flagstaff. Mon-Fri 8 am-5 pm. Checked November 2026
+- [APS crisis bill help](https://shepherdflagstaff.com/place/aps-crisis-bill-assistance/): Up to $1,000 a year toward APS bills. Phone (602) 604-0640. Checked November 2026
+- [UniSource CARES discount](https://shepherdflagstaff.com/place/unisource-cares/): Monthly discount on gas or electric. Phone (877) 837-4968. Mon-Fri 7 am-6 pm. Checked November 2026
+- [AARP Foundation Tax-Aide](https://shepherdflagstaff.com/place/aarp-tax-aide/): Free tax prep during tax season. Phone (928) 919-9277. Tax season: Mon 8 am-noon at the Joe C. Montoya Center, Sat noon-4 pm at the Downtown Library. Checked November 2026
+- [IRS free tax help (VITA)](https://shepherdflagstaff.com/place/irs-vita/): Free tax prep from IRS-certified volunteers. Phone (800) 906-9887. Checked November 2026
+
+### Health and recovery
+- [Elk Ridge Community Health](https://shepherdflagstaff.com/place/elk-ridge-community-health/): Community clinic, formerly North Country. Phone (928) 522-9400. 2920 N. 4th St, Flagstaff. Checked November 2026
+- [NACA Family Health Center](https://shepherdflagstaff.com/place/naca-family-health-center/): Primary care, Native-led, open to all. Phone (928) 773-1245. 1500 E. Cedar Ave, Suite 26, Flagstaff. Mon-Fri 8 am-5 pm. Checked November 2026
+- [Poore Medical Clinic](https://shepherdflagstaff.com/place/poore-medical-clinic/): Free care if you have no insurance. Phone (928) 213-5543. 120 W. Fine Ave, Flagstaff. By appointment. Checked November 2026
+- [Sid Davis Memorial Dental Clinic](https://shepherdflagstaff.com/place/poore-dental-clinic/): Free basic dental care, no insurance. Phone (928) 213-5543. 2700 N. Izabel St, Flagstaff. Checked November 2026
+- [The Guidance Center](https://shepherdflagstaff.com/place/the-guidance-center/): Community mental health. Phone (928) 527-1899. 2187 N. Vickey St, Flagstaff. Mon-Fri 8 am-5 pm. Checked November 2026
+- [AA Flagstaff](https://shepherdflagstaff.com/place/aa-flagstaff/): Alcoholics Anonymous meetings. Phone (928) 699-4287. Checked November 2026
+- [Coconino County Public Health Clinic](https://shepherdflagstaff.com/place/coconino-public-health-clinic/): Child vaccines and teen health. Phone (928) 679-7222. 2625 N. King St, Flagstaff. Mon-Thu 7 am-noon and 1-6 pm. Teen walk-ins Wed-Thu 1-5 pm. Checked November 2026
+- [SAMHSA National Helpline](https://shepherdflagstaff.com/place/samhsa-helpline/): Substance use and mental health. Phone (800) 662-4357. Checked November 2026
+- [AHCCCS (Arizona Medicaid)](https://shepherdflagstaff.com/place/ahcccs-arizona-medicaid/): Free state health insurance. Phone (855) 432-7587. Checked November 2026
+- [Free Narcan and test strips machine](https://shepherdflagstaff.com/place/free-naloxone-machine/): Free naloxone, no questions asked. 2625 N. King St, Flagstaff (lobby). Weekdays 8 am-5 pm, except holidays. Checked November 2026
+- [Flagstaff Medical Center emergency room](https://shepherdflagstaff.com/place/flagstaff-medical-center-er/): 24-hour emergency room. Phone (928) 773-2113. 1200 N. Beaver St, Flagstaff. Checked November 2026
+
+### Legal help and your rights
+- [DNA-People's Legal Services](https://shepherdflagstaff.com/place/dna-peoples-legal-services/): Free civil legal aid. Phone (928) 774-0653. 2323 E. Greenlaw Ln, Ste. 1, Flagstaff. Mon-Fri 8 am-5 pm. New cases: Tue 9-11 am and 1-3 pm. Checked November 2026
+- [Coconino County Law Library and Self-Help Center](https://shepherdflagstaff.com/place/coconino-law-library/): Free court forms and legal answers. Phone (928) 679-7540. 200 N. San Francisco St, Flagstaff. Mon-Fri 8 am-5 pm. Checked November 2026
+- [Arizona Free Legal Answers](https://shepherdflagstaff.com/place/arizona-free-legal-answers/): Ask a volunteer lawyer online, free. Checked November 2026
+- [Arizona renters' rights guide](https://shepherdflagstaff.com/place/az-tenant-rights/): Your rights as a renter, plain language. Checked November 2026
+- [Clearing an old conviction](https://shepherdflagstaff.com/place/certificate-of-second-chance/): Set aside and Certificate of Second Chance. Checked November 2026
+
+### Jobs and school
+- [ARIZONA@WORK Coconino County](https://shepherdflagstaff.com/place/arizona-at-work-coconino/): Job search and training. Phone (928) 213-3532. 1701 N. 4th St, Flagstaff. Checked November 2026
+- [Louie's Cupboard (NAU)](https://shepherdflagstaff.com/place/nau-lumberjack-food-pantry/): Free food for NAU students and staff. Phone (928) 523-5181. Lumberjack CARE Center (Sechrist Annex), NAU campus. Grab-and-go bags Mon-Fri 8 am-5 pm. Checked November 2026
+- [CCC Comet Cupboard](https://shepherdflagstaff.com/place/ccc-comet-cupboard/): Free food for Coconino Community College students. Phone (928) 226-4242. Pickup Fri 9-11 am. Checked November 2026
+
+### Kids and families
+- [FUSD Family Resource Center](https://shepherdflagstaff.com/place/fusd-family-resource-center/): Help for Flagstaff school families. Phone (928) 774-1103. 4000 N. Cummings St, Flagstaff. Mon-Thu 9 am-5 pm. Closed Friday. Checked November 2026
+- [Healthy Families, Coconino County](https://shepherdflagstaff.com/place/healthy-families-flagstaff/): For new and expecting parents. Phone (928) 679-7216. 2625 N. King St, Flagstaff. Mon-Fri 8 am-5 pm. Checked November 2026
+- [FUSD free and reduced school meals](https://shepherdflagstaff.com/place/fusd-school-meals/): Free or cheaper school breakfast and lunch. Phone (928) 527-6000. Checked November 2026
+- [Arizona DCS Kinship Support](https://shepherdflagstaff.com/place/arizona-dcs-kinship/): For grandparents raising grandkids. Phone (877) 543-7633, option 3. Checked November 2026
+
+### Older adults
+- [NACOG Area Agency on Aging](https://shepherdflagstaff.com/place/nacog-area-agency-on-aging/): Meals, caregiving, Medicare help. Phone (877) 521-3500. 43 S. San Francisco St, Flagstaff. Mon-Fri 8 am-5 pm. Checked November 2026
+- [Senior lunch at the Flagstaff Senior Center](https://shepherdflagstaff.com/place/senior-lunch-flagstaff/): Weekday hot lunch for 60 and older. Phone (928) 774-2606. 245 N. Thorpe Rd, Flagstaff. Mon-Fri at noon. Checked November 2026
+- [Meals on Wheels](https://shepherdflagstaff.com/place/meals-on-wheels-coconino/): Lunch delivered to homebound seniors. Phone (928) 679-7428. Checked November 2026
+- [Arizona SHIP Medicare counseling](https://shepherdflagstaff.com/place/arizona-ship/): Free, unbiased Medicare help. Phone (800) 432-4040. Checked November 2026
+- [Joe C. Montoya Community and Senior Center](https://shepherdflagstaff.com/place/joe-c-montoya-center/): City senior and community center. Phone (928) 213-2765. 245 N. Thorpe Rd, Flagstaff. Mon-Thu 7 am-8 pm, Fri 7 am-2 pm. Checked November 2026
+
+### Disability and neurodivergent
+- [Division of Developmental Disabilities (DDD)](https://shepherdflagstaff.com/place/ddd-flagstaff/): Services for autism, CP, epilepsy and more. Phone (928) 637-0960. 1701 N. 4th St, Flagstaff. Mon 10 am-3 pm. Tue-Fri 8 am-5 pm. Checked November 2026
+- [Arizona Early Intervention Program (AzEIP)](https://shepherdflagstaff.com/place/azeip/): Help for babies and toddlers with delays. Phone (888) 592-0140. Checked November 2026
+- [Encircle Families](https://shepherdflagstaff.com/place/encircle-families/): Free parent mentors, formerly Raising Special Kids. Phone (602) 242-4366. Checked November 2026
+- [Arizona Center for Disability Law](https://shepherdflagstaff.com/place/arizona-center-for-disability-law/): Free legal help for disability rights. Phone (800) 927-2260. 1515 E. Cedar Ave, Suite D1, Flagstaff. Checked November 2026
+- [NAU Disability Resources](https://shepherdflagstaff.com/place/nau-disability-resources/): Free accommodations at NAU. Phone (928) 523-8773. 824 S. San Francisco St, Building 25, Room 2050, Flagstaff. Checked November 2026
+
+### Veterans
+- [Veterans Crisis Line](https://shepherdflagstaff.com/place/veterans-crisis-line/): For veterans and their families. Phone 988, press 1. Checked November 2026
+- [Flagstaff VA Clinic](https://shepherdflagstaff.com/place/flagstaff-va-clinic/): VA care and same-day mental health. Phone (928) 226-1056. 1300 W. University Ave, Suite 200, Flagstaff. Mon-Fri 7 am-5 pm. Checked November 2026
+- [Nation's Finest Flagstaff](https://shepherdflagstaff.com/place/nations-finest-flagstaff/): Housing help for veterans. Phone (928) 266-1984. 1515 E. Cedar Ave, Suite A-5, Flagstaff. Mon-Fri 8 am-5 pm. Checked November 2026
+- [VA line for homeless veterans](https://shepherdflagstaff.com/place/va-homeless-veterans-line/): Any time, if you're losing housing. Phone (877) 424-3838. Checked November 2026
+- [Vet Center Call Center](https://shepherdflagstaff.com/place/vet-center-call-center/): Talk with another combat veteran. Phone (877) 927-8387. Checked November 2026
+- [Free DD-214 recording](https://shepherdflagstaff.com/place/dd214-recording/): Keep your discharge papers safe, free. 110 E. Cherry Ave, Flagstaff. Mon-Fri 8 am-5 pm. Checked November 2026
+
+### Native American families
+- [Native Americans for Community Action (NACA)](https://shepherdflagstaff.com/place/naca/): Native-led health and wellness. Phone (928) 526-2968. 1500 E. Cedar Ave, Suite 56, Flagstaff. Mon-Fri 8 am-noon and 1-5 pm. Checked November 2026
+- [Sacred Peaks Health Center](https://shepherdflagstaff.com/place/sacred-peaks-health-center/): Tuba City Regional's Flagstaff clinic. Phone (928) 863-7333. 6300 N. Highway 89, Flagstaff. Clinics Mon-Fri 8 am-5 pm. Pharmacy Mon-Fri 8 am-7 pm, Sat-Sun 9 am-5 pm. Checked November 2026
+- [Phoenix Indian Center, Flagstaff office](https://shepherdflagstaff.com/place/phoenix-indian-center-flagstaff/): Free career coaching. Phone (602) 264-6768. 1500 E. Cedar Ave, #56, Flagstaff. Checked November 2026
+- [Hopi Tribe Social Services](https://shepherdflagstaff.com/place/hopi-social-services/): Hopi tribal services by phone. Phone (928) 836-2346. Checked November 2026
+- [Hopi Veterans Services](https://shepherdflagstaff.com/place/hopi-veterans-services/): VA claims help and free VA rides. Phone (928) 734-3461. Checked November 2026
+
+### Getting around
+- [Mountain Line bus](https://shepherdflagstaff.com/place/mountain-line/): Flagstaff city bus. Phone (928) 779-6624. 216 W. Phoenix Ave, Flagstaff. Office Mon-Fri 8 am-5 pm. Checked November 2026
+- [Mountain Line reduced fare](https://shepherdflagstaff.com/place/mountain-line-reduced-fare/): Half-price bus fare. Phone (928) 779-6624. 216 W. Phoenix Ave, Flagstaff. Checked November 2026
+- [Mountain Lift paratransit](https://shepherdflagstaff.com/place/mountain-lift-paratransit/): Door-to-door rides for people with disabilities. Phone (928) 679-8905. Rides Mon-Fri 6:15 am-10:15 pm, Sat-Sun 7:15 am-8:15 pm. Reservations line answers any time. Checked November 2026
+- [AHCCCS rides to medical visits](https://shepherdflagstaff.com/place/ahcccs-rides/): Free rides for AHCCCS members. Checked November 2026
+- [AZ511 road conditions](https://shepherdflagstaff.com/place/az511/): Road closures and weather, free. Phone 511. Checked November 2026
+
+### Phone, wifi and computers
+- [Flagstaff Public Library](https://shepherdflagstaff.com/place/coconino-county-public-library/): Free computers, wifi and a warm place. Phone (928) 213-2330. 300 W. Aspen Ave, Flagstaff. Mon-Thu 9 am-8 pm, Fri 9 am-6 pm, Sat 9 am-5 pm, Sun 9 am-1 pm. Checked November 2026
+- [Lifeline phone and internet discount](https://shepherdflagstaff.com/place/lifeline/): Monthly discount on phone or internet. Phone (800) 234-9473. Checked November 2026
+
+### Pets
+- [High Country Humane pet food bank](https://shepherdflagstaff.com/place/high-country-humane-pet-food-bank/): Free dog and cat food, monthly. Phone (928) 526-0742. 11665 N. Highway 89, Flagstaff. Thu-Tue 11 am-5 pm. Closed Wednesday. Checked November 2026
+- [High Country Humane low-cost vet care](https://shepherdflagstaff.com/place/high-country-humane-vet/): Low-cost shots and spay or neuter. Phone (928) 526-0742. 11665 N. Highway 89, Flagstaff. Checked November 2026

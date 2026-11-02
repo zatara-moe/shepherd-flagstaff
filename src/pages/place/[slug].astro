@@ -1,0 +1,59 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import ResourceCard from "../../components/ResourceCard.astro";
+import Back from "../../components/Back.astro";
+import CallBox from "../../components/CallBox.astro";
+import { categoryById } from "../../categories";
+import { placeSchema, breadcrumb, verifiedLabel, verifiedDate, needsOf, placesFor, placeUrl, SITE, type Place } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const all = await getCollection("resources");
+  return all.map((p) => ({ params: { slug: p.slug }, props: { place: p, all } }));
+}
+
+const { place, all } = Astro.props as { place: Place; all: Place[] };
+const d = place.data;
+const main = categoryById(d.category)!;
+const needs = needsOf(place).map((n) => categoryById(n)!).filter(Boolean);
+const nearby = placesFor(all, d.category).filter((p) => p.slug !== place.slug).slice(0, 4);
+
+const title = `${d.title}, Flagstaff AZ: ${d.summary}`;
+const desc = `${d.description}${d.phone ? ` Call ${d.phone}.` : ""}${d.address ? ` ${d.address}.` : ""}`.slice(0, 300);
+const schema = [
+  { ...placeSchema(place) },
+  { "@type": "WebPage", "@id": `${SITE}${placeUrl(place)}`, url: `${SITE}${placeUrl(place)}`, name: title,
+    dateModified: verifiedDate(d.verified), about: { "@id": `${SITE}${placeUrl(place)}#place` } },
+  breadcrumb([{ name: main.name, path: `/${main.id}/` }, { name: d.title, path: placeUrl(place) }]),
+];
+---
+<Layout narrow title={title} description={desc} schema={schema}>
+  <div class="w">
+    <Back href={`/${main.id}/`} label={main.name} />
+  </div>
+  <section style="padding-top:4px">
+    <div class="w">
+      <ResourceCard place={place} showMore={false} main />
+
+      <div class="facts">
+        {d.expect && <div class="fact"><div class="fact-k">Good to know</div><div class="fact-v">{d.expect}</div></div>}
+        {d.bring && <div class="fact"><div class="fact-k">Bring</div><div class="fact-v">{d.bring}</div></div>}
+        {d.languages && <div class="fact"><div class="fact-k">Languages</div><div class="fact-v">{d.languages}</div></div>}
+        <div class="fact"><div class="fact-k">Checked</div><div class="fact-v">{verifiedLabel(d.verified)}. Hours change, so call ahead if you can. If this number doesn't work, dial 211.</div></div>
+      </div>
+
+      <h2 style="font-size:var(--fs-lg)">Listed under</h2>
+      <div class="chips" style="margin-bottom:22px">
+        {needs.map((n) => <a class="chip" href={`/${n.id}/`}>{n.name}</a>)}
+      </div>
+
+      {nearby.length > 0 && (
+        <>
+          <h2>More {main.name.toLowerCase()} help</h2>
+          {nearby.map((p) => <ResourceCard place={p} />)}
+        </>
+      )}
+      <CallBox />
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,31 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Back from "../components/Back.astro";
+import LinkList from "../components/LinkList.astro";
+import { PRAYERS, QUIET, DLC } from "../data/family";
+import { breadcrumb } from "../lib/site";
+---
+<Layout narrow
+  title="Prayer and quiet: a prayer for a hard day, from Flagstaff"
+  description="Short prayers for anxiety, loneliness, grief, sickness and waiting for news, a pastor to talk to, and calm tools for a hard moment. Free, any hour, no account."
+  schema={[breadcrumb([{ name: "Prayer and quiet", path: "/quiet/" }])]}
+>
+  <div class="w">
+    <Back />
+    <h1 style="margin-top:6px">Prayer and quiet</h1>
+    <div class="prose">
+      <p>For a hard moment, wherever you are tonight. You don't have to believe anything to use this site, and nobody will ask. If prayer helps you, these are here.</p>
+      <p>They come from <a href={`${DLC}/`} target="_blank" rel="noopener">Digital Lutheran Church</a>, an online church built by the same people as this site, for anyone who can't get to a church in person.</p>
+    </div>
+  </div>
+  <section style="padding-top:4px">
+    <div class="w">
+      <LinkList links={PRAYERS} title="A prayer for right now" showSite={false} />
+      <LinkList links={QUIET} title="More quiet" />
+      <div class="cta-box" style="margin-top:24px">
+        <p><strong>If you're thinking about ending your life,</strong> please call or text 988 now. Someone will answer.</p>
+        <a href="tel:988" class="btn btn-call">Call 988</a>
+      </div>
+    </div>
+  </section>
+</Layout>

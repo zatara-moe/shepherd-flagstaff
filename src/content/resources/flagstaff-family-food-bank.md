@@ -1,0 +1,16 @@
+---
+title: "Flagstaff Family Food Center Food Bank"
+category: "food"
+kind: "nonprofit"
+summary: "Emergency food boxes"
+description: "Free emergency food boxes to take home."
+tag: "Food boxes"
+phone: "(928) 526-2211"
+phoneRaw: "9285262211"
+hours: "Food boxes Tue-Sat 9 am-1 pm."
+open: [{"days": ["Tu", "We", "Th", "Fr", "Sa"], "opens": "09:00", "closes": "13:00"}]
+address: "3805 E. Huntington Dr, Flagstaff"
+website: "https://hotfood.org"
+order: 2
+verified: "2026-11"
+---

@@ -1,74 +1,65 @@
 ---
-export interface Props {
-  title: string;
-  summary: string;
-  description: string;
-  tag?: string;
-  phone?: string;
-  phoneRaw?: string;
-  sms?: string;
-  hours?: string;
-  address?: string;
-  website?: string;
-  verified: string;
-}
-const { title, summary, description, tag, phone, phoneRaw, sms, hours, address, website, verified } =
-  Astro.props;
-
-// "2026-07" -> "July 2026"
-function verifiedLabel(v: string) {
-  const [y, m] = v.split("-");
-  const months = ["", "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December"];
-  return m ? `${months[Number(m)]} ${y}` : y;
-}
+import { verifiedLabel, directionsUrl, placeUrl, type Place } from "../lib/site";
+export interface Props { place: Place; showMore?: boolean; main?: boolean }
+const { place, showMore = true, main = false } = Astro.props;
+const H = main ? "h1" : "h3";
+const { title, summary, description, tag, phone, phoneRaw, sms, hours, address, website, verified, open, open247 } = place.data;
+const openData = open247 ? "247" : open ? JSON.stringify(open) : "";
 ---
-<article class="card">
+<article class="card" data-open={openData || undefined}>
   <div class="card-head">
     <div>
-      <div class="card-title">{title}</div>
+      {main ? <H class="card-title card-title-main">{title}</H> : <H class="card-title"><a href={placeUrl(place)}>{title}</a></H>}
       {summary && <div class="card-org">{summary}</div>}
     </div>
-    {tag && <span class="tag">{tag}</span>}
+    <div class="card-badges">
+      {tag && !(open247 && /24/.test(tag)) && <span class="tag">{tag}</span>}
+      <span class="open-badge" hidden></span>
+    </div>
   </div>
 
   <p class="card-desc">{description}</p>
 
-  {(hours || address) && (
-    <div class="meta">
-      {hours && (
-        <div class="meta-row">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
-          <span>{hours}</span>
-        </div>
-      )}
-      {address && (
-        <div class="meta-row">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          <span>{address}</span>
-        </div>
-      )}
+  <div class="meta">
+    {hours && (
       <div class="meta-row">
-        <span class="verified">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-          Checked {verifiedLabel(verified)}
-        </span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+        <span>{hours}</span>
       </div>
+    )}
+    {address && (
+      <div class="meta-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span>{address}</span>
+      </div>
+    )}
+    <div class="meta-row">
+      <span class="verified">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        Checked {verifiedLabel(verified)}
+      </span>
     </div>
-  )}
+  </div>
 
   <div class="actions">
     {phoneRaw && (
       <a class="btn btn-call" href={sms ? `sms:${sms}` : `tel:${phoneRaw}`}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
         {sms ? `Text ${phone}` : `Call ${phone}`}
+      </a>
+    )}
+    {address && (
+      <a class="btn btn-ghost" href={directionsUrl(address)} target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>
+        Directions
       </a>
     )}
     {website && (
       <a class="btn btn-ghost" href={website} target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
         Website
       </a>
     )}
   </div>
+  {showMore && <a class="card-more" href={placeUrl(place)}>More about {title} <span aria-hidden="true">&rsaquo;</span></a>}
 </article>

@@ -1,0 +1,6 @@
+# Build output and installed packages. Vercel/Cloudflare build these
+# themselves, so they never belong in the repo.
+node_modules/
+dist/
+.astro/
+.DS_Store

@@ -1,11 +1,47 @@
 ---
 // Shepherd's crook mark, matches the Hope for Americans family.
+// The menu is a plain <details>, so it opens with no JavaScript and works
+// on the oldest phone browsers. Text size and night mode sit beside it.
+import { CATEGORIES, GROUPS } from "../categories";
 ---
 <header class="top">
   <div class="top-in">
     <a href="/" class="wm" aria-label="Shepherd Flagstaff, home">
-      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 28V11C19 8 16.5 6 13.5 6 11 6 9 8 9 11"/></svg>
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 28V11C19 8 16.5 6 13.5 6 11 6 9 8 9 11"/></svg>
       Shepherd <b>Flagstaff</b>
     </a>
+    <div class="top-tools">
+      <button type="button" class="tool-btn" data-textsize aria-label="Make text bigger" title="Text size">
+        <span aria-hidden="true">A<span class="tool-plus">+</span></span>
+      </button>
+      <button type="button" class="tool-btn" data-theme-toggle aria-label="Night mode" title="Night mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <details class="menu">
+        <summary class="tool-btn menu-btn" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span>Menu</span>
+        </summary>
+        <nav class="menu-panel" aria-label="All help">
+          <div class="menu-top">
+            <a href="/emergency/" class="menu-urgent">Emergency numbers</a>
+            <a href="/safety/">Fire, flood and snow</a>
+            <a href="/quiet/">Prayer and quiet</a>
+            <a href="/kids-corner/">Free games for kids</a>
+            <a href="/free/">Free things to do</a>
+          </div>
+          {GROUPS.map((g) => (
+            <div class="menu-group">
+              <div class="menu-h">{g.name}</div>
+              {CATEGORIES.filter((c) => c.group === g.id).map((c) => <a href={`/${c.id}/`}>{c.name}</a>)}
+            </div>
+          ))}
+          <div class="menu-group">
+            <a href="/all/">Every place, one list</a>
+            <a href="/about/">About this site</a>
+          </div>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>

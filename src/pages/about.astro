@@ -1,71 +1,45 @@
 ---
+import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
-import Header from "../components/Header.astro";
-import CrisisBar from "../components/CrisisBar.astro";
-import Footer from "../components/Footer.astro";
-
-const site = "https://shepherdflagstaff.com";
-
-const schema = [
-  {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${site}/` },
-      { "@type": "ListItem", position: 2, name: "About", item: `${site}/about/` },
-    ],
-  },
-];
+import Back from "../components/Back.astro";
+import { breadcrumb } from "../lib/site";
+import { DLC } from "../data/family";
+const count = (await getCollection("resources")).length;
 ---
-<Layout
+<Layout narrow
   title="About Shepherd Flagstaff"
-  description="Who runs Shepherd Flagstaff, how listings get checked, and why no Flagstaff church is listed here."
-  schema={schema}
+  description="Who builds Shepherd Flagstaff, how every listing gets checked, and how to report a wrong number."
+  schema={[breadcrumb([{ name: "About", path: "/about/" }])]}
 >
-  <Header />
-  <CrisisBar />
-
   <div class="w">
-    <a href="/" class="back">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-      What do you need?
-    </a>
+    <Back />
     <h1 style="margin-top:6px">About Shepherd Flagstaff</h1>
-    <p class="sec-intro">Who runs this, how it's kept accurate, and why it's built the way it is.</p>
   </div>
-
   <section style="padding-top:4px">
-    <div class="w">
+    <div class="w prose">
       <div class="card">
-        <p class="card-desc" style="margin-top:0">
-          Shepherd Flagstaff is a free directory of real help in Flagstaff, Arizona. It's built and kept up by Hope for Americans, a Flagstaff nonprofit that builds free digital tools for the community.
-        </p>
+        <h2 class="card-title">What this is</h2>
+        <p class="card-desc">A free guide to real help in Flagstaff, Arizona: {count} places for food, shelter, bills, health, legal help, families and more, plus guides for fire, flood and snow. It's built for a phone, because that's what most people have with them.</p>
+        <p class="card-desc">No account, no ads, no tracking, and nothing to sell.</p>
       </div>
-
       <div class="card">
-        <div class="card-title">Why this exists</div>
-        <p class="card-desc">
-          Hope for Americans is built in the Lutheran tradition of mercy: the belief that grace isn't earned, and help shouldn't be either. You don't need to share that faith, or any faith, to use this site. Nobody who calls a number on this page will be asked what they believe.
-        </p>
+        <h2 class="card-title">Who builds it</h2>
+        <p class="card-desc">Hope for Americans, a group of free websites built in Flagstaff. The same people build <a href={`${DLC}/`} target="_blank" rel="noopener">Digital Lutheran Church</a>, MOE, Mama Shepherd, Free Constitution and Free Scripture.</p>
+        <p class="card-desc">The work comes from the Lutheran belief that grace isn't earned, and help shouldn't have to be either. You don't need to share that faith, or any faith, to use this site. Nobody who calls a number here will be asked what they believe.</p>
       </div>
-
       <div class="card">
-        <div class="card-title">How listings are checked</div>
-        <p class="card-desc">
-          Every listing here is checked by hand, not scraped from another directory. The "Checked [month]" date on each card is the last time someone actually confirmed the phone number, hours, and address still work. Places change. If something here is wrong, <a href="https://hopeforamericans.net" target="_blank" rel="noopener" style="color:var(--sage-dk); font-weight:700;">reach out to Hope for Americans</a> and it'll get fixed.
-        </p>
+        <h2 class="card-title">How listings are checked</h2>
+        <p class="card-desc">Every place is checked by hand against its own website or an official county or state source. The "Checked" date on each place is the last time that happened. The site won't publish if any listing goes more than six months without a check.</p>
+        <p class="card-desc">Hours change, especially around holidays and emergencies. If you can, call ahead.</p>
       </div>
-
       <div class="card">
-        <div class="card-title">Why no Flagstaff church is listed here</div>
-        <p class="card-desc">
-          This directory doesn't list any Flagstaff congregation, on purpose. Flagstaff has many churches doing real outreach, and this site isn't in a position to rank one above another.
-        </p>
-        <p class="card-desc">
-          The one faith-based listing here, <a href="https://www.digitallutheranchurch.com" target="_blank" rel="noopener" style="color:var(--sage-dk); font-weight:700;">Digital Lutheran Church</a>, isn't a local congregation. It's a separate Hope for Americans project, built for people who can't get to a church in person at all: the homebound, caregivers, night-shift workers, travelers. It's listed under <a href="/talk/" style="color:var(--sage-dk); font-weight:700;">Someone to talk to</a>, the same as every other resource on this site.
-        </p>
+        <h2 class="card-title">Churches</h2>
+        <p class="card-desc">This site lists community programs that serve anyone, including some run by faith groups, such as the Salvation Army and Sunshine Rescue Mission. It doesn't list or rank local congregations. The prayers on this site link to Digital Lutheran Church, the online church we built for people who can't get to one in person.</p>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Something wrong?</h2>
+        <p class="card-desc">If a number doesn't work or a place has moved, tell us through <a href="https://hopeforamericans.net" target="_blank" rel="noopener">Hope for Americans</a> and it'll be fixed. In the meantime, 211 can always help.</p>
       </div>
     </div>
   </section>
-
-  <Footer />
 </Layout>

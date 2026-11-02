@@ -1,0 +1,82 @@
+---
+// One search box for the whole site: needs, places, safety guides and
+// pages. The index is built at build time and lives in the page, so it
+// works offline and needs no server. Synonyms catch the words people
+// actually type ("diapers", "dentist", "eviction").
+import { getCollection } from "astro:content";
+import { CATEGORIES } from "../categories";
+import { GUIDES } from "../data/safety";
+import { placeUrl } from "../lib/site";
+
+export interface Props { placeholder?: string; id?: string }
+const { placeholder = "Type what you need, like food or rent", id = "q" } = Astro.props;
+
+const SYN: Record<string, string> = {
+  food: "eat hungry meal meals lunch dinner breakfast pantry groceries food stamps ebt snap wic",
+  shelter: "sleep bed beds homeless housing house tonight motel rent evicted eviction",
+  outside: "homeless outside camping car tent unsheltered street travel traveling passing through bus train",
+  talk: "crisis suicide depressed sad lonely anxiety panic counseling therapy pray prayer pastor",
+  money: "rent bills utilities electric gas power aps unisource cash taxes tax benefits",
+  health: "doctor clinic sick dentist dental teeth medicine prescription hospital er emergency room recovery sober drugs alcohol narcan naloxone vaccine shots",
+  legal: "lawyer attorney court eviction evicted rights police immigration record divorce custody tenant landlord",
+  work: "job jobs work resume employment school college student nau ccc",
+  kids: "children child baby babies diapers formula school parent parenting pregnant",
+  elders: "senior seniors elderly older medicare aging caregiver",
+  disability: "autism autistic adhd neurodivergent special needs iep developmental disability disabled",
+  veterans: "veteran va military vet",
+  native: "native navajo hopi tribal tribe indian ihs",
+  transport: "bus ride rides transportation car mountain line paratransit",
+  phone: "phone internet wifi computer charging lifeline",
+  pets: "pet pets dog cat vet animal",
+};
+
+const all = await getCollection("resources");
+const items = [
+  // x = the item's own words; y = synonyms from its need(s). Own words
+  // count for more, so "dentist" finds the dental clinic before AA.
+  ...CATEGORIES.map((c) => ({ t: c.name, s: c.sub, u: `/${c.id}/`, k: "Need", x: `${c.name} ${c.sub} ${SYN[c.id] ?? ""}`, y: "" })),
+  ...GUIDES.map((g) => ({ t: g.name, s: g.short, u: `/safety/${g.slug}/`, k: "Safety", x: `${g.name} ${g.short} emergency alert ${g.slug}`, y: "" })),
+  { t: "Emergency numbers", s: "911, 988, crisis lines", u: "/emergency/", k: "Page", x: "emergency crisis hotline 911 988 help now", y: "" },
+  { t: "Prayer and quiet", s: "Short prayers, a pastor to talk to", u: "/quiet/", k: "Page", x: "pray prayer god church pastor quiet calm", y: "" },
+  { t: "Free games for kids", s: "No download, no ads", u: "/kids-corner/", k: "Page", x: "games kids play bored waiting fun", y: "" },
+  { t: "Free things to do", s: "Events, trails, library", u: "/free/", k: "Page", x: "free events fun things to do trails parks museum", y: "" },
+  ...all.map((p) => ({ t: p.data.title, s: p.data.phone ? `${p.data.summary} · ${p.data.phone}` : p.data.summary, u: placeUrl(p), k: "Place",
+    x: `${p.data.title} ${p.data.summary} ${p.data.description} ${p.data.tag ?? ""}`,
+    y: [p.data.category, ...p.data.also].map((n) => SYN[n] ?? "").join(" ") })),
+].map((i) => ({ ...i, x: i.x.toLowerCase(), y: i.y.toLowerCase() }));
+---
+<div class="hero-search">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+  <input type="search" id={id} placeholder={placeholder} aria-label="Search for help" autocomplete="off" enterkeyhint="search" />
+</div>
+<div class="results" id={`${id}-results`} aria-live="polite"></div>
+<script type="application/json" id={`${id}-index`} set:html={JSON.stringify(items)} />
+<script is:inline define:vars={{ id }}>
+  (function () {
+    var input = document.getElementById(id), out = document.getElementById(id + "-results");
+    var data = []; try { data = JSON.parse(document.getElementById(id + "-index").textContent); } catch (e) {}
+    function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    input.addEventListener("input", function () {
+      var q = input.value.toLowerCase().trim();
+      if (q.length < 2) { out.className = "results"; out.innerHTML = ""; return; }
+      var words = q.split(/\s+/);
+      var hits = data.map(function (d) {
+        var score = 0;
+        words.forEach(function (w) {
+          var stem = w.length > 4 ? w.slice(0, 4) : w;
+          if (d.t.toLowerCase().indexOf(w) > -1) score += 4;
+          else if (d.x.indexOf(w) > -1) score += 3;
+          else if ((" " + d.x).indexOf(" " + stem) > -1) score += 2; // word start only: "dent" finds dental, not student
+          else if (d.y.indexOf(w) > -1) score += 1;
+          else score -= 10;
+        });
+        if (d.k === "Need" || d.k === "Safety") score += 1;
+        return { d: d, s: score };
+      }).filter(function (h) { return h.s > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 8);
+      out.innerHTML = hits.length
+        ? hits.map(function (h) { return '<a class="result" href="' + h.d.u + '"><div class="result-k">' + h.d.k + '</div><div class="result-t">' + esc(h.d.t) + '</div><div class="result-s">' + esc(h.d.s) + "</div></a>"; }).join("")
+        : '<div class="result"><div class="result-t">No match.</div><div class="result-s">Try another word, or <a href="tel:211" style="text-decoration:underline;font-weight:700">call 211</a> and a person will help.</div></div>';
+      out.className = "results on";
+    });
+  })();
+</script>

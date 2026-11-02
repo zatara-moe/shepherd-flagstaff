@@ -1,13 +1,17 @@
 ---
-title: "Coconino County Community Services"
+title: "Coconino County Human Services"
 category: "money"
-summary: "Walk-in human services office"
-description: "Rent and utility assistance, motel vouchers, food box referrals. Walk in, bring your bills if you have them."
+also: ["shelter"]
+kind: "government"
+summary: "Rent, utility and emergency help"
+description: "Rent and utility help, emergency help, and referrals for food. Bring your bills and ID if you have them."
 tag: "Walk-in"
-phone: "(928) 679-7425"
-phoneRaw: "9286797425"
-hours: "Mon-Fri 8 am-5 pm."
+phone: "(928) 679-7453"
+phoneRaw: "9286797453"
+hours: "Mon-Fri 8 am-5 pm, closed 1-2 pm for lunch."
+open: [{"days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "08:00", "closes": "13:00"}, {"days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "14:00", "closes": "17:00"}]
 address: "2625 N. King St, Flagstaff"
+website: "https://www.coconino.az.gov/socialservices"
 order: 1
-verified: "2026-07"
+verified: "2026-11"
 ---

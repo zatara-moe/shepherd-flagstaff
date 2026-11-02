@@ -1,28 +1,29 @@
 ---
-// One footer for every page. Trust line, shortcuts to the most essential
-// needs, then attribution. The header logo is the way home, so there is no
-// separate nav bar.
+import { SITES } from "../data/family";
 ---
 <footer class="foot">
   <div class="foot-in">
     <p class="foot-trust">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-      Real places in Flagstaff, checked often
+      Every place checked by hand. The date is on each one.
     </p>
     <nav class="foot-links" aria-label="Quick links">
-      <a href="/food/">Food</a>
-      <span class="foot-sep" aria-hidden="true">|</span>
-      <a href="/shelter/">Shelter</a>
-      <span class="foot-sep" aria-hidden="true">|</span>
       <a href="/emergency/">Emergency numbers</a>
-      <span class="foot-sep" aria-hidden="true">|</span>
-      <a href="/all/">All help</a>
-      <span class="foot-sep" aria-hidden="true">|</span>
+      <a href="/safety/">Fire, flood and snow</a>
+      <a href="/all/">Every place</a>
+      <a href="/quiet/">Prayer and quiet</a>
+      <a href="/kids-corner/">Games for kids</a>
       <a href="/about/">About</a>
     </nav>
+    <div class="foot-family">
+      <div class="foot-h">More free sites from Hope for Americans</div>
+      <div class="foot-family-links">
+        {SITES.map((s) => <a href={s.url} target="_blank" rel="noopener">{s.name}</a>)}
+      </div>
+    </div>
     <p class="foot-attr">
-      A free service in Flagstaff, Arizona.<br />
-      A <a href="https://hopeforamericans.net" target="_blank" rel="noopener">Hope for Americans</a> project.
+      Free. No account, no ads, no tracking.<br />
+      Built in Flagstaff by <a href="https://hopeforamericans.net" target="_blank" rel="noopener">Hope for Americans</a>.
     </p>
   </div>
 </footer>

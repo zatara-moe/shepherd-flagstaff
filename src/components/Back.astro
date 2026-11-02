@@ -1,0 +1,8 @@
+---
+export interface Props { href?: string; label?: string }
+const { href = "/", label = "What do you need?" } = Astro.props;
+---
+<a href={href} class="back">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+  {label}
+</a>

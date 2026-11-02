@@ -1,14 +1,15 @@
 ---
 title: "ARIZONA@WORK Coconino County"
 category: "work"
+also: ["phone"]
+kind: "government"
 summary: "Job search and training"
-description: "Free help finding work: job search training, computers and internet access, occupational training, and work clothes. Can also help with transportation and childcare while you job hunt."
+description: "Free help finding work: job search help, computers and internet, training, and help with work clothes. Can also help with rides and childcare while you look."
 tag: "Free"
-phone: "(928) 213-3541"
-phoneRaw: "9282133541"
-hours: "Mon-Fri 8am-5pm"
+phone: "(928) 213-3532"
+phoneRaw: "9282133532"
 address: "1701 N. 4th St, Flagstaff"
-website: "https://www.coconinoworks.org"
-order: 2
-verified: "2026-09"
+website: "https://arizonaatwork.com/Coconino"
+order: 1
+verified: "2026-11"
 ---

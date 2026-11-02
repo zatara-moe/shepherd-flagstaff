@@ -1,12 +1,14 @@
 ---
 title: "Hope Cottage"
 category: "shelter"
-summary: "Run by Sunshine Rescue Mission"
-description: "Emergency shelter for women and children. Confidential location, call to ask about intake and current capacity."
-tag: "Women & kids"
-phone: "(928) 774-3512"
-phoneRaw: "9287743512"
-hours: "Call for current intake hours."
+kind: "nonprofit"
+summary: "Shelter for women and children"
+description: "Emergency shelter for women and children, run by Sunshine Rescue Mission. Call to ask about intake and space."
+tag: "Women and kids"
+phone: "(928) 774-9270"
+phoneRaw: "9287749270"
+hours: "Call for intake times."
+website: "https://www.srm-hc.org"
 order: 3
-verified: "2026-07"
+verified: "2026-11"
 ---

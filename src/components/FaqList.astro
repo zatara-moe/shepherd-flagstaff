@@ -1,0 +1,19 @@
+---
+// Visible questions and answers. The same list feeds the FAQPage schema,
+// so what search engines read always matches what people see.
+export interface Props { faqs: { q: string; a: string }[]; title?: string }
+const { faqs, title = "Common questions" } = Astro.props;
+---
+{faqs.length > 0 && (
+  <div>
+    <h2>{title}</h2>
+    <div class="faq">
+      {faqs.map((f) => (
+        <details class="faq-item">
+          <summary class="faq-q">{f.q}</summary>
+          <p class="faq-a">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+)}

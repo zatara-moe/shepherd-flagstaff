@@ -1,13 +1,13 @@
 ---
 title: "Sharon Manor"
 category: "shelter"
-summary: "Housing Solutions of Northern AZ"
-description: "Transitional housing (up to 2 years) for survivors of domestic violence and their children. Not a walk-in shelter, intake by appointment."
+kind: "nonprofit"
+summary: "Housing for domestic violence survivors"
+description: "Transitional housing for survivors of domestic violence and their children. Not a walk-in shelter. A referral from Catholic Charities or Front Door is needed."
 tag: "DV survivors"
-phone: "(928) 774-9125"
-phoneRaw: "9287749125"
-hours: "Intake by phone, Mon-Fri 8 am-5 pm."
-website: "https://www.housingnaz.org/sharon-manor"
-order: 4
-verified: "2026-07"
+phone: "(928) 214-7456"
+phoneRaw: "9282147456"
+website: "https://www.housingnaz.org"
+order: 5
+verified: "2026-11"
 ---

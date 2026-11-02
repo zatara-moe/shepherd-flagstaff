@@ -1,12 +1,14 @@
 ---
 title: "AHCCCS (Arizona Medicaid)"
-category: "money"
+category: "health"
+also: ["money"]
+kind: "government"
 summary: "Free state health insurance"
-description: "Free or very-low-cost health coverage. Most working families with kids qualify. Covers doctor, dentist, prescriptions, mental health."
+description: "Free or very low-cost health coverage. Many working families qualify. Covers doctor, dentist, prescriptions and mental health. Apply online or by phone."
 tag: "Apply online"
-phone: "(800) 962-2070"
-phoneRaw: "18009622070"
+phone: "(855) 432-7587"
+phoneRaw: "8554327587"
 website: "https://www.healthearizonaplus.gov"
-order: 3
-verified: "2026-07"
+order: 6
+verified: "2026-11"
 ---
