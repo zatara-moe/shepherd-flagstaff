@@ -18,8 +18,26 @@ const here = lp(lang, placeUrl(place));
 const expect = pt(place, "expect", lang), bring = pt(place, "bring", lang), languages = pt(place, "languages", lang);
 
 // Short enough for search results: the place, then the town.
-const town = lang === "es" ? "en Flagstaff, AZ" : "in Flagstaff, AZ";
-const title = `${d.title} ${town}`.length <= 60 ? `${d.title} ${town}` : lang === "es" ? `${d.title}: ayuda en Flagstaff` : `${d.title}, Flagstaff`;
+// Most searches for a place are "<name> hours" or "<name> phone", so the
+// title says what the page answers, longest version that fits in 60.
+const has = { h: !!(d.hours || d.open || d.open247), p: !!d.phone, a: !!d.address };
+const words = lang === "es"
+  ? [has.h && "horario", has.p && "teléfono", has.a && "dirección"].filter(Boolean) as string[]
+  : [has.h && "hours", has.p && "phone", has.a && "address"].filter(Boolean) as string[];
+const list = (w: string[]) => w.length < 2 ? w.join("") : lang === "es" ? `${w.slice(0, -1).join(", ")} y ${w.at(-1)}` : w.join(", ");
+// Add the town only for a place in Flagstaff whose name doesn't already say it.
+const local = !!d.address?.includes("Flagstaff") && !d.title.includes("Flagstaff");
+const at = !local ? "" : lang === "es" ? " en Flagstaff" : ", Flagstaff";
+const opts = [
+  words.length && `${d.title}${at}: ${list(words)}`,
+  at && words.length && `${d.title}: ${list(words)}`,
+  words.length > 2 && `${d.title}${at}: ${list(words.slice(0, 2))}`,
+  at && words.length > 2 && `${d.title}: ${list(words.slice(0, 2))}`,
+  !d.title.includes("Flagstaff") && (lang === "es" ? `${d.title} en Flagstaff, AZ` : `${d.title} in Flagstaff, AZ`),
+  !d.title.includes("Flagstaff") && (lang === "es" ? `${d.title}: ayuda en Flagstaff` : `${d.title}, Flagstaff`),
+  lang === "es" && `${d.title}: ayuda gratis`,
+].filter(Boolean) as string[];
+const title = opts.find((o) => o.length <= 60) ?? d.title;
 const desc = `${pt(place, "description", lang)}${d.phone ? ` ${lang === "es" ? "Llame al" : "Call"} ${d.phone}.` : ""}${d.address ? ` ${d.address}.` : ""}`;
 const schema = [
   { ...placeSchema(place, lang) },

@@ -42,11 +42,16 @@ const desc = description.length <= 158 ? description : description.slice(0, 155)
 // Every page says who publishes it, so answer engines can attribute it.
 const graph = [
   { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: SITE_NAME, inLanguage: ["en-US", "es-US"],
-    publisher: { "@id": `${SITE}/#publisher` },
+    publisher: { "@id": `${SITE}/#org` },
     potentialAction: { "@type": "SearchAction", target: `${SITE}/?q={search_term_string}`, "query-input": "required name=search_term_string" } },
+  { "@type": "Organization", "@id": `${SITE}/#org`, name: SITE_NAME, alternateName: ["shepherdflagstaff.com", "Shepherd Flagstaff free help directory"],
+    url: `${SITE}/`, logo: `${SITE}/icon-512.png`,
+    description: "A free help directory for Flagstaff and Coconino County, Arizona, checked by hand, in English and Spanish: food, shelter, rent, health care, legal aid, crisis lines, and fire, flood and snow guides.",
+    areaServed: [{ "@type": "City", name: "Flagstaff, Arizona" }, { "@type": "AdministrativeArea", name: "Coconino County, Arizona" }],
+    knowsLanguage: ["en", "es"], parentOrganization: { "@id": `${SITE}/#publisher` } },
   { "@type": "Organization", "@id": `${SITE}/#publisher`, name: "Hope for Americans", url: "https://hopeforamericans.net",
     description: "A group of free websites built in Flagstaff, Arizona.", logo: `${SITE}/icon-512.png`,
-    sameAs: ["https://www.digitallutheranchurch.com", "https://mamashepherd.com", "https://freeconstitution.org", "https://freescripture.org", "https://ilovemoe.com"] },
+    sameAs: ["https://www.digitallutheranchurch.com", "https://mamashepherd.com", "https://freeconstitution.org", "https://freescripture.org", "https://ilovemoe.com", "https://www.luthersworld.com"] },
   ...schema,
 ];
 ---

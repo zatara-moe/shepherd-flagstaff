@@ -86,6 +86,8 @@ export function placeSchema(p: Place, lang: Lang = "en") {
     node.address = { "@type": "PostalAddress", streetAddress: d.address.replace(/,?\s*Flagstaff.*$/i, ""),
       addressLocality: "Flagstaff", addressRegion: "AZ", addressCountry: "US" };
   if (d.website) node.sameAs = [d.website];
+  const spoken = ["English", "Spanish", "Navajo", "Hopi"].filter((l) => d.languages?.includes(l));
+  if (spoken.length) node.knowsLanguage = spoken;
   if (d.open247) {
     node.openingHoursSpecification = [{ "@type": "OpeningHoursSpecification",
       dayOfWeek: Object.values(DAY_SCHEMA), opens: "00:00", closes: "23:59" }];

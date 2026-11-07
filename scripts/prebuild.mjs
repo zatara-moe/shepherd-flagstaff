@@ -190,4 +190,10 @@ for (const id of needIds) {
   }
 }
 fs.writeFileSync(path.join(ROOT, "public/llms.txt"), out);
+
+// ---------- sitemap.xml
+// The sitemap is built as sitemap-index.xml. Many tools (and people) try
+// /sitemap.xml first, so this small file points there on any host.
+fs.writeFileSync(path.join(ROOT, "public/sitemap.xml"),
+  '<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>https://shepherdflagstaff.com/sitemap-0.xml</loc></sitemap></sitemapindex>\n');
 console.log(`✓ guards passed (${places.length} places, ${needIds.length} needs). llms.txt written.`);

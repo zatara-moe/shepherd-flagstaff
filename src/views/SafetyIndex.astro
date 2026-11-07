@@ -4,12 +4,26 @@ import Back from "../components/Back.astro";
 import Icon from "../components/Icon.astro";
 import { GUIDES, ALERTS_SIGNUP, COUNTY_CALL } from "../data/safety";
 import { GUIDES_ES } from "../data/safety.es";
-import { breadcrumb } from "../lib/site";
+import FaqList from "../components/FaqList.astro";
+import { breadcrumb, faqSchema } from "../lib/site";
 import { lp, type Lang } from "../i18n";
 export interface Props { lang: Lang }
 const { lang } = Astro.props;
 const es = lang === "es";
 const guides = es ? GUIDES_ES : GUIDES;
+// The seasons people ask about. Dates are the official NWS monsoon season and
+// the usual Flagstaff pattern, so they don't need yearly updates.
+const faqs = es ? [
+  { q: "¿Cuándo es la temporada de monzón en Flagstaff?", a: "La temporada de monzón de Arizona va oficialmente del 15 de junio al 30 de septiembre. En Flagstaff la mayoría de las tormentas llegan en julio y agosto, muchas veces por la tarde. Debajo de las zonas quemadas por incendios, el agua puede subir en minutos. Vea la guía de inundaciones." },
+  { q: "¿Cuándo es la temporada de incendios en Flagstaff?", a: "El peligro de incendio es más alto en primavera y a principios del verano, antes de las lluvias del monzón, casi siempre en mayo y junio. Ponga atención a las alertas de bandera roja (Red Flag Warning) y conozca su zona de evacuación. Vea la guía de incendios." },
+  { q: "¿Cuándo nieva en Flagstaff?", a: "Puede nevar de octubre a mayo, y las tormentas grandes son más comunes de diciembre a marzo. Vea la guía de nieve y frío para saber dónde calentarse y cómo están las carreteras." },
+  { q: "¿Cómo recibo alertas de emergencia en Flagstaff?", a: "Inscríbase gratis en las alertas del condado de Coconino con el botón de arriba. Durante una emergencia, el centro de llamadas del condado contesta en el (928) 679-8525." },
+] : [
+  { q: "When is monsoon season in Flagstaff?", a: "Arizona's monsoon season officially runs June 15 to September 30. In Flagstaff most storms come in July and August, often in the afternoon. Below wildfire burn scars, water can rise in minutes. See the flood guide." },
+  { q: "When is wildfire season in Flagstaff?", a: "Fire danger is highest in spring and early summer, before the monsoon rains, usually May and June. Watch for Red Flag Warnings and know your evacuation zone. See the wildfire guide." },
+  { q: "When does it snow in Flagstaff?", a: "Snow can fall from October to May, and big storms are most common from December to March. See the snow and cold guide for warm places and road conditions." },
+  { q: "How do I get emergency alerts in Flagstaff?", a: "Sign up for free Coconino County emergency alerts with the button above. During an emergency, the county call center answers at (928) 679-8525." },
+];
 const T = es ? {
   title: "Incendios, inundaciones y nieve en Flagstaff, AZ: qué hacer",
   desc: "Guía de emergencias de Flagstaff: inundaciones y sacos de arena, niveles de evacuación por incendio, humo, nieve y frío, cortes de luz y gas, y alertas del condado.",
@@ -22,7 +36,7 @@ const T = es ? {
   signup: "Get county emergency alerts", county: "County call center", bar: "When the National Weather Service has an alert out for Flagstaff, it shows in a yellow bar at the top of every page on this site.",
 };
 ---
-<Layout title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/safety/") }], lang)]} fullNotice og={es ? "/og/es/safety.png" : "/og/safety.png"}>
+<Layout title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/safety/") }], lang), faqSchema(faqs)]} fullNotice og={es ? "/og/es/safety.png" : "/og/safety.png"}>
   <div class="w">
     <Back lang={lang} />
     <div class="page-h"><span class="page-ic"><Icon name="safety" size={40} /></span><h1>{T.h1}</h1></div>
@@ -44,6 +58,7 @@ const T = es ? {
         ))}
       </div>
       <p class="sec-intro" style="margin-top:18px">{T.bar}</p>
+      <FaqList faqs={faqs} lang={lang} />
     </div>
   </section>
 </Layout>
