@@ -90,7 +90,7 @@ for (const f of copyFiles) {
 }
 
 // ---------- GUARD 5: family links only go to sites we own
-const OWN = ["digitallutheranchurch.com", "ilovemoe.com", "mamashepherd.com", "freeconstitution.org", "freescripture.org", "luthersworld.com", "hopeforamericans.net"];
+const OWN = ["digitallutheranchurch.com", "ilovemoe.com", "mamashepherd.com", "freeconstitution.org", "freescripture.org", "luthersworld.com", "hopeforamericans.net", "neighbortable.org"];
 const fam = ["family.ts", "family.es.ts", "links.ts"].map((f) => fs.readFileSync(path.join(ROOT, "src/data", f), "utf8")).join("\n");
 for (const [, host] of fam.matchAll(/https:\/\/(?:www\.)?([a-z0-9.-]+)/g))
   if (!OWN.includes(host)) fail(`src/data/family.ts: links to ${host}, which isn't a Hope for Americans site.`);

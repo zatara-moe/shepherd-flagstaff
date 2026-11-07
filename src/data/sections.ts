@@ -12,7 +12,7 @@ export const SECTIONS: Record<string, Section[]> = {
   food: [
     { id: "today", en: "A free meal today", es: "Una comida gratis hoy", places: ["flagstaff-family-food-center", "sunshine-rescue-mission"], online: ["moe-games", "dlc-before-meals"] },
     { id: "boxes", en: "Food to take home", es: "Comida para llevar", places: ["flagstaff-family-food-bank", "fffc-mobile-pantry", "salvation-army-flagstaff"] },
-    { id: "groceries", en: "Help buying groceries", es: "Ayuda para comprar comida", places: ["snap-food-assistance", "wic-coconino-county", "des-flagstaff-office"] },
+    { id: "groceries", en: "Help buying groceries", es: "Ayuda para comprar comida", places: ["snap-food-assistance", "wic-coconino-county", "des-flagstaff-office"], online: ["nt-share"] },
     { id: "groups", en: "For kids, students and seniors", es: "Para niños, estudiantes y mayores", places: ["fusd-school-meals", "senior-lunch-flagstaff", "meals-on-wheels-coconino", "nau-lumberjack-food-pantry", "ccc-comet-cupboard"] },
   ],
   shelter: [
@@ -34,7 +34,7 @@ export const SECTIONS: Record<string, Section[]> = {
     { id: "faith", en: "Prayer and a pastor", es: "Oración y un pastor", places: ["digital-lutheran-church"], online: ["dlc-anxiety", "dlc-pastor"] },
   ],
   money: [
-    { id: "rent", en: "Rent and emergencies", es: "Renta y emergencias", places: ["coconino-county-community-services", "st-vincent-de-paul-flagstaff", "salvation-army-flagstaff", "211-arizona"] },
+    { id: "rent", en: "Rent and emergencies", es: "Renta y emergencias", places: ["coconino-county-community-services", "st-vincent-de-paul-flagstaff", "salvation-army-flagstaff", "211-arizona"], online: ["nt-share"] },
     { id: "bills", en: "Power, gas and phone bills", es: "Cuentas de luz, gas y teléfono", places: ["aps-energy-support", "aps-crisis-bill-assistance", "unisource-cares", "lifeline"] },
     { id: "benefits", en: "Benefits", es: "Beneficios", places: ["des-flagstaff-office", "snap-food-assistance", "ahcccs-arizona-medicaid"] },
     { id: "taxes", en: "Free tax help", es: "Ayuda gratis con impuestos", places: ["aarp-tax-aide", "irs-vita"] },

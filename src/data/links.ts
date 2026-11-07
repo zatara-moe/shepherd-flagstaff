@@ -2,12 +2,18 @@
 // sections (src/data/sections.ts) pick from these by key, so a guide shows
 // up right next to the places it helps with, not in a pile at the bottom.
 // Spanish pages link to the sister site's Spanish page where one exists.
-import { DLC, MOE, MAMA, FC, LW, type FamilyLink } from "./family";
+import { DLC, MOE, MAMA, FC, LW, NT, type FamilyLink } from "./family";
 
 type Pair = { en: FamilyLink; es: FamilyLink };
 const P = (slug: string) => `${DLC}/es/oracion/${slug}/`;
 
 export const LINKS: Record<string, Pair> = {
+  // NeighborTable (given by Digital Lutheran Church): a neighbor names one
+  // specific need, a local church or charity vouches, and neighbors give
+  // straight to them. Placed where a gap is specific: rent short, groceries.
+  "nt-share": {
+    en: { site: "NeighborTable", title: "Short on rent or groceries this month?", line: "Ask neighbors for one specific need. A local church vouches, and gifts go straight to you.", url: `${NT}/post` },
+    es: { site: "NeighborTable", title: "¿Le falta para la renta o la comida este mes?", line: "Pida a sus vecinos una cosa concreta. Una iglesia local responde por usted y la ayuda le llega directo (en inglés).", url: `${NT}/post` } },
   "moe-games": {
     en: { site: "MOE", title: "Free games for kids while you wait", line: "No download, no ads. Works on any phone.", url: `${MOE}/play` },
     es: { site: "MOE", title: "Juegos para niños mientras espera", line: "Sin descargar, sin anuncios. En cualquier teléfono.", url: `${MOE}/es/jugar` } },

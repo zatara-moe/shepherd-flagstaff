@@ -12,6 +12,7 @@ export const MAMA = "https://mamashepherd.com";
 export const FC = "https://freeconstitution.org";
 export const FS = "https://freescripture.org";
 export const LW = "https://www.luthersworld.com";
+export const NT = "https://neighbortable.org";
 export const HFA = "https://hopeforamericans.net";
 
 export interface FamilyLink { title: string; line: string; url: string; site: string }
