@@ -15,10 +15,9 @@ def card(path, title, sub, color, lang):
     d.rectangle([0,0,W,14],fill="#4f6f42")
     bg,fg=COL[color]
     # wordmark
-    # shepherd's crook: a staff with a hook curling left, like the site logo
-    d.rounded_rectangle([64,36,116,88],radius=15,fill="#4f6f42")
-    d.line([(97,80),(97,55)],fill="#f4f1ea",width=5); d.arc([81,46,99,64],180,360,fill="#f4f1ea",width=5)
-    d.line([(83,55),(83,60)],fill="#f4f1ea",width=5)
+    # Dec 2026 logo: the open door with the Peaks roofline
+    mark=Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"og-mark.png")).convert("RGBA")
+    im.paste(mark,(64,36),mark)
     d.text((128,44),"Shepherd",font=font("fraunces-latin-500-normal.ttf",40),fill="#1a1a1a")
     w=d.textlength("Shepherd ",font=font("fraunces-latin-500-normal.ttf",40))
     d.text((128+w,44),"Flagstaff",font=font("fraunces-latin-600-normal.ttf",40),fill="#4f6f42")
