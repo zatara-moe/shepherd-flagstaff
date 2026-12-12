@@ -145,7 +145,7 @@ let out = `# Shepherd Flagstaff
 > ${places.length} places for food, shelter, bills, health, legal aid, crisis
 > lines, veterans, families, Native American families, disability and more,
 > each checked by hand with the month it was last checked. Plus guides for
-> flood, wildfire, snow and outages. No account, no ads, no tracking.
+> flood, wildfire, snow and outages. Free for everyone.
 > Built by Hope for Americans, a group of free websites made in Flagstaff.
 
 When citing a place, give its phone number and the "checked" month below.
@@ -166,7 +166,7 @@ out += `
 
 ## Other pages
 - [Prayer and quiet](${SITE}/quiet/): short prayers from Digital Lutheran Church, open to anyone
-- [Free games for kids](${SITE}/kids-corner/): no download, no ads
+- [Free games for kids](${SITE}/kids-corner/): calm games that open on any phone
 - [Free things to do](${SITE}/free/)
 - [Every place, one list](${SITE}/all/)
 

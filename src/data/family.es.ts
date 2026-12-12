@@ -34,7 +34,7 @@ export const FAMILY_FOR_ES: Record<string, FamilyLink[]> = {
   ],
   kids: [
     { site: "Mama Shepherd", title: "Ayuda para mamás en Flagstaff", line: "Ayuda local en el condado de Coconino.", url: `${MAMA}/es/flagstaff` },
-    { site: "MOE", title: "Juegos tranquilos gratis", line: "Sin anuncios, sin cuentas. Buenos para esperar.", url: `${MOE}/es/jugar` },
+    { site: "MOE", title: "Juegos tranquilos gratis", line: "Juegos tranquilos, buenos para esperar.", url: `${MOE}/es/jugar` },
     { site: "Luther's World", title: "Lecciones para familias", line: "Lecciones cortas.", url: `${LW}/es/aprende/` },
   ],
   disability: [
@@ -92,7 +92,7 @@ export const KIDS_GAMES_ES: FamilyLink[] = [
   { site: "MOE", title: "Arena", line: "Viértela, amontónala, mira cómo se asienta.", url: `${MOE}/es/jugar/arena` },
   { site: "MOE", title: "Bloques suaves", line: "Bloques que caen, sin perder nunca.", url: `${MOE}/es/jugar/bloques-suaves` },
   { site: "MOE", title: "Mosaico", line: "Colorea con cuadritos. Prueba el modo espejo.", url: `${MOE}/es/jugar/mosaico` },
-  { site: "MOE", title: "Sudoku", line: "Sin reloj, sin anuncios.", url: `${MOE}/es/jugar/sudoku` },
+  { site: "MOE", title: "Sudoku", line: "Sin prisa.", url: `${MOE}/es/jugar/sudoku` },
   { site: "MOE", title: "Rompecabezas deslizante", line: "Pon las piezas en orden.", url: `${MOE}/es/jugar/rompecabezas-deslizante` },
 ];
 

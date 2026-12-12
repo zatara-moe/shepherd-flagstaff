@@ -15,8 +15,8 @@ export const LINKS: Record<string, Pair> = {
     en: { site: "NeighborTable", title: "Short on rent or groceries this month?", line: "Ask neighbors for one specific need. A local church vouches, and gifts go straight to you.", url: `${NT}/post` },
     es: { site: "NeighborTable", title: "¿Le falta para la renta o la comida este mes?", line: "Pida a sus vecinos una cosa concreta. Una iglesia local responde por usted y la ayuda le llega directo (en inglés).", url: `${NT}/post` } },
   "moe-games": {
-    en: { site: "MOE", title: "Free games for kids while you wait", line: "No download, no ads. Works on any phone.", url: `${MOE}/play` },
-    es: { site: "MOE", title: "Juegos para niños mientras espera", line: "Sin descargar, sin anuncios. En cualquier teléfono.", url: `${MOE}/es/jugar` } },
+    en: { site: "MOE", title: "Free games for kids while you wait", line: "Opens right on any phone.", url: `${MOE}/play` },
+    es: { site: "MOE", title: "Juegos para niños mientras espera", line: "Se abre en cualquier teléfono.", url: `${MOE}/es/jugar` } },
   "moe-breathe": {
     en: { site: "MOE", title: "Breathe", line: "A circle that slows your breathing.", url: `${MOE}/play/breathe` },
     es: { site: "MOE", title: "Respirar", line: "Un círculo que calma su respiración.", url: `${MOE}/es/jugar/respirar` } },

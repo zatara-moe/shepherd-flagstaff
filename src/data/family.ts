@@ -45,7 +45,7 @@ export const FAMILY_FOR: Record<string, FamilyLink[]> = {
   ],
   kids: [
     { site: "Mama Shepherd", title: "Help for Flagstaff mothers", line: "Local help in Coconino County, sorted by your child's age.", url: `${MAMA}/flagstaff` },
-    { site: "MOE", title: "Free calm games", line: "No ads, no accounts. Good for a wait.", url: `${MOE}/play` },
+    { site: "MOE", title: "Free calm games", line: "Calm games, good for a wait.", url: `${MOE}/play` },
     { site: "Luther's World", title: "Puzzles for families", line: "Short puzzles and lessons.", url: `${LW}/` },
   ],
   disability: [
@@ -107,7 +107,7 @@ export const KIDS_GAMES: FamilyLink[] = [
   { site: "MOE", title: "Sand", line: "Pour it, pile it, watch it settle.", url: `${MOE}/play/sand` },
   { site: "MOE", title: "Soft blocks", line: "Falling blocks with no game over.", url: `${MOE}/play/soft-blocks` },
   { site: "MOE", title: "Mosaic", line: "Color with pixels. Try mirror mode.", url: `${MOE}/play/mosaic` },
-  { site: "MOE", title: "Sudoku", line: "No timer, no ads.", url: `${MOE}/play/sudoku` },
+  { site: "MOE", title: "Sudoku", line: "Take your time.", url: `${MOE}/play/sudoku` },
   { site: "MOE", title: "Sliding puzzle", line: "Put the tiles back in order.", url: `${MOE}/play/sliding-puzzle` },
 ];
 
