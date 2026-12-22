@@ -8,8 +8,6 @@ import Icon from "../components/Icon.astro";
 import { CATEGORIES, catName } from "../categories";
 import { GUIDES } from "../data/safety";
 import { GUIDES_ES } from "../data/safety.es";
-import { SITES } from "../data/family";
-import { SITES_ES } from "../data/family.es";
 import { ART, NEED_ART, type ArtName } from "../data/art";
 import { placesFor, faqSchema } from "../lib/site";
 import { lp, type Lang } from "../i18n";
@@ -28,7 +26,7 @@ const FAQS = es ? [
   { q: "¿Hay clínicas gratis en Flagstaff, Arizona?", a: "Sí. Poore Medical Clinic es gratis para residentes del condado sin seguro que califican: (928) 213-5543. Elk Ridge Community Health, antes North Country HealthCare, cobra según sus ingresos: (928) 522-9400." },
   { q: "¿Hay ayuda en español en Flagstaff?", a: "Sí. El 211 atiende en español y en inglés, y le dice a dónde ir. La línea 988 también atiende en español. Muchos otros lugares atienden solo en inglés, así que el 211 es un buen primer paso." },
   { q: "¿Cómo recibo alertas de incendios e inundaciones en Flagstaff?", a: "Inscríbase en el Coconino County Emergency Notification System. Envía alertas de evacuación e inundación por llamada, texto y correo. Durante una emergencia, el centro de llamadas del condado es el (928) 679-8525." },
-  { q: "¿Shepherd Flagstaff es gratis?", a: "Sí. Es gratis para todos, y lo que consultas es asunto tuyo. Cada lugar se revisa a mano, y la fecha de la última revisión aparece en cada uno." },
+  { q: "¿Shepherd Flagstaff es gratis?", a: "Sí. Es gratis para todos, y lo que consulta es asunto suyo. Cada lugar se revisa a mano, y la fecha de la última revisión aparece en cada uno." },
 ] : [
   { q: "Where can I get free food in Flagstaff, Arizona?", a: "Flagstaff Family Food Center serves a free hot dinner every day, 4 to 5:30 pm, at 1903 N. 2nd St, and sack lunches from 10 am to 2 pm. No paperwork. Sunshine Rescue Mission serves meals at 7 am, noon and 6 pm, open to anyone." },
   { q: "Is there an emergency shelter in Flagstaff open tonight?", a: "Yes. Flagstaff Shelter Services at 4185 E. Huntington Dr is open 24 hours for adults. Check-in begins at 4:30 pm. Call (928) 225-2533." },
@@ -40,27 +38,25 @@ const FAQS = es ? [
 ];
 const guides = es ? GUIDES_ES : GUIDES;
 // "Help me choose": each sentence opens the exact section that answers it.
+// Only the situations the needs above don't name.
 const SENTENCES = [
-  { en: "I need a place to sleep tonight", es: "Necesito dónde dormir esta noche", to: "/shelter/#tonight", icon: "shelter" },
-  { en: "I'm hungry and need a meal today", es: "Tengo hambre y necesito comer hoy", to: "/food/#today", icon: "food" },
-  { en: "I need to talk to someone right now", es: "Necesito hablar con alguien ahora", to: "/talk/#now", icon: "talk" },
-  { en: "I can't pay my rent or a bill", es: "No puedo pagar la renta o una cuenta", to: "/money/#rent", icon: "money" },
-  { en: "I'm sick or hurt and need a doctor", es: "Estoy enfermo o herido y necesito un médico", to: "/health/#doctor", icon: "health" },
   { en: "I'm not safe at home", es: "No estoy seguro en casa", to: "/shelter/#unsafe", icon: "safety" },
   { en: "I'm sleeping outside or in my car", es: "Duermo afuera o en mi carro", to: "/outside/#warm", icon: "outside" },
   { en: "I'm facing eviction or a legal problem", es: "Me quieren desalojar o tengo un problema legal", to: "/legal/#lawyer", icon: "legal" },
   { en: "I'm pregnant or have a new baby", es: "Estoy embarazada o tengo un bebé", to: "/kids/#baby", icon: "kids" },
   { en: "My child may have a delay, autism or ADHD", es: "Mi hijo puede tener un retraso, autismo o TDAH", to: "/disability/#kids", icon: "disability" },
-  { en: "I'm a veteran and need help", es: "Soy veterano y necesito ayuda", to: "/veterans/#now", icon: "veterans" },
-  { en: "I need a ride", es: "Necesito transporte", to: "/transport/#town", icon: "transport" },
+  { en: "Someone close to me has died", es: "Murió alguien cercano a mí", to: "/hard-hours/", icon: "quiet" },
 ];
-const sites = es ? SITES_ES : SITES;
 const art = ART.home;
 // The six needs that can't wait get a picture; the rest are short tiles.
 const PICTURED: string[] = ["food", "shelter", "outside", "talk", "money", "health"];
 // The three things people need tonight, one tap from the top.
 const NOW = es ? [["/food/#today", "Comer hoy"], ["/shelter/#tonight", "Dormir adentro esta noche"], ["/talk/#now", "Hablar con alguien"]]
   : [["/food/#today", "Eat today"], ["/shelter/#tonight", "Sleep inside tonight"], ["/talk/#now", "Talk to someone"]];
+const TONIGHT: { to: string; art: ArtName; en: string[]; es: string[] }[] = [
+  { to: "/free-meals/", art: "food", en: ["Free meals, by day", "Where to eat today, with times"], es: ["Comidas gratis, día por día", "Dónde comer hoy, con horarios"] },
+  { to: "/warm-tonight/", art: "winter", en: ["Get warm tonight", "Places to come in from the cold"], es: ["Calentarse esta noche", "Lugares para entrar del frío"] },
+];
 const DOORS: { to: string; art: ArtName; en: string[]; es: string[] }[] = [
   { to: "/hard-hours/", art: "hours", en: ["For the hard hours", "Grief, illness, caring for someone, prayer"], es: ["Para las horas difíciles", "Duelo, enfermedad, cuidar a alguien, oración"] },
   { to: "/kids-corner/", art: "kids", en: ["For kids and families", "Calm games, stories, help for mothers"], es: ["Para niños y familias", "Juegos tranquilos, cuentos, ayuda para mamás"] },
@@ -70,22 +66,16 @@ const T = es ? {
   title: "Ayuda gratis en Flagstaff, AZ: comida, refugio, renta, crisis",
   desc: `Ayuda gratis en Flagstaff, Arizona, revisada a mano: ${all.length} lugares para comida, refugio, renta y cuentas, clínicas, ayuda legal, líneas de crisis y más.`,
   h1: "¿Qué necesita?", lead: "Está en el lugar correcto. Aquí hay ayuda gratis en Flagstaff, con horarios y un número para llamar.",
-  t1: ["Números de emergencia", "911, 988, líneas de crisis"], t2: ["Incendios, inundaciones y nieve", "Qué hacer, alertas, sacos de arena"],
-  t3: ["Oración y calma", "Para un momento difícil"], t4: ["Para niños y familias", "Gratis, sin descargar"],
   moreH: "Más que días difíciles", moreI: "Para el resto de la vida, también gratis.",
   safeH: "Listos para incendios, inundaciones y nieve", safeI: "Qué hacer y dónde están los avisos oficiales.",
-  famH: "Más ayuda gratis, en cualquier lugar", famI: "Sitios gratis de las mismas personas que hicieron este.",
   places: "lugares",
   esNote: "Muchos lugares atienden solo en inglés. El 211 tiene personal que habla español y le puede ayudar.",
 } : {
   title: "Shepherd Flagstaff: free help with food, shelter and rent",
   desc: `Free help in Flagstaff, Arizona, checked by hand: ${all.length} places for food, shelter, rent and bills, clinics, legal aid, crisis lines, veterans, families and more.`,
   h1: "What do you need?", lead: "You're in the right place. Here is free help in Flagstaff, with hours and a number to call.",
-  t1: ["Emergency numbers", "911, 988, crisis lines"], t2: ["Fire, flood and snow", "What to do, alerts, sandbags"],
-  t3: ["Prayer and quiet", "For a hard moment"], t4: ["For kids and families", "Free, no download"],
   moreH: "More than hard days", moreI: "For the rest of life, also free.",
   safeH: "Ready for fire, flood and snow", safeI: "What to do, and where the official updates are.",
-  famH: "More free help, anywhere", famI: "Free sites from the same people who built this one.",
   places: "places", esNote: "",
 };
 ---
@@ -110,8 +100,23 @@ const T = es ? {
   </div>
   <div class="spill" aria-hidden="true"></div>
 
-  <!-- Door one: "I know what I need." Every need as an app-style icon. -->
-  <section style="padding-top:26px" id="needs">
+  <!-- Tonight: the two pages people need most in the cold months. -->
+  <section class="tonight" id="tonight">
+    <div class="w">
+      <h2 class="door-h">{es ? "Esta noche en Flagstaff" : "Tonight in Flagstaff"}</h2>
+      <ul class="tonight-list">
+        {TONIGHT.map((d) => { const a = ART[d.art]; return (
+          <li><a href={lp(lang, d.to)} class="door night">
+            <img src={`/img/art/${a.file}${a.sm ? "-sm" : ""}.webp`} width={a.sm ?? a.w} height={Math.round(((a.sm ?? a.w) * a.h) / a.w)} alt="" decoding="async" style={`object-position:${a.pos}`} />
+            <span class="tonight-copy"><span class="door-name">{d[lang][0]}</span><span class="door-sub">{d[lang][1]}</span></span>
+          </a></li>
+        ); })}
+      </ul>
+    </div>
+  </section>
+
+  <!-- "I know what I need." Every need, once. -->
+  <section id="needs">
     <div class="w">
       <h2 class="door-h">{es ? "Elija lo que necesita" : "Choose what you need"}</h2>
       <p class="sec-intro">{es ? "Cada lugar se revisa a mano, y la fecha aparece en cada uno." : "Every place is checked by hand, and shows the date."}</p>
@@ -132,19 +137,10 @@ const T = es ? {
           </a></li>
         ))}
       </ul>
-      <div class="also">
-        <span class="also-h">{es ? "También:" : "Also:"}</span>
-        <a class="chip" href={lp(lang, "/free-meals/")}><Icon name="food" size={20} />{es ? "Comidas gratis, día por día" : "Free meals, by day"}</a>
-        <a class="chip" href={lp(lang, "/warm-tonight/")}><Icon name="shelter" size={20} />{es ? "Calentarse esta noche" : "Get warm tonight"}</a>
-        <a class="chip" href={lp(lang, "/emergency/")}><Icon name="emergency" size={20} />{T.t1[0]}</a>
-        <a class="chip" href={lp(lang, "/safety/")}><Icon name="safety" size={20} />{T.t2[0]}</a>
-        <a class="chip" href={lp(lang, "/quiet/")}><Icon name="quiet" size={20} />{T.t3[0]}</a>
-        <a class="chip" href={lp(lang, "/kids-corner/")}><Icon name="kids-corner" size={20} />{T.t4[0]}</a>
-      </div>
     </div>
   </section>
 
-  <!-- Door two: "Help me choose." Pick the sentence that's true for you. -->
+  <!-- "Help me choose." Pick the sentence that's true for you. -->
   <section>
     <div class="w">
       <div class="chooser" id="choose">
@@ -152,13 +148,10 @@ const T = es ? {
         <h2>{es ? "¿No sabe por dónde empezar?" : "Not sure where to start?"}</h2>
         <p class="sec-intro">{es ? "Elija la frase que es cierta para usted ahora. Le llevamos directo a la sección correcta." : "Pick the sentence that's true for you right now. It takes you straight to the right section."}</p>
         <ul class="chooser-list">
-          {SENTENCES.map((x, i) => (
-            <li class={i >= 6 ? "more" : undefined}><a href={lp(lang, x.to)}><Icon name={x.icon} size={28} /><span>{es ? x.es : x.en}</span><span class="go" aria-hidden="true">&rsaquo;</span></a></li>
+          {SENTENCES.map((x) => (
+            <li><a href={lp(lang, x.to)}><Icon name={x.icon} size={28} /><span>{es ? x.es : x.en}</span><span class="go" aria-hidden="true">&rsaquo;</span></a></li>
           ))}
         </ul>
-        <details class="chooser-more">
-          <summary>{es ? `Ver ${SENTENCES.length - 6} opciones más` : `Show ${SENTENCES.length - 6} more`}</summary>
-        </details>
       </div>
     </div>
   </section>
@@ -188,21 +181,6 @@ const T = es ? {
       <div class="tiles">
         {guides.map((g) => (
           <a href={lp(lang, `/safety/${g.slug}/`)} class="tile"><Icon name={g.slug} size={34} class="tile-ic" /><span class="tile-name">{g.name}</span><span class="tile-sub">{g.short}</span></a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="w">
-      <h2>{T.famH}</h2>
-      <p class="sec-intro">{T.famI}</p>
-      <div class="cat-list">
-        {sites.map((s) => (
-          <a href={s.url} class="cat-item" target="_blank" rel="noopener">
-            <div class="cat-text"><div class="cat-name">{s.name}</div><div class="cat-sub">{s.line}</div></div>
-            <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </a>
         ))}
       </div>
     </div>
