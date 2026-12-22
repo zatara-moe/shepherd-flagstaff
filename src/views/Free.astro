@@ -1,4 +1,6 @@
 ---
+import PanelRows from "../components/PanelRows.astro";
+import { pageRows } from "../lib/links";
 import Layout from "../layouts/Layout.astro";
 import ArtHead from "../components/ArtHead.astro";
 import LinkList from "../components/LinkList.astro";
@@ -49,10 +51,7 @@ const T = es ? {
 const arrow = `<path d="M7 17 17 7M8 7h9v9"/>`;
 ---
 <Layout title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/free/") }], lang)]} og={es ? "/og/es/free.png" : "/og/free.png"}>
-  <ArtHead art="street" h1={T.h1} lang={lang} />
-  <div class="w" style="padding-top:18px">
-    <p class="sec-intro">{T.intro}</p>
-  </div>
+  <ArtHead art="street" h1={T.h1} intro={T.intro} lang={lang} />
   <section style="padding-top:4px">
     <div class="w">
       <h2>{T.events}</h2>
@@ -76,7 +75,7 @@ const arrow = `<path d="M7 17 17 7M8 7h9v9"/>`;
         ))}
       </div>
       <LinkList links={es ? DO_ONLINE_ES : DO_ONLINE} title={T.online} intro={T.onlineI} lang={lang} />
-      <a href={lp(lang, "/kids-corner/")} class="tile" style="margin:24px 0 8px"><span class="tile-name">{T.kids}</span><span class="tile-sub">{T.kidsS}</span></a>
+      <div style="margin-top:24px"><PanelRows rows={pageRows([["/kids-corner/", T.kids, T.kidsS]], lang)} /></div>
     </div>
   </section>
 </Layout>

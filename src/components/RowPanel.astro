@@ -1,0 +1,14 @@
+---
+// A section that is only a list: heading, one line, one panel in two columns.
+// Give it an even number of rows, so both columns end together.
+import PanelRows, { type Row } from "./PanelRows.astro";
+export interface Props { title: string; line: string; rows: Row[]; id?: string; eager?: boolean }
+const { title, line, rows, id, eager } = Astro.props;
+---
+<section id={id}>
+  <div class="w">
+    <h2>{title}</h2>
+    <p class="panel-line">{line}</p>
+    <PanelRows rows={rows} eager={eager} />
+  </div>
+</section>

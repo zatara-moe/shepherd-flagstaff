@@ -30,10 +30,9 @@ const T = es ? {
 };
 ---
 <Layout title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/quiet/") }], lang)]} og={es ? "/og/es/quiet.png" : "/og/quiet.png"}>
-  <ArtHead art="hours" h1={T.h1} lang={lang} />
+  <ArtHead art="hours" h1={T.h1} intro={T.p1} lang={lang} />
   <div class="w" style="padding-top:18px">
     <div class="prose">
-      <p>{T.p1}</p>
       <p>{T.p2a} <a href={es ? `${DLC}/es/` : `${DLC}/`} target="_blank" rel="noopener">Digital Lutheran Church</a>{T.p2b}</p>
     </div>
   </div>

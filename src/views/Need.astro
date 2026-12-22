@@ -50,10 +50,9 @@ const schema = [
 ];
 ---
 <Layout title={m.title} description={m.desc} schema={schema} og={`/og/${lang === "es" ? "es/" : ""}${category}.png`}>
-  <ArtHead art={art} h1={h1} lang={lang} />
+  <ArtHead art={art} h1={h1} intro={m.intro} note={`${t.placesCount(places.length)}, ${t.checkedByHand} ${t.lastChecked} ${monthLabel(lang, newest)}`} lang={lang} />
   <div class="w" style="padding-top:18px">
     {start && bySlug[start.place] && <StartHere start={start} place={bySlug[start.place]} lang={lang} />}
-    <p class="sec-intro">{m.intro} {t.placesCount(places.length)}, {t.checkedByHand} {t.lastChecked} {monthLabel(lang, newest)}.</p>
     {m.tips && m.tips.length > 0 && (
       <div class="quick">
         <div class="quick-h">{lang === "es" ? "También sirve saber" : "Also good to know"}</div>

@@ -351,14 +351,6 @@ h2 { font-family: var(--display); font-size: var(--fs-2xl); font-weight: 500;
 /* Home groups and shortcut tiles */
 .group-h { font-family: var(--body); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 2px;
   text-transform: uppercase; color: var(--honey-dk); margin: 22px 0 8px; }
-.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.tile { background: var(--paper); border: 1.5px solid var(--border); border-radius: var(--r); padding: 14px;
-  min-height: 92px; display: flex; flex-direction: column; gap: 4px; }
-.tile:hover { background: var(--hover); }
-.tile-name { font-family: var(--display); font-size: var(--fs-base); font-weight: 600; color: var(--ink); line-height: 1.2; }
-.tile-sub { font-size: var(--fs-sm); color: var(--ink3); line-height: 1.35; }
-.tile-urgent { border-color: var(--rust); }
-.tile-urgent .tile-name { color: var(--rust-dk); }
 
 /* Search results */
 .results { margin-top: 12px; display: none; }
@@ -440,7 +432,6 @@ h2 { font-family: var(--display); font-size: var(--fs-2xl); font-weight: 500;
   .notice-strip { padding-left: max(20px, calc((100vw - 1000px) / 2)); }
   .lead, .sec-intro { max-width: 680px; }
   .hero-search, .results { max-width: 680px; }
-  .tiles { grid-template-columns: repeat(4, 1fr); }
   .cat-list { display: grid; grid-template-columns: 1fr 1fr; }
   .cat-list .cat-item { border-right: 1px solid var(--border); }
   .cat-list .cat-item:nth-child(2n) { border-right: 0; }
@@ -622,7 +613,8 @@ h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.2px; }
    v3.5 journey pass
    ================================================================= */
 .nowrap { white-space: nowrap; }
-a.tel { color: var(--sage-dk); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+a.tel, a.tlink { color: var(--sage-dk); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+a.tlink { white-space: normal; }
 .title-go { color: var(--sage-dk); font-weight: 700; }
 .card-title a { text-decoration: none; }
 .card-title a:hover .title-go { margin-left: 2px; }
@@ -664,8 +656,6 @@ a.tel { color: var(--sage-dk); font-weight: 700; text-decoration: underline; tex
 .cat-icon { width: 48px; height: 48px; border-radius: 13px; background: var(--bg) !important;
   border: 1px solid var(--border); box-shadow: inset 0 -1px 0 rgba(26,43,48,.04); }
 .cat-icon .ic { width: 30px; height: 30px; display: block; }
-.tile { position: relative; padding-top: 14px; }
-.tile-ic { width: 34px; height: 34px; margin-bottom: 4px; display: block; }
 .page-h { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
 .page-h h1 { margin: 0; }
 .page-ic { width: 56px; height: 56px; flex-shrink: 0; border-radius: 15px; background: var(--paper);
@@ -708,7 +698,6 @@ h1 { font-size: var(--fs-3xl); }
 .glance summary { padding: 14px var(--pad); }
 .glance ul { padding: 0 var(--pad) 10px; }
 .faq { gap: var(--gap); }
-.tiles { gap: var(--gap); }
 .quick, .glance { margin-bottom: var(--gap); }
 
 /* Every button and field: same height, same corners, same text. */
@@ -771,8 +760,6 @@ h1 { font-size: var(--fs-3xl); }
 .quick { background: var(--paper); border: 1px solid var(--border); border-left: 4px solid var(--honey); }
 .quick-h { color: var(--ink2); }
 .cta-box { background: var(--paper); border: 1px solid var(--border); }
-.tile-urgent { border-color: var(--border); }
-.tile-urgent .tile-name { color: var(--ink); }
 .line-urgent { border: 1px solid var(--border); }
 .menu-urgent { color: #b8352a !important; }
 .btn-ghost:hover, .btn-ghost:focus-visible { background: var(--sand); color: var(--ink); border-color: var(--border-s); }
@@ -885,8 +872,8 @@ h1 { font-size: var(--fs-3xl); }
 
 .shelf { padding-top: 26px; scroll-margin-top: 64px; }
 .shelf:first-child { padding-top: 8px; }
-.shelf-h { margin-bottom: 12px; padding-left: 14px; border-left: 4px solid var(--honey); }
-.shelf-h h2 { font-size: 22px; margin: 0; line-height: 1.2; }
+.shelf-h { margin-bottom: 12px; }
+.shelf-h h2 { margin: 0; }
 .shelf-h p { font-size: var(--fs-sm); color: var(--ink3); margin: 2px 0 0; }
 
 .rows { list-style: none; margin: 0; padding: 0; background: var(--paper); border: 1px solid var(--border);
@@ -915,45 +902,6 @@ h1 { font-size: var(--fs-3xl); }
   .prow { grid-template-columns: minmax(0, 1fr) 17rem; gap: 28px; align-items: start; padding: 20px 24px; }
   .prow-links { justify-content: center; }
 }
-/* Home: door one, every need as an app-style icon (like HfA's site grid). */
-.door-h { font-size: 26px; margin: 0 0 4px; }
-.needgrid { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
-.needtile { display: grid; grid-template-columns: 52px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px; align-items: center;
-  height: 100%; min-height: 76px; padding: 12px; background: var(--paper); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); }
-.needtile:hover { border-color: var(--sage); }
-.needtile-ic { grid-row: span 2; width: 52px; height: 52px; border-radius: 13px; background: var(--bg); display: inline-flex; align-items: center; justify-content: center; }
-.needtile-ic .ic { width: 34px; height: 34px; }
-.needtile-name { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.25; align-self: end; }
-.needtile-n { font-size: var(--fs-xs); color: var(--ink3); align-self: start; margin-top: 2px; }
-@media (min-width: 640px) { .needgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 960px) { .needgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-
-/* Home: door two, "Help me choose" (like HfA's need finder). */
-.chooser { background: var(--paper); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); padding: 20px var(--pad); }
-.chooser-k { font-size: var(--fs-sm); font-weight: 700; color: var(--honey-dk); margin: 0 0 2px; }
-.chooser h2 { margin: 0 0 4px; }
-.chooser-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
-.chooser-list a { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 54px;
-  padding: 8px 14px; border: 1px solid var(--border); border-radius: var(--r-btn); background: var(--bg); font-weight: 700; color: var(--ink); }
-.chooser-list a:hover { border-color: var(--sage); background: var(--paper); }
-.chooser-list .go { color: var(--sage-dk); font-size: 20px; }
-@media (min-width: 768px) { .chooser-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .chooser { padding: 28px; } }
-/* Every need tile the same height, row to row. */
-.needgrid { grid-auto-rows: 1fr; }
-/* Phones: need tiles stack icon over name, like apps on a home screen,
-   so long names never squeeze. */
-@media (max-width: 639px) {
-  .needtile { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; }
-  .needtile-ic { width: 48px; height: 48px; }
-  .needtile-name { font-size: 15px; }
-  .needtile-n { margin-top: -4px; }
-}
-@media (max-width: 639px) {
-  .needgrid { grid-auto-rows: auto; }
-  .needtile { min-height: 132px; }
-  .needtile-name, .needtile-n { align-self: flex-start; text-align: left; }
-}
-
 /* =================================================================
    v4.1 the open door at night
    One picture idea on every page: gold line on night, red only for the
@@ -985,38 +933,28 @@ h1 { font-size: var(--fs-3xl); }
 .hero-now a:hover, .hero-now a:focus-visible { background: var(--honey); color: #16181a; }
 @media (min-width: 960px) {
   .hero-home.night { padding: 12px 0; }
-  .hero-home.night h1 { font-size: 52px; }
   .hero-home .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
   .hero-home .hero-art img { height: auto; }
 }
 
 /* Picture band at the top of a page. */
 .arthead { overflow: hidden; border-bottom: 3px solid #d9a75c; }
-.arthead-in { display: grid; grid-template-columns: minmax(0, 1fr) 44%; align-items: center; min-height: 170px; gap: 8px; }
-.arthead-copy { padding: 12px 0 16px; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-.arthead h1 { margin: 0; font-size: 27px; line-height: 1.12; overflow-wrap: break-word; }
-.arthead-pic { display: block; width: calc(100% + 20px); height: 100%; max-height: 220px; min-height: 170px; object-fit: cover;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 16%); mask-image: linear-gradient(to right, transparent, #000 16%); }
+/* One left edge and one order on every page: link, heading, text. */
+.arthead-in { display: grid; grid-template-columns: minmax(0, 1fr) 36%; column-gap: 14px; align-items: center; padding-top: 10px; padding-bottom: 20px; }
+.arthead h1, .hero-home h1 { margin: 4px 0 0; font-size: 30px !important; line-height: 1.12; overflow-wrap: break-word; }
+.arthead-text { grid-column: 1 / -1; margin-top: 12px; }
+.arthead-intro { margin: 0; max-width: 36em; font-size: 17px; line-height: 1.5; color: var(--ink); }
+.arthead-note { margin: 8px 0 0; font-size: var(--fs-sm); line-height: 1.4; color: var(--ink3); }
+.arthead-pic { display: block; width: 100%; height: 120px; object-fit: contain; object-position: 100% 50%; grid-column: 2; grid-row: 1; }
 @media (min-width: 960px) {
-  .arthead-in { grid-template-columns: minmax(0, 1fr) 460px; min-height: 300px; }
-  .arthead-copy { padding: 18px 0 32px; }
-  .arthead h1 { font-size: 44px; }
-  .arthead-pic { width: 100%; height: 300px; max-height: none;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 88%, transparent); mask-image: linear-gradient(to right, transparent, #000 14%, #000 88%, transparent); }
+  .arthead-in { grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto 1fr; column-gap: 48px; align-items: start; padding-top: 20px; padding-bottom: 20px; }
+  .arthead h1, .hero-home h1 { font-size: 46px !important; }
+  .arthead-text { grid-column: 1; margin-top: 14px; }
+  .arthead-intro { font-size: 18px; }
+  .arthead-pic { height: 232px; grid-row: 1 / span 2; }
 }
 
-/* The three doors on the home page. */
-.doors { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: var(--gap); }
-.door { display: block; height: 100%; border-radius: var(--r); overflow: hidden; border: 1px solid #33383c; padding-bottom: 16px; }
-.door:hover, .door:focus-visible { border-color: #d9a75c; }
-.door img { display: block; width: 100%; height: 168px; object-fit: cover; }
-.door-name { display: block; font-family: var(--display); font-size: 20px; font-weight: 600; line-height: 1.25; padding: 14px var(--pad) 0; }
-.door-sub { display: block; font-size: var(--fs-base); color: var(--ink3); line-height: 1.4; padding: 4px var(--pad) 0; }
-@media (min-width: 760px) { .doors { grid-template-columns: repeat(3, minmax(0, 1fr)); } .door img { height: 190px; } }
-
-.tlink { color: var(--sage-dk); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
-.linklist .site-ic { width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; }
-@media print { .arthead-pic, .hero-art, .doors { display: none; } .night { background: none; color: #000; --ink: #000; } }
+@media print { .arthead-pic, .hero-art { display: none; } .night { background: none; color: #000; --ink: #000; } }
 
 /* =================================================================
    v4.2 comfort pass
@@ -1028,8 +966,7 @@ h1 { font-size: var(--fs-3xl); }
   background: radial-gradient(ellipse 62% 100% at 72% 0, rgba(233, 176, 84, .38), rgba(233, 176, 84, 0) 72%); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .spill::before { opacity: .45; } }
 :root[data-theme="dark"] .spill::before { opacity: .45; }
-.arthead-plain .arthead-in { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-.arthead-plain .arthead-copy { gap: 4px; padding-bottom: 18px; }
+.arthead-plain .arthead-in { grid-template-columns: minmax(0, 1fr); }
 
 /* Start here: one place, one sentence, one button. */
 .start { background: var(--paper); border: 1px solid var(--border); border-top: 4px solid var(--honey); border-radius: var(--r);
@@ -1059,21 +996,8 @@ h1 { font-size: var(--fs-3xl); }
 .prow-site { font-weight: 700; color: var(--ink3); white-space: nowrap; }
 .guide-go { color: var(--sage-dk); font-weight: 700; }
 
-/* Home: six pictured needs, then short tiles. */
 .hero-choose { margin: 14px 0 0; }
 .hero-choose a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sage-dk); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.picgrid { list-style: none; margin: 14px 0 var(--gap); padding: 0; display: grid; gap: var(--gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.picgrid .door { padding-bottom: 12px; }
-.picgrid .door img { height: 112px; }
-.picgrid .door-name { font-size: 17px; padding: 10px 12px 0; }
-.picgrid .door-sub { font-size: var(--fs-sm); padding: 2px 12px 0; }
-.needgrid-sm { margin-top: 0; }
-.needgrid-sm .needtile { display: flex; flex-direction: row; align-items: center; gap: 10px; min-height: 64px; padding: 10px 12px; }
-.needgrid-sm .needtile-ic { width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; }
-.needgrid-sm .needtile-ic .ic { width: 26px; height: 26px; }
-.needgrid-sm .needtile-name { align-self: center; overflow-wrap: anywhere; min-width: 0; }
-@media (min-width: 640px) { .picgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .picgrid .door img { height: 150px; } }
-@media (min-width: 960px) { .needgrid-sm { grid-template-columns: repeat(5, minmax(0, 1fr)); } .picgrid .door img { height: 168px; } }
 
 /* The last box on a page: a lantern, and a person who answers. */
 .callbox { position: relative; overflow: hidden; background: #16181a !important; border-color: #33383c !important; text-align: left; margin-top: 24px; }
@@ -1089,8 +1013,6 @@ h1 { font-size: var(--fs-3xl); }
 /* Phones: a shorter header, so help starts higher up. */
 @media (max-width: 767px) { .top-in { padding: 9px 20px 7px; } .tool { min-height: 50px; } }
 @media print { .callbox img, .spill, .leave { display: none; } }
-.needgrid-sm .needtile-name { font-size: 14.5px; overflow-wrap: break-word; hyphens: auto; }
-@media (max-width: 639px) { .needgrid-sm .needtile { padding: 10px; gap: 8px; } .needgrid-sm .needtile-ic { width: 34px; height: 34px; } }
 .cards { display: grid; }
 .place-grid + h2 { margin-top: 32px; margin-bottom: 12px; }
 
@@ -1113,26 +1035,11 @@ h1 { font-size: var(--fs-3xl); }
 .warn-box { border-left: 4px solid var(--rust); text-align: left; margin-bottom: 18px; }
 .start-more a { display: inline-block; padding: 10px 0 4px; color: var(--sage-dk); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
-/* ---------- Home: tonight ---------- */
-.tonight { padding-top: 26px; }
-.tonight-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: var(--gap); }
-.tonight-list .door { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; padding: 0; }
-.tonight-pic { display: block; align-self: stretch; overflow: hidden; }
-/* Closer in on the stove and the pots, so they read at this size. */
-.tonight-list .door img { width: 100%; height: 100%; min-height: 112px; max-height: 140px; transform: scale(1.3); }
-.tonight-copy { padding: 14px 0; }
-.tonight-copy .door-name, .tonight-copy .door-sub { padding-top: 0; }
-@media (min-width: 640px) { .tonight-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
 /* ---------- Gold icons: each one brings its own night tile ---------- */
-.needtile-ic, .cat-icon, .page-ic { background: none !important; border: 0; box-shadow: none; }
-.needtile-ic .ic, .needgrid-sm .needtile-ic .ic, .cat-icon .ic, .page-ic .ic { width: 100%; height: 100%; }
-.tile-ic { width: 44px; height: 44px; margin-bottom: 6px; }
+.cat-icon, .page-ic { background: none !important; border: 0; box-shadow: none; }
+.cat-icon .ic, .page-ic .ic { width: 100%; height: 100%; }
 .h-ic .ic { width: 36px; height: 36px; }
 .chip .ic { width: 26px; height: 26px; }
-.chooser-list a { grid-template-columns: 38px minmax(0, 1fr) auto; }
-.chooser-list .ic { width: 38px; height: 38px; }
-@media (min-width: 960px) { .tonight-list .door { grid-template-columns: 172px minmax(0, 1fr); } }
 /* Long Spanish buttons wrap on small phones instead of pushing the page wide. */
 @media (max-width: 380px) { .actions, .actions-3 { min-width: 0; } main .btn { min-width: 0; max-width: 100%; white-space: normal; } }
 
@@ -1151,3 +1058,92 @@ h1 { font-size: var(--fs-3xl); }
 .card-badges { max-width: 60%; }
 .card-badges .tag { white-space: normal; }
 .guide-side .btn { white-space: normal; min-width: 0; }
+
+/* Desktop: the whole menu in one look, no scrolling inside it. */
+@media (min-width: 960px) {
+  .menu-panel { width: 920px; max-width: calc(100vw - 48px); columns: 4; column-gap: 12px; padding: 16px; }
+  .menu-top, .menu-group { break-inside: avoid; border-bottom: 0; }
+}
+/* The logo, the crisis line, the headings and the footer share one left edge. */
+.crisis-in { justify-content: flex-start; }
+.crisis-in a:first-child { margin-left: -6px; }
+.foot-in { text-align: left; }
+.foot-links { justify-content: flex-start; margin-left: -12px; }
+.foot-family-links { justify-content: flex-start; margin-left: -8px; }
+.card-main .card-head { justify-content: flex-start; }
+.card-main .card-badges { align-items: flex-start; max-width: none; }
+@media (min-width: 960px) {
+  .top { padding: 0 max(20px, calc((100vw - 1000px) / 2)); }
+  .crisis-in { padding-left: 20px; padding-right: 20px; }
+  .foot-in { max-width: 1000px; }
+}
+/* The same breath between the night band and the first thing under it. */
+.spill + .w, .spill + section { padding-top: 26px !important; }
+.arthead h1, .hero-home h1, .arthead-note { text-wrap: balance; }
+.arthead-intro, .hero-home .lead { text-wrap: pretty; }
+@media (max-width: 959px) { .crisis-in { padding-left: 20px; padding-right: 12px; } }
+/* Home follows the same order: heading and picture, then the text. */
+.hero-home.night .hero-grid { display: grid; row-gap: 0; grid-template-columns: minmax(0, 1fr) 40%; column-gap: 14px; align-items: center; padding-top: 14px; }
+.hero-home .hero-art { grid-column: 2; grid-row: 1; order: 0; }
+.hero-home .hero-art img { height: 130px; object-position: 100% 50%; }
+.hero-home h1 { grid-column: 1; grid-row: 1; margin: 0 !important; }
+.hero-home .hero-copy { grid-column: 1 / -1; margin-top: 12px; }
+.hero-home .lead { color: var(--ink); font-size: 17px; }
+@media (min-width: 960px) {
+  .hero-home.night .hero-grid { grid-template-columns: minmax(0, 1fr) 400px; grid-template-rows: auto 1fr; column-gap: 48px; align-items: start; padding-top: 16px; }
+  .hero-home .hero-art { grid-row: 1 / span 2; }
+  .hero-home .hero-art img { height: 300px; }
+  .hero-home h1 { padding-top: 12px; }
+  .hero-home .hero-copy { grid-column: 1; margin-top: 14px; }
+  .hero-home .lead { font-size: 18px; max-width: 36em; }
+}
+
+/* ---------- Home: every list is the same panel ---------- */
+.panel-line { margin: 0 0 14px; font-size: var(--fs-base); line-height: 1.5; color: var(--ink3); }
+.panel { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; overflow: hidden;
+  background: var(--border); gap: 1px; border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); }
+.panel a { display: grid; grid-template-columns: 40px minmax(0, 1fr) 12px; column-gap: 14px; align-items: center; height: 100%; min-height: 72px;
+  padding: 10px 16px; background: var(--paper); }
+.panel a:hover { background: var(--hover); }
+.panel a:focus-visible { outline-offset: -3px; }
+.panel .ic { display: block; width: 40px; height: 40px; }
+.panel-name { display: block; font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+.panel-sub { display: block; font-size: var(--fs-sm); line-height: 1.4; color: var(--ink3); }
+.panel-go { color: var(--sage-dk); font-size: 20px; text-align: right; }
+@media (min-width: 760px) { .panel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Questions: one column in one panel, so an odd number leaves no hole. */
+.faq, main.narrow .faq { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; overflow: hidden;
+  background: var(--border); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); }
+.faq-item { border: 0; border-radius: 0; box-shadow: none; }
+h2:has(+ .faq) { margin-bottom: 14px; }
+.faq-item { padding: 0 16px; }
+@media (max-width: 759px) { .panel a { min-height: 84px; } }
+
+/* ---------- Home: the pause between two lists ---------- */
+.band { padding: 8px 0 0; }
+.band-ridge { display: block; width: 100%; height: max(64px, 5.34vw); margin-bottom: -1px; }
+.band-hill { fill: #16181a; }
+.band-line, .band-fold { fill: none; stroke: #d9a75c; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.band-fold { stroke-width: 1; opacity: .6; }
+.band-body { border-bottom: 3px solid #d9a75c; }
+.band-in { display: grid; grid-template-columns: minmax(0, 1fr) 36%; column-gap: 14px; align-items: center; padding-top: 16px; padding-bottom: 28px; }
+.band-head .panel-line { margin: 0; }
+.band-pic { display: block; width: 100%; height: 120px; object-fit: contain; object-position: 100% 50%; }
+.band-rest { grid-column: 1 / -1; margin-top: 14px; }
+.band .panel { grid-template-columns: minmax(0, 1fr); box-shadow: none; }
+.band + section { padding-top: 26px; }
+main:has(> .band:last-child) + .foot { margin-top: 0; border-top: 0; }
+.band-head .panel-line { text-wrap: pretty; }
+@media (min-width: 960px) {
+  .band-in { grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto 1fr; column-gap: 48px; align-items: start; padding-top: 20px; padding-bottom: 32px; }
+  .band-pic { grid-column: 2; grid-row: 1 / span 2; height: 232px; align-self: center; }
+  .band-pic.is-big { height: 292px; }
+  .band-rest { grid-column: 1; }
+}
+@media print { .band-ridge, .band-pic { display: none; } }
+/* An odd last row fills the panel, so there is never an empty cell. */
+.panel li:last-child:nth-child(odd), .cat-list .cat-item:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; }
+.panel-h { margin: 28px 0 14px; }
+.linklist h2:has(+ .cat-list) { margin-bottom: 14px; }
+.faq-q::after { right: 0; width: 12px; text-align: right; }
+@media (min-width: 640px) { .actions-even > .btn { flex: 1 1 0; } }

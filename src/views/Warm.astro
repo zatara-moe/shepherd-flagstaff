@@ -1,5 +1,7 @@
 ---
 import { getCollection } from "astro:content";
+import PanelRows from "../components/PanelRows.astro";
+import { pageRows } from "../lib/links";
 import Layout from "../layouts/Layout.astro";
 import ArtHead from "../components/ArtHead.astro";
 import StartHere from "../components/StartHere.astro";
@@ -78,11 +80,10 @@ const schema = [breadcrumb([{ name: T.h1, path }], lang),
   faqSchema(faqs), { "@type": "WebPage", url: SITE + path, name: T.title, inLanguage: es ? "es-US" : "en-US", dateModified: verifiedDate(CHECKED) }];
 ---
 <Layout title={T.title} description={T.desc} schema={schema} og={`/og/${es ? "es/" : ""}warm-tonight.png`}>
-  <ArtHead art="warm" h1={T.h1} lang={lang} />
+  <ArtHead art="warm" h1={T.h1} intro={T.intro} note={`${t.lastChecked} ${monthLabel(lang, CHECKED)}`} lang={lang} />
   <div class="w" style="padding-top:18px">
     <StartHere start={start} place={shelter} lang={lang} />
     <div class="cta-box warn-box"><p><strong>{T.danger}</strong> {T.signs}</p><a class="btn btn-urgent" href="tel:911">{T.call}</a></div>
-    <p class="sec-intro">{T.intro} {t.lastChecked} {monthLabel(lang, CHECKED)}.</p>
     {HOLIDAY.filter((h) => h.until >= todayIso).map((h) => <div class="quick" data-until={h.until}><p class="quick-p">{h.warm[lang]}</p></div>)}
   </div>
   <section style="padding-top:8px">
@@ -99,8 +100,8 @@ const schema = [breadcrumb([{ name: T.h1, path }], lang),
         <div class="shelf-h"><h2>{T.day}</h2><p>{T.dayS}</p></div>
         <ul class="rows">{warm.map((p) => <PlaceRow place={p} lang={lang} need="outside" />)}</ul>
       </div>
-      <h2 style="margin-top:28px">{T.more}</h2>
-      <div class="tiles" style="margin-top:10px">{T.l.map(([to, name, sub]) => <a href={lp(lang, to)} class="tile"><span class="tile-name">{name}</span><span class="tile-sub">{sub}</span></a>)}</div>
+      <h2 class="panel-h">{T.more}</h2>
+      <PanelRows rows={pageRows(T.l, lang)} />
       <CallBox lang={lang} text={t.callboxStuck} />
     </div>
   </section>

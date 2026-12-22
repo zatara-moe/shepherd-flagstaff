@@ -1,4 +1,6 @@
 ---
+import PanelRows from "../components/PanelRows.astro";
+import { pageRows } from "../lib/links";
 import Layout from "../layouts/Layout.astro";
 import ArtHead from "../components/ArtHead.astro";
 import LinkList from "../components/LinkList.astro";
@@ -29,8 +31,7 @@ const T = es ? {
 const local = [["/talk/", T.l1, T.l1s], ["/elders/", T.l2, T.l2s], ["/quiet/", T.l3, T.l3s]];
 ---
 <Layout title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/hard-hours/") }], lang)]} og={es ? "/og/es/hard-hours.png" : "/og/hard-hours.png"}>
-  <ArtHead art="hours" h1={T.h1} lang={lang} />
-  <div class="w" style="padding-top:18px"><div class="prose"><p>{T.p1}</p></div></div>
+  <ArtHead art="hours" h1={T.h1} intro={T.p1} lang={lang} />
   <section style="padding-top:4px">
     <div class="w">
       <div class="cta-box" style="margin-bottom:24px">
@@ -40,10 +41,8 @@ const local = [["/talk/", T.l1, T.l1s], ["/elders/", T.l2, T.l2s], ["/quiet/", T
       <LinkList links={es ? HARD_NOW_ES : HARD_NOW} title={T.now} lang={lang} />
       <LinkList links={es ? HARD_CARE_ES : HARD_CARE} title={T.care} intro={T.careI} lang={lang} />
       <LinkList links={es ? HARD_PRAY_ES : HARD_PRAY} title={T.pray} intro={T.prayI} showSite={false} lang={lang} />
-      <h2 style="margin-top:28px">{T.local}</h2>
-      <div class="tiles" style="margin-top:10px">
-        {local.map(([to, name, sub]) => <a href={lp(lang, to)} class="tile"><span class="tile-name">{name}</span><span class="tile-sub">{sub}</span></a>)}
-      </div>
+      <h2 class="panel-h">{T.local}</h2>
+      <PanelRows rows={pageRows(local, lang)} />
     </div>
   </section>
 </Layout>

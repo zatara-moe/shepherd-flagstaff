@@ -3,7 +3,7 @@
 // visit, then keeps a copy of every page someone opens. With no signal,
 // saved pages still load and anything else shows the offline page, which
 // has tap-to-call 911, 988 and 211.
-const CACHE = "sf-v5-3";
+const CACHE = "sf-v5-8";
 const CORE = ["/", "/emergency/", "/es/", "/es/emergency/", "/offline/", "/safety/flood/", "/warm-tonight/", "/free-meals/", "/manifest.webmanifest", "/favicon.svg"];
 
 self.addEventListener("install", (e) => {
