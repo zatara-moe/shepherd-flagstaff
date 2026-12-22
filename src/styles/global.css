@@ -1135,3 +1135,19 @@ h1 { font-size: var(--fs-3xl); }
 @media (min-width: 960px) { .tonight-list .door { grid-template-columns: 172px minmax(0, 1fr); } }
 /* Long Spanish buttons wrap on small phones instead of pushing the page wide. */
 @media (max-width: 380px) { .actions, .actions-3 { min-width: 0; } main .btn { min-width: 0; max-width: 100%; white-space: normal; } }
+
+/* ---------- Last review, Dec 2026 ---------- */
+.start-addr { font-weight: 700; color: var(--ink) !important; margin-top: 6px !important; }
+/* Cards shrink with the largest text size instead of pushing the page wide. */
+.cards > *, .place-main, .place-side { min-width: 0; }
+@media (max-width: 639px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+.cta-box:not(.callbox), .cta-box:not(.callbox) p { text-align: left; }
+.guide-main h2:not(:first-child) { margin-top: 26px; }
+.guide-main h2 { margin-bottom: 12px; }
+.w:has(> .start-more) { padding-bottom: 14px; }
+.foot-trust { display: block; text-wrap: balance; }
+.foot-trust svg { display: inline; vertical-align: -2px; margin-right: 5px; }
+.card-head, .card-badges, .guide-main, .guide-side { min-width: 0; }
+.card-badges { max-width: 60%; }
+.card-badges .tag { white-space: normal; }
+.guide-side .btn { white-space: normal; min-width: 0; }

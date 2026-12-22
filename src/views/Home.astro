@@ -103,7 +103,7 @@ const T = es ? {
   <!-- Tonight: the two pages people need most in the cold months. -->
   <section class="tonight" id="tonight">
     <div class="w">
-      <h2 class="door-h">{es ? "Esta noche en Flagstaff" : "Tonight in Flagstaff"}</h2>
+      <h2 class="door-h">{es ? "Hoy y esta noche en Flagstaff" : "Today and tonight in Flagstaff"}</h2>
       <ul class="tonight-list">
         {TONIGHT.map((d) => { const a = ART[d.art]; return (
           <li><a href={lp(lang, d.to)} class="door night">
@@ -133,7 +133,7 @@ const T = es ? {
         {CATEGORIES.filter((c) => !PICTURED.includes(c.id)).map((c) => (
           <li><a href={lp(lang, `/${c.id}/`)} class="needtile">
             <span class="needtile-ic"><Icon name={c.id} size={28} /></span>
-            <span class="needtile-name">{catName(c, lang)}</span>
+            <span class="needtile-name">{catName(c, lang).replace("neurodiver", "neuro\u00ADdiver")}</span>
           </a></li>
         ))}
       </ul>

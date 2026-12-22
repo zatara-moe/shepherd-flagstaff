@@ -212,6 +212,14 @@ const graph = [
           if (n.getAttribute("data-until") < today) n.remove();
         });
 
+        // The menu closes with Escape, or a tap anywhere outside it.
+        var menu = document.querySelector("details.menu");
+        if (menu) {
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
+          });
+          document.addEventListener("click", function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+        }
         // Offline: the emergency page and every page you've opened still load.
         if ("serviceWorker" in navigator && location.protocol === "https:") {
           window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
