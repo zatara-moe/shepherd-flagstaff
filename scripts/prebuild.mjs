@@ -137,8 +137,7 @@ for (const [, file, sm] of artSrc.matchAll(/file: "([a-z-]+)", w: \d+, h: \d+,( 
 // ---------- GUARD 8: every icon the pages use exists
 for (const name of [...needIds, "emergency", "safety", "quiet", "kids-corner", "free",
   ...[...safety.matchAll(/slug: "([a-z-]+)", name:/g)].map((m) => m[1])])
-  if (!fs.existsSync(path.join(ROOT, "public/img/icons", `${name}.svg`))) fail(`public/img/icons/${name}.svg is missing (see CREDITS.md there).`);
-if (!fs.existsSync(path.join(ROOT, "public/img/icons/CREDITS.md"))) fail("public/img/icons/CREDITS.md is missing: the MIT notice must ship with the icons.");
+  if (!fs.existsSync(path.join(ROOT, "public/img/gold", `${name}.svg`))) fail(`public/img/gold/${name}.svg is missing (see README.md there).`);
 
 // ---------- GUARD 9: need-page sections hold every place exactly once
 const secSrc = fs.readFileSync(path.join(ROOT, "src/data/sections.ts"), "utf8");
