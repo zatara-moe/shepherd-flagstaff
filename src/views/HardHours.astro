@@ -29,8 +29,7 @@ const T = es ? {
 const local = [["/talk/", T.l1, T.l1s], ["/elders/", T.l2, T.l2s], ["/quiet/", T.l3, T.l3s]];
 ---
 <Layout title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/hard-hours/") }], lang)]} og={es ? "/og/es/hard-hours.png" : "/og/hard-hours.png"}>
-  <ArtHead art="hours" h1={T.h1} lang={lang} />
-  <div class="w" style="padding-top:18px"><div class="prose"><p>{T.p1}</p></div></div>
+  <ArtHead art="hours" h1={T.h1} intro={T.p1} lang={lang} />
   <section style="padding-top:4px">
     <div class="w">
       <div class="cta-box" style="margin-bottom:24px">

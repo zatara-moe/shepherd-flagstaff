@@ -32,9 +32,8 @@ const schema = [
 const waiting = (es ? PRAYERS_ES : PRAYERS).filter((p) => /wait for news|anxiety|esperando|ansiedad/.test(p.title));
 ---
 <Layout title={g.title} description={g.desc} schema={schema} fullNotice={g.slug === "flood"} og={`/og/${es ? "es/" : ""}safety-${g.slug}.png`}>
-  <ArtHead art={art} h1={g.name} lang={lang} backHref={lp(lang, "/safety/")} backLabel={T.hub} />
+  <ArtHead art={art} h1={g.name} intro={g.intro} lang={lang} backHref={lp(lang, "/safety/")} backLabel={T.hub} />
   <div class="w" style="padding-top:18px">
-    <p class="sec-intro">{g.intro}</p>
     {g.slug === "winter" && <p class="start-more"><a href={lp(lang, "/warm-tonight/")}>{es ? "Dónde calentarse esta noche" : "Where to get warm tonight"}</a></p>}
   </div>
   <section style="padding-top:0">

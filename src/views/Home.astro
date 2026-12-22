@@ -79,11 +79,10 @@ const T = es ? {
   <div class="hero hero-home night">
     <div class="w hero-grid">
       <div class="hero-art">
-        <img src={`/img/art/${art.file}.webp`} srcset={`/img/art/${art.file}-sm.webp ${art.sm}w, /img/art/${art.file}.webp ${art.w}w`} sizes="(min-width: 960px) 560px, 100vw"
-          width={art.w} height={art.h} alt={art.alt[lang]} fetchpriority="high" decoding="async" />
+        <img src={`/img/art/${art.file}-top.webp`} alt={art.alt[lang]} fetchpriority="high" decoding="async" />
       </div>
+      <h1>{T.h1}</h1>
       <div class="hero-copy">
-        <h1>{T.h1}</h1>
         <p class="lead">{T.lead}</p>
         <Search lang={lang} />
         <ul class="hero-now" aria-label={es ? "Ayuda para hoy" : "Help for today"}>
@@ -100,7 +99,7 @@ const T = es ? {
        this page is the cabin; each need's own picture opens its page. -->
   <section id="needs">
     <div class="w">
-      <h2 class="door-h">{es ? "Elija lo que necesita" : "Choose what you need"}</h2>
+      <h2>{es ? "Elija lo que necesita" : "Choose what you need"}</h2>
       <div class="needcols">
         {GROUPS.map((g) => (
           <div class="needcol">

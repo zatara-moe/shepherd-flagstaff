@@ -54,10 +54,9 @@ const schema = [breadcrumb([{ name: T.h1, path }], lang),
   faqSchema(faqs), { "@type": "WebPage", url: SITE + path, name: T.title, inLanguage: es ? "es-US" : "en-US", dateModified: verifiedDate(CHECKED) }];
 ---
 <Layout title={T.title} description={T.desc} schema={schema} og={`/og/${es ? "es/" : ""}free-meals.png`}>
-  <ArtHead art="meals" h1={T.h1} lang={lang} />
+  <ArtHead art="meals" h1={T.h1} intro={T.intro} note={`${t.lastChecked} ${monthLabel(lang, CHECKED)}`} lang={lang} />
   <div class="w" style="padding-top:18px">
     <StartHere start={START.food} place={served[0]} lang={lang} />
-    <p class="sec-intro">{T.intro} {t.lastChecked} {monthLabel(lang, CHECKED)}.</p>
     {HOLIDAY.filter((h) => h.until >= todayIso).map((h) => <div class="quick" data-until={h.until}><p class="quick-p">{h.meals[lang]}</p></div>)}
   </div>
   <section style="padding-top:8px">

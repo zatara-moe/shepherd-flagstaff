@@ -23,9 +23,8 @@ const T = es ? {
 };
 ---
 <Layout title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/all/") }], lang)]}>
-  <ArtHead art="home" h1={T.h1} lang={lang} />
+  <ArtHead art="home" h1={T.h1} intro={T.intro} lang={lang} />
   <div class="w" style="padding-top:18px">
-    <p class="sec-intro">{T.intro}</p>
     <Search id="qa" placeholder={T.ph} lang={lang} />
     <div class="chips" style="margin:16px 0 4px">
       {CATEGORIES.map((c) => <a class="chip" href={`#${c.id}`}>{catName(c, lang)}</a>)}

@@ -13,7 +13,7 @@ const dlc = es ? `${DLC}/es/` : `${DLC}/`;
 ---
 {es ? (
 <Layout title="Sobre Shepherd Flagstaff" description="Quién hace Shepherd Flagstaff, cómo se revisa cada lugar y cómo avisarnos si un número está mal." schema={[breadcrumb([{ name: "Acerca de", path: lp(lang, "/about/") }], lang)]}>
-  <ArtHead art="home" h1="Sobre Shepherd Flagstaff" lang={lang} />
+  <ArtHead art="home" h1="Sobre Shepherd Flagstaff" intro="Qué es este sitio, quién lo hace y cómo se revisa cada lugar." lang={lang} />
   <section style="padding-top:20px">
     <div class="w prose about-grid">
       <div class="card"><h2 class="card-title">Qué es esto</h2>
@@ -38,7 +38,7 @@ const dlc = es ? `${DLC}/es/` : `${DLC}/`;
 </Layout>
 ) : (
 <Layout title="About Shepherd Flagstaff" description="Who builds Shepherd Flagstaff, how every listing gets checked, and how to report a wrong number." schema={[breadcrumb([{ name: "About", path: "/about/" }])]}>
-  <ArtHead art="home" h1="About Shepherd Flagstaff" lang={lang} />
+  <ArtHead art="home" h1="About Shepherd Flagstaff" intro="What this site is, who builds it, and how each place is checked." lang={lang} />
   <section style="padding-top:20px">
     <div class="w prose about-grid">
       <div class="card"><h2 class="card-title">What this is</h2>

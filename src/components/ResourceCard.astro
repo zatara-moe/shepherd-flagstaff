@@ -16,10 +16,10 @@ const href = lp(lang, placeUrl(place));
 ---
 <article class={main ? "card card-main" : "card"} id={main ? undefined : place.slug} data-open={openData || undefined} data-holiday-ok={d.openHolidaysUntil}>
   <div class="card-head">
-    <div>
-      {!main && <H class="card-title"><a href={href}>{title}<span class="title-go" aria-hidden="true">&nbsp;&rsaquo;</span></a></H>}
-      {summary && <div class={main ? "card-org card-org-main" : "card-org"}>{summary}</div>}
-    </div>
+    {!main && <div>
+      <H class="card-title"><a href={href}>{title}<span class="title-go" aria-hidden="true">&nbsp;&rsaquo;</span></a></H>
+      {summary && <div class="card-org">{summary}</div>}
+    </div>}
     <div class="card-badges">
       {tag && !(open247 && /24/.test(tag)) && <span class="tag">{tag}</span>}
       <span class="open-badge" hidden></span>

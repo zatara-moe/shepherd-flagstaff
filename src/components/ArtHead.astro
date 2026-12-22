@@ -1,23 +1,30 @@
 ---
-// The night band at the top of a page: back link and heading at the top left,
-// one whole picture of the open door on the right. The band stays dark in day
-// mode too, because the art is drawn on the site's night color (#16181a),
-// so the picture has no visible edge.
+// The night band at the top of every page, always in the same order and on
+// the same left edge: where you came from, the heading, one or two sentences
+// on what is here, and a small line of facts. One whole picture of the open
+// door sits on the right. The band stays dark in day mode too, because the
+// art is drawn on the site's night color (#16181a), so it has no visible edge.
+import { statSync } from "node:fs";
 import Back from "./Back.astro";
 import { ART, type ArtName } from "../data/art";
 import type { Lang } from "../i18n";
-export interface Props { art?: ArtName; h1: string; lang: Lang; backHref?: string; backLabel?: string }
-const { art, h1, lang, backHref, backLabel } = Astro.props;
+export interface Props { art?: ArtName; h1: string; intro?: string; note?: string; lang: Lang; backHref?: string; backLabel?: string }
+const { art, h1, intro, note, lang, backHref, backLabel } = Astro.props;
 const a = art && ART[art];
+// "-top" copies are made by scripts/make_header_art.sh. Fail the build, not the page.
+if (a) statSync(`public/img/art/${a.file}-top.webp`);
 ---
 <div class:list={["arthead night", !a && "arthead-plain"]}>
   <div class="w arthead-in">
     <div class="arthead-copy">
       <Back lang={lang} href={backHref} label={backLabel} />
-      <h1>{h1}</h1>
+      <h1>{h1.replace("neurodiver", "neuro\u00ADdiver")}</h1>
     </div>
-    {a && <img class:list={["arthead-pic", a.h > a.w * 1.4 && "is-tall"]} src={`/img/art/${a.file}.webp`} srcset={a.sm ? `/img/art/${a.file}-sm.webp ${a.sm}w, /img/art/${a.file}.webp ${a.w}w` : undefined}
-      sizes={a.sm ? "(min-width: 960px) 360px, 40vw" : undefined} width={a.w} height={a.h} alt={a.alt[lang]} style={`object-position:${a.pos}`} fetchpriority="high" decoding="async" />}
+    {(intro || note) && <div class="arthead-text">
+      {intro && <p class="arthead-intro">{intro}</p>}
+      {note && <p class="arthead-note">{note}</p>}
+    </div>}
+    {a && <img class="arthead-pic" src={`/img/art/${a.file}-top.webp`} alt={a.alt[lang]} fetchpriority="high" decoding="async" />}
   </div>
 </div>
 <!-- Light from the door, falling onto the page. -->

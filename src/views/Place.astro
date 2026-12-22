@@ -49,7 +49,7 @@ const schema = [
 ];
 ---
 <Layout title={title} description={desc} schema={schema} og={`/og/${lang === "es" ? "es/" : ""}${d.category}.png`}>
-  <ArtHead art={NEED_ART[d.category]} h1={d.title} lang={lang} backHref={lp(lang, `/${main.id}/`)} backLabel={catName(main, lang)} />
+  <ArtHead art={NEED_ART[d.category]} h1={d.title} intro={pt(place, "summary", lang)} lang={lang} backHref={lp(lang, `/${main.id}/`)} backLabel={catName(main, lang)} />
   <section style="padding-top:20px">
     <div class="w">
       {["sharon-manor", "domestic-violence-hotline"].includes(place.slug) && <LeaveFast lang={lang} />}

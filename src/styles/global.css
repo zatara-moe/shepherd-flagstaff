@@ -886,8 +886,8 @@ h1 { font-size: var(--fs-3xl); }
 
 .shelf { padding-top: 26px; scroll-margin-top: 64px; }
 .shelf:first-child { padding-top: 8px; }
-.shelf-h { margin-bottom: 12px; padding-left: 14px; border-left: 4px solid var(--honey); }
-.shelf-h h2 { font-size: 22px; margin: 0; line-height: 1.2; }
+.shelf-h { margin-bottom: 12px; }
+.shelf-h h2 { margin: 0; }
 .shelf-h p { font-size: var(--fs-sm); color: var(--ink3); margin: 2px 0 0; }
 
 .rows { list-style: none; margin: 0; padding: 0; background: var(--paper); border: 1px solid var(--border);
@@ -916,7 +916,6 @@ h1 { font-size: var(--fs-3xl); }
   .prow { grid-template-columns: minmax(0, 1fr) 17rem; gap: 28px; align-items: start; padding: 20px 24px; }
   .prow-links { justify-content: center; }
 }
-.door-h { font-size: 26px; margin: 0 0 4px; }
 /* Home: door two, "Help me choose" (like HfA's need finder). */
 .chooser { background: var(--paper); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); padding: 20px var(--pad); }
 .chooser-k { font-size: var(--fs-sm); font-weight: 700; color: var(--honey-dk); margin: 0 0 2px; }
@@ -958,27 +957,25 @@ h1 { font-size: var(--fs-3xl); }
 .hero-now a:hover, .hero-now a:focus-visible { background: var(--honey); color: #16181a; }
 @media (min-width: 960px) {
   .hero-home.night { padding: 12px 0; }
-  .hero-home.night h1 { font-size: 52px; }
   .hero-home .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
   .hero-home .hero-art img { height: auto; }
 }
 
 /* Picture band at the top of a page. */
 .arthead { overflow: hidden; border-bottom: 3px solid #d9a75c; }
-/* Words first, at the top; the picture beside them is shown whole. */
-.arthead-in { display: grid; grid-template-columns: minmax(0, 1fr) 40%; align-items: center; gap: 14px; }
-.arthead-copy { padding: 6px 0 20px; align-self: start; }
-.arthead h1 { margin: 4px 0 0; font-size: 28px; line-height: 1.12; overflow-wrap: break-word; }
-.arthead-pic { display: block; width: 100%; height: auto; max-height: 180px; object-fit: contain; margin: 14px 0; }
-/* Tall scenes that run off their own edges are cropped, and fade out instead of stopping. */
-.arthead-pic.is-tall { height: 150px; object-fit: cover;
-  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent); mask-image: radial-gradient(closest-side, #000 62%, transparent); }
+/* One left edge and one order on every page: link, heading, text. */
+.arthead-in { display: grid; grid-template-columns: minmax(0, 1fr) 36%; column-gap: 14px; align-items: center; padding-top: 10px; padding-bottom: 20px; }
+.arthead h1, .hero-home h1 { margin: 4px 0 0; font-size: 30px !important; line-height: 1.12; overflow-wrap: break-word; }
+.arthead-text { grid-column: 1 / -1; margin-top: 12px; }
+.arthead-intro { margin: 0; max-width: 36em; font-size: 17px; line-height: 1.5; color: var(--ink); }
+.arthead-note { margin: 8px 0 0; font-size: var(--fs-sm); line-height: 1.4; color: var(--ink3); }
+.arthead-pic { display: block; width: 100%; height: 120px; object-fit: contain; object-position: 100% 50%; grid-column: 2; grid-row: 1; }
 @media (min-width: 960px) {
-  .arthead-in { grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; }
-  .arthead-copy { padding: 18px 0 28px; }
-  .arthead h1 { font-size: 46px; margin-top: 10px; }
-  .arthead-pic { height: 232px; max-height: none; object-position: 100% 50% !important; margin: 16px 0; }
-  .arthead-pic.is-tall { height: 232px; object-position: 50% 30% !important; }
+  .arthead-in { grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto 1fr; column-gap: 48px; align-items: start; padding-top: 20px; padding-bottom: 20px; }
+  .arthead h1, .hero-home h1 { font-size: 46px !important; }
+  .arthead-text { grid-column: 1; margin-top: 14px; }
+  .arthead-intro { font-size: 18px; }
+  .arthead-pic { height: 232px; grid-row: 1 / span 2; }
 }
 
 @media print { .arthead-pic, .hero-art { display: none; } .night { background: none; color: #000; --ink: #000; } }
@@ -993,7 +990,7 @@ h1 { font-size: var(--fs-3xl); }
   background: radial-gradient(ellipse 62% 100% at 72% 0, rgba(233, 176, 84, .38), rgba(233, 176, 84, 0) 72%); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .spill::before { opacity: .45; } }
 :root[data-theme="dark"] .spill::before { opacity: .45; }
-.arthead-plain .arthead-in { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+.arthead-plain .arthead-in { grid-template-columns: minmax(0, 1fr); }
 
 /* Start here: one place, one sentence, one button. */
 .start { background: var(--paper); border: 1px solid var(--border); border-top: 4px solid var(--honey); border-radius: var(--r);
@@ -1110,12 +1107,42 @@ h1 { font-size: var(--fs-3xl); }
   .linkrow-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .needrow { min-height: 84px; }
   #needs { padding-top: 34px; }
-  /* A smaller cabin, so the list of needs starts on the first screen. */
-  .hero-home .hero-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-  .hero-home .hero-art img { max-height: 300px; }
 }
 /* Desktop: the whole menu in one look, no scrolling inside it. */
 @media (min-width: 960px) {
   .menu-panel { width: 920px; max-width: calc(100vw - 48px); columns: 4; column-gap: 12px; padding: 16px; }
   .menu-top, .menu-group { break-inside: avoid; border-bottom: 0; }
+}
+/* The logo, the crisis line, the headings and the footer share one left edge. */
+.crisis-in { justify-content: flex-start; }
+.crisis-in a:first-child { margin-left: -6px; }
+.foot-in { text-align: left; }
+.foot-links { justify-content: flex-start; margin-left: -12px; }
+.foot-family-links { justify-content: flex-start; margin-left: -8px; }
+.card-main .card-head { justify-content: flex-start; }
+.card-main .card-badges { align-items: flex-start; max-width: none; }
+@media (min-width: 960px) {
+  .top { padding: 0 max(20px, calc((100vw - 1000px) / 2)); }
+  .crisis-in { padding-left: 20px; padding-right: 20px; }
+  .foot-in { max-width: 1000px; }
+}
+/* The same breath between the night band and the first thing under it. */
+.spill + .w, .spill + section { padding-top: 26px !important; }
+.arthead h1, .hero-home h1, .arthead-note { text-wrap: balance; }
+.arthead-intro, .hero-home .lead { text-wrap: pretty; }
+@media (max-width: 959px) { .crisis-in { padding-left: 20px; padding-right: 12px; } }
+/* Home follows the same order: heading and picture, then the text. */
+.hero-home.night .hero-grid { display: grid; row-gap: 0; grid-template-columns: minmax(0, 1fr) 40%; column-gap: 14px; align-items: center; padding-top: 14px; }
+.hero-home .hero-art { grid-column: 2; grid-row: 1; order: 0; }
+.hero-home .hero-art img { height: 130px; object-position: 100% 50%; }
+.hero-home h1 { grid-column: 1; grid-row: 1; margin: 0 !important; }
+.hero-home .hero-copy { grid-column: 1 / -1; margin-top: 12px; }
+.hero-home .lead { color: var(--ink); font-size: 17px; }
+@media (min-width: 960px) {
+  .hero-home.night .hero-grid { grid-template-columns: minmax(0, 1fr) 400px; grid-template-rows: auto 1fr; column-gap: 48px; align-items: start; padding-top: 16px; }
+  .hero-home .hero-art { grid-row: 1 / span 2; }
+  .hero-home .hero-art img { height: 300px; }
+  .hero-home h1 { padding-top: 12px; }
+  .hero-home .hero-copy { grid-column: 1; margin-top: 14px; }
+  .hero-home .lead { font-size: 18px; max-width: 36em; }
 }
