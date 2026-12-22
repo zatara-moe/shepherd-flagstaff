@@ -7,6 +7,9 @@ import { getCollection } from "astro:content";
 import { CATEGORIES, catName, catSub } from "../categories";
 import { GUIDES } from "../data/safety";
 import { GUIDES_ES } from "../data/safety.es";
+import { HARD_NOW, HARD_CARE, HARD_PRAY, DLC } from "../data/family";
+import { HARD_NOW_ES, HARD_CARE_ES, HARD_PRAY_ES } from "../data/family.es";
+import { CRISIS, LOSS, STOP, KIN } from "../data/search-words";
 import { placeUrl, pt } from "../lib/site";
 import { ui, lp, type Lang } from "../i18n";
 
@@ -55,21 +58,38 @@ const syn = lang === "es" ? { ...SYN, ...Object.fromEntries(Object.entries(SYN_E
 const guides = lang === "es" ? GUIDES_ES : GUIDES;
 const P = lang === "es"
   ? [["Comidas gratis, día por día", "Cena caliente todos los días", "/free-meals/", "comida hoy cena desayuno almuerzo lunes martes miercoles jueves viernes sabado domingo navidad comedor"],
-     ["Dónde calentarse esta noche", "Refugio, camas y lugares calientes", "/warm-tonight/", "frio calor calentarse nieve hipotermia helada invierno noche"],
+     ["Dónde calentarse esta noche", "Refugio, camas y lugares calientes", "/warm-tonight/", "frio calor calefaccion calentarse nieve hipotermia helada invierno noche cobija cobijas"],
      ["Números de emergencia", "911, 988, líneas de crisis", "/emergency/", "emergencia crisis linea 911 988 ayuda ahora"],
      ["Oración y calma", "Oraciones cortas", "/quiet/", "orar oracion dios iglesia pastor calma"],
-     ["Para las horas difíciles", "Duelo, enfermedad, cuidar a alguien", "/hard-hours/", "duelo muerte murio fallecio funeral hospicio luto cuidador enfermedad grave"],
+     ["Para las horas difíciles", "Duelo, enfermedad, cuidar a alguien", "/hard-hours/", "duelo muerte muerto murio fallecio perdi funeral entierro cremacion hospicio luto viuda viudo cuidador enfermedad grave cancer aborto espontaneo"],
      ["Para niños y familias", "Juegos y cuentos en el teléfono", "/kids-corner/", "cuentos historias juegos ninos jugar aburrido esperar"],
      ["Por Flagstaff", "Cosas gratis para hacer", "/free/", "arte galeria cosas hacer gratis eventos diversion senderos parques museo"]]
   : [["Free meals, by day", "A hot dinner every day", "/free-meals/", "meal meals dinner lunch breakfast soup kitchen today monday tuesday wednesday thursday friday saturday sunday christmas"],
-     ["Where to get warm tonight", "Shelter, beds and warm places", "/warm-tonight/", "warm warming center cold freezing snow hypothermia winter night heat"],
-     ["Emergency numbers", "911, 988, crisis lines", "/emergency/", "emergency crisis hotline 911 988 help now"],
+     ["Where to get warm tonight", "Shelter, beds and warm places", "/warm-tonight/", "warm warming center cold freezing snow hypothermia winter night heat heater blanket blankets"],
+     ["Emergency numbers", "911, 988, crisis lines", "/emergency/", "emergency crisis hotline 911 988 help now overdose poison abuse"],
      ["Prayer and quiet", "Short prayers, a pastor to talk to", "/quiet/", "pray prayer god church pastor quiet calm"],
-     ["For the hard hours", "Grief, illness, caring for someone", "/hard-hours/", "grief death died dying funeral burial hospice loss mourning widow caregiver caregiving illness cancer"],
+     ["For the hard hours", "Grief, illness, caring for someone", "/hard-hours/", "grief grieving death dead died dying passed away funeral burial cremation hospice loss lost mourning widow widower caregiver caregiving illness cancer miscarriage stillborn stillbirth"],
      ["For kids and families", "Games and stories, right on your phone", "/kids-corner/", "stories story games kids play bored waiting fun"],
      ["Around Flagstaff", "Free things to do, art, trails", "/free/", "art gallery first friday artwalk free events fun things to do trails parks museum"]];
 
+// Words people type that no listing uses about itself. Only point to a
+// place that offers the thing. For what we have no listing for, 211 is
+// the honest answer, so those words find 211.
+const OWN: Record<string, string> = {
+  "211-arizona": "laundry laundromat birth certificate social security card id identification furniture toys christmas gifts household moving storage lavanderia lavar ropa acta certificado de nacimiento identificacion muebles juguetes navidad regalos mudanza",
+  "flagstaff-shelter-services": "shower showers clothes clothing hygiene ducha duchas banarse ropa higiene",
+  "sunshine-rescue-mission": "clothes clothing ropa",
+  "catholic-charities-path-outreach": "blanket blankets cobija cobijas",
+  "domestic-violence-hotline": "abuse abused abusive hits hit hitting beating unsafe scared not safe partner husband boyfriend rape assault abuso golpea golpes pega miedo violencia esposo novio pareja violacion",
+  "aa-flagstaff": "drunk drinking alcohol alcoholic sober borracho tomar alcoholico sobrio",
+  "samhsa-helpline": "drunk drinking addiction addicted high withdrawal meth fentanyl opioid adiccion adicto borracho fentanilo",
+  "free-naloxone-machine": "overdose fentanyl opioid sobredosis fentanilo",
+};
 const all = await getCollection("resources");
+const online = lang === "es" ? [...HARD_NOW_ES, ...HARD_CARE_ES, ...HARD_PRAY_ES] : [...HARD_NOW, ...HARD_CARE, ...HARD_PRAY];
+// Grief words lead to the pages about a death, not to every sister page.
+const LOSS_X = "died dead death passed away funeral grief grieving loss lost mourning murio muerto muerte fallecio perdi duelo luto";
+const lossUrls = [...HARD_NOW.map((l) => l.url), HARD_PRAY[0].url, HARD_PRAY_ES[0].url];
 // x = the item's own words; y = synonyms from its need(s). Own words
 // count for more, so "dentist" finds the dental clinic before AA.
 const fold = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -77,10 +97,23 @@ const items = [
   ...CATEGORIES.map((c) => ({ t: catName(c, lang), s: catSub(c, lang), u: lp(lang, `/${c.id}/`), k: t.kNeed, n: 1, x: `${catName(c, lang)} ${catSub(c, lang)} ${syn[c.id] ?? ""}`, y: "" })),
   ...guides.map((g) => ({ t: g.name, s: g.short, u: lp(lang, `/safety/${g.slug}/`), k: t.kSafety, n: 1, x: `${g.name} ${g.short} emergency alert ${g.slug}`, y: "" })),
   ...P.map(([a, b, c, d]) => ({ t: a, s: b, u: lp(lang, c), k: t.kPage, n: 0, x: `${a} ${d}`, y: "" })),
+  ...online.map((l) => ({ t: l.title, s: `${l.line} · ${l.site}`, u: l.url, k: t.kOnline, n: 0, o: 1, x: `${l.title} ${l.line} ${lossUrls.includes(l.url) ? LOSS_X : ""}`, y: "" })),
   ...all.map((p) => ({ t: p.data.title, s: pt(p, "summary", lang)!, ph: p.data.phone ?? "", u: lp(lang, placeUrl(p)), k: t.kPlace, n: 0,
-    x: `${p.data.title} ${pt(p, "summary", lang)} ${pt(p, "description", lang)} ${pt(p, "tag", lang) ?? ""}`,
+    x: `${p.data.title} ${pt(p, "summary", lang)} ${pt(p, "description", lang)} ${pt(p, "tag", lang) ?? ""} ${OWN[p.slug] ?? ""}`,
     y: [p.data.category, ...p.data.also].map((n) => syn[n] ?? "").join(" ") })),
 ].map((i) => ({ ...i, x: fold(i.x), y: fold(i.y) }));
+// Words about suicide or self-harm skip the ranking. 988 comes first, then
+// the emergency numbers, the county team, and a pastor for anyone who wants one.
+const find = (slug: string) => all.find((p) => p.slug === slug)!;
+const county = find("northern-arizona-crisis-line");
+const crisisHits = [
+  { t: P[2][0], s: P[2][1], u: lp(lang, "/emergency/"), k: t.kPage },
+  { t: county.data.title, s: pt(county, "summary", lang)!, ph: county.data.phone, u: lp(lang, placeUrl(county)), k: t.kPlace },
+  { t: catName(CATEGORIES.find((c) => c.id === "talk")!, lang), s: catSub(CATEGORIES.find((c) => c.id === "talk")!, lang), u: lp(lang, "/talk/"), k: t.kNeed },
+  { t: t.pastor, s: `${t.pastorSub} · Digital Lutheran Church`, u: `${DLC}/care/find-a-pastor/`, k: t.kOnline, o: 1 },
+];
+const griefHit = { t: online[2].title, s: `${online[2].line} · ${online[2].site}`, u: online[2].url, k: t.kOnline, o: 1 };
+const C = { h: t.crisisH, p: t.crisisP, call: t.crisisCall, text: t.crisisText, sms: lang === "es" ? "sms:988?&body=AYUDA" : "sms:988", hits: crisisHits, grief: griefHit, tab: t.opensTab };
 const L = { none: t.searchNoMatch, tryw: t.searchTry, call: t.searchCall, tail: t.searchTail };
 ---
 <div class="hero-search">
@@ -89,34 +122,48 @@ const L = { none: t.searchNoMatch, tryw: t.searchTry, call: t.searchCall, tail: 
 </div>
 <div class="results" id={`${id}-results`} aria-live="polite"></div>
 <script type="application/json" id={`${id}-index`} set:html={JSON.stringify(items)} />
-<script is:inline define:vars={{ id, L }}>
+<script is:inline define:vars={{ id, L, C, CRISIS, LOSS, STOP, KIN }}>
   (function () {
     var input = document.getElementById(id), out = document.getElementById(id + "-results");
     var data = []; try { data = JSON.parse(document.getElementById(id + "-index").textContent); } catch (e) {}
     function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
     function fold(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+    var crisis = new RegExp(CRISIS), loss = new RegExp(LOSS), stop = STOP.split(" "), kin = KIN.split(" ");
+    function row(d) {
+      return '<a class="result" href="' + d.u + '"' + (d.o ? ' target="_blank" rel="noopener"' : "") + '><div class="result-k">' + d.k + '</div><div class="result-t">' + esc(d.t) + (d.o ? '<span class="sr-only">' + C.tab + "</span>" : "") + '</div><div class="result-s">' + esc(d.s) + (d.ph ? ' · <span class="nowrap">' + esc(d.ph) + "</span>" : "") + "</div></a>";
+    }
     function run() {
       var q = fold(input.value).trim();
       if (q.length < 2) { out.className = "results"; out.innerHTML = ""; return; }
-      var words = q.split(/\s+/);
+      var plain = q.replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+      if (crisis.test(plain)) {
+        out.innerHTML = '<div class="cta-box result-now"><p><strong>' + C.h + "</strong> " + C.p + '</p><div class="actions"><a class="btn btn-call" href="tel:988">' + C.call + '</a><a class="btn btn-ghost" href="' + C.sms + '">' + C.text + "</a></div></div>" +
+          C.hits.concat(loss.test(plain) ? [C.grief] : []).map(row).join("");
+        out.className = "results on"; return;
+      }
+      // Whole sentences work too: "I need a place to do laundry" searches "laundry".
+      var words = plain.split(" "), keep = words.filter(function (w) { return stop.indexOf(w) < 0; });
+      if (keep.length) words = keep;
+      // "My mom died" is about the death, not about help for moms.
+      if (loss.test(plain)) { var k = words.filter(function (w) { return kin.indexOf(w) < 0; }); if (k.length) words = k; }
       var hits = data.map(function (d) {
-        var score = 0;
+        var score = 0, got = 0;
         words.forEach(function (w) {
-          var stem = w.length > 4 ? w.slice(0, 4) : w;
+          var stem = w.length > 6 ? w.slice(0, w.length - 3) : w;
           // Match at the start of a word only, so "rent" finds renters
           // but not parent, and "dent" finds dental but not student.
           var t = " " + fold(d.t).replace(/[^a-z0-9 ]/g, " "), x = " " + d.x.replace(/[^a-z0-9 ]/g, " "), y = " " + d.y;
-          if (t.indexOf(" " + w) > -1) score += 4;
-          else if (x.indexOf(" " + w) > -1) score += 3;
-          else if (x.indexOf(" " + stem) > -1) score += 2;
-          else if (y.indexOf(" " + w) > -1) score += 1;
-          else score -= 10;
+          var s = t.indexOf(" " + w) > -1 ? 4 : x.indexOf(" " + w) > -1 ? 3 : x.indexOf(" " + stem) > -1 ? 2 : y.indexOf(" " + w) > -1 ? 1 : 0;
+          score += s; if (s) got++;
         });
-        if (d.n) score += 1;
-        return { d: d, s: score };
-      }).filter(function (h) { return h.s > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 8);
+        if (d.n && score) score += 1;
+        return { d: d, s: score, g: got };
+      });
+      // Keep what matches the most of the words typed, plus the main pages that match any.
+      var best = Math.max.apply(null, hits.map(function (h) { return h.g; }));
+      hits = hits.filter(function (h) { return h.g > 0 && (h.g === best || h.d.n); }).sort(function (a, b) { return b.s - a.s; }).slice(0, 8);
       out.innerHTML = hits.length
-        ? hits.map(function (h) { return '<a class="result" href="' + h.d.u + '"><div class="result-k">' + h.d.k + '</div><div class="result-t">' + esc(h.d.t) + '</div><div class="result-s">' + esc(h.d.s) + (h.d.ph ? ' · <span class="nowrap">' + esc(h.d.ph) + "</span>" : "") + "</div></a>"; }).join("")
+        ? hits.map(function (h) { return row(h.d); }).join("")
         : '<div class="result"><div class="result-t">' + L.none + '</div><div class="result-s">' + L.tryw + ' <a href="tel:211" style="text-decoration:underline;font-weight:700">' + L.call + "</a> " + L.tail + "</div></div>";
       out.className = "results on";
     }
