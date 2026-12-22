@@ -28,9 +28,16 @@ export const placeUrl = (p: Place) => `/place/${p.slug}/`;
 
 /** Escape text, then turn phone numbers like (928) 225-2533 into tap-to-call
  *  links and keep each number on one line. For tips, steps and answers. */
+const PAGE_LINKS: [string, string][] = [
+  ["For kids and families page", "/kids-corner/"], ["página Para niños y familias", "/es/kids-corner/"],
+  ["Free meals by day page", "/free-meals/"], ["página de comidas día por día", "/es/free-meals/"],
+  ["Money and bills on this site", "/money/"], ["Dinero y cuentas en este sitio", "/es/money/"],
+];
 export function linkPhones(text: string) {
   const esc = text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-  return esc.replace(/(\(\d{3}\) \d{3}-\d{4}|\b\d{3}-\d{3}-\d{4}\b)/g, (m) => {
+  // Text that names one of our own pages links to it.
+  const linked = PAGE_LINKS.reduce((s, [phrase, to]) => s.replace(phrase, `<a class="tlink" href="${to}">${phrase}</a>`), esc);
+  return linked.replace(/(\(\d{3}\) \d{3}-\d{4}|\b\d{3}-\d{3}-\d{4}\b)/g, (m) => {
     const d = m.replace(/\D/g, "");
     return `<a class="tel" href="tel:${d}">${m}</a>`;
   });

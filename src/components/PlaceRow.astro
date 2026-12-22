@@ -2,7 +2,7 @@
 // One place, one row (the Hope for Americans pattern): what it is on the
 // left, one action column on the right that is the same width and in the
 // same spot on every row. On a phone the actions sit under the text.
-import { directionsUrl, placeUrl, pt, type Place } from "../lib/site";
+import { linkPhones, directionsUrl, placeUrl, pt, type Place } from "../lib/site";
 import { ui, lp, monthLabel, type Lang } from "../i18n";
 export interface Props { place: Place; lang: Lang; need?: string }
 const { place, lang, need } = Astro.props;
@@ -29,7 +29,7 @@ const more = lang === "es" ? "Más detalles" : "More details";
     {summary && <p class="prow-sum">{summary}</p>}
     <p class="prow-desc">{description}</p>
     <ul class="prow-meta">
-      {hours && <li><span class="mi" aria-hidden="true">&#9719;</span>{hours}</li>}
+      {hours && <li><span class="mi" aria-hidden="true">&#9719;</span><span set:html={linkPhones(hours)} /></li>}
       {d.address && <li><span class="mi" aria-hidden="true">&#9906;</span>{d.address}</li>}
       <li class="prow-check"><span class="mi" aria-hidden="true">&#10003;</span>{t.checked} {monthLabel(lang, d.verified)}</li>
     </ul>

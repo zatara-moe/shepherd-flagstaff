@@ -19,6 +19,7 @@ const openData = d.open247 ? "247" : d.open ? JSON.stringify(d.open) : undefined
     <h2>{h}</h2>
     <p class="start-place">{d.title} <span class="open-badge" hidden></span></p>
     <p>{line}</p>
+    {d.address && <p class="start-addr">{d.address}</p>}
     {start.more && Astro.url.pathname !== lp(lang, start.more.to) && <p class="start-more"><a href={lp(lang, start.more.to)}>{start.more[lang]}</a></p>}
   </div>
   <div class="start-act">
@@ -33,6 +34,7 @@ const openData = d.open247 ? "247" : d.open ? JSON.stringify(d.open) : undefined
       <h2>{h}</h2>
       <p class="start-place">{n.p.title} <span class="open-badge is-closed">{n[lang][0]}</span></p>
       <p>{n[lang][1]}</p>
+      <p class="start-addr">{n.p.address}</p>
       {start.more && Astro.url.pathname !== lp(lang, start.more.to) && <p class="start-more"><a href={lp(lang, start.more.to)}>{start.more[lang]}</a></p>}
     </div>
     <div class="start-act">
