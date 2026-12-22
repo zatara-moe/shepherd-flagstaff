@@ -1,6 +1,6 @@
 ---
-// The night band at the top of a page: back link and heading on the left,
-// one picture of the open door on the right. The band stays dark in day
+// The night band at the top of a page: back link and heading at the top left,
+// one whole picture of the open door on the right. The band stays dark in day
 // mode too, because the art is drawn on the site's night color (#16181a),
 // so the picture has no visible edge.
 import Back from "./Back.astro";
@@ -16,8 +16,8 @@ const a = art && ART[art];
       <Back lang={lang} href={backHref} label={backLabel} />
       <h1>{h1}</h1>
     </div>
-    {a && <img class="arthead-pic" src={`/img/art/${a.file}.webp`} srcset={a.sm ? `/img/art/${a.file}-sm.webp ${a.sm}w, /img/art/${a.file}.webp ${a.w}w` : undefined}
-      sizes={a.sm ? "(min-width: 960px) 460px, 55vw" : undefined} width={a.w} height={a.h} alt={a.alt[lang]} style={`object-position:${a.pos}`} fetchpriority="high" decoding="async" />}
+    {a && <img class:list={["arthead-pic", a.h > a.w * 1.4 && "is-tall"]} src={`/img/art/${a.file}.webp`} srcset={a.sm ? `/img/art/${a.file}-sm.webp ${a.sm}w, /img/art/${a.file}.webp ${a.w}w` : undefined}
+      sizes={a.sm ? "(min-width: 960px) 360px, 40vw" : undefined} width={a.w} height={a.h} alt={a.alt[lang]} style={`object-position:${a.pos}`} fetchpriority="high" decoding="async" />}
   </div>
 </div>
 <!-- Light from the door, falling onto the page. -->
