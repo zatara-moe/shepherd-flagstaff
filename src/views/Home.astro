@@ -54,8 +54,8 @@ const PICTURED: string[] = ["food", "shelter", "outside", "talk", "money", "heal
 const NOW = es ? [["/food/#today", "Comer hoy"], ["/shelter/#tonight", "Dormir adentro esta noche"], ["/talk/#now", "Hablar con alguien"]]
   : [["/food/#today", "Eat today"], ["/shelter/#tonight", "Sleep inside tonight"], ["/talk/#now", "Talk to someone"]];
 const TONIGHT: { to: string; art: ArtName; en: string[]; es: string[] }[] = [
-  { to: "/free-meals/", art: "food", en: ["Free meals, by day", "Where to eat today, with times"], es: ["Comidas gratis, día por día", "Dónde comer hoy, con horarios"] },
-  { to: "/warm-tonight/", art: "winter", en: ["Get warm tonight", "Places to come in from the cold"], es: ["Calentarse esta noche", "Lugares para entrar del frío"] },
+  { to: "/free-meals/", art: "meals", en: ["Free meals, by day", "Where to eat today, with times"], es: ["Comidas gratis, día por día", "Dónde comer hoy, con horarios"] },
+  { to: "/warm-tonight/", art: "warm", en: ["Get warm tonight", "Places to come in from the cold"], es: ["Calentarse esta noche", "Lugares para entrar del frío"] },
 ];
 const DOORS: { to: string; art: ArtName; en: string[]; es: string[] }[] = [
   { to: "/hard-hours/", art: "hours", en: ["For the hard hours", "Grief, illness, caring for someone, prayer"], es: ["Para las horas difíciles", "Duelo, enfermedad, cuidar a alguien, oración"] },
@@ -107,7 +107,7 @@ const T = es ? {
       <ul class="tonight-list">
         {TONIGHT.map((d) => { const a = ART[d.art]; return (
           <li><a href={lp(lang, d.to)} class="door night">
-            <img src={`/img/art/${a.file}${a.sm ? "-sm" : ""}.webp`} width={a.sm ?? a.w} height={Math.round(((a.sm ?? a.w) * a.h) / a.w)} alt="" decoding="async" style={`object-position:${a.pos}`} />
+            <span class="tonight-pic"><img src={`/img/art/${a.file}${a.sm ? "-sm" : ""}.webp`} width={a.sm ?? a.w} height={Math.round(((a.sm ?? a.w) * a.h) / a.w)} alt="" decoding="async" style={`object-position:${a.pos};transform-origin:${a.pos}`} /></span>
             <span class="tonight-copy"><span class="door-name">{d[lang][0]}</span><span class="door-sub">{d[lang][1]}</span></span>
           </a></li>
         ); })}

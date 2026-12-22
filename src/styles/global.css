@@ -1116,8 +1116,10 @@ h1 { font-size: var(--fs-3xl); }
 /* ---------- Home: tonight ---------- */
 .tonight { padding-top: 26px; }
 .tonight-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: var(--gap); }
-.tonight-list .door { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; padding: 0; }
-.tonight-list .door img { width: 112px; height: 100%; min-height: 104px; max-height: 132px; }
+.tonight-list .door { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; padding: 0; }
+.tonight-pic { display: block; align-self: stretch; overflow: hidden; }
+/* Closer in on the stove and the pots, so they read at this size. */
+.tonight-list .door img { width: 100%; height: 100%; min-height: 112px; max-height: 140px; transform: scale(1.3); }
 .tonight-copy { padding: 14px 0; }
 .tonight-copy .door-name, .tonight-copy .door-sub { padding-top: 0; }
 @media (min-width: 640px) { .tonight-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1130,3 +1132,6 @@ h1 { font-size: var(--fs-3xl); }
 .chip .ic { width: 26px; height: 26px; }
 .chooser-list a { grid-template-columns: 38px minmax(0, 1fr) auto; }
 .chooser-list .ic { width: 38px; height: 38px; }
+@media (min-width: 960px) { .tonight-list .door { grid-template-columns: 172px minmax(0, 1fr); } }
+/* Long Spanish buttons wrap on small phones instead of pushing the page wide. */
+@media (max-width: 380px) { .actions, .actions-3 { min-width: 0; } main .btn { min-width: 0; max-width: 100%; white-space: normal; } }
