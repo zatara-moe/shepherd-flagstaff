@@ -48,15 +48,16 @@ def card(path, title, sub, color, lang):
     d.text((W-72-tw,H-64),tag,font=font("dm-sans-latin-400-normal.ttf",30),fill=fg)
     im.save(path, optimize=True)
 # page: (picture in public/img/art/, left edge of the picture on the card, focus down the picture 0 to 1)
-ART={"free-meals":("free-food-flagstaff",640,.5),"warm-tonight":("place-to-sleep-flagstaff",600,.5),"home":("open-door-cabin-flagstaff",560,.5),"food":("free-food-flagstaff",640,.5),"shelter":("place-to-sleep-flagstaff",600,.5),
+ART={"home":("open-door-cabin-flagstaff",560,.5),"food":("free-food-flagstaff",640,.5),"shelter":("place-to-sleep-flagstaff",600,.5),
 "money":("help-with-bills-flagstaff",620,.8),"health":("free-clinic-flagstaff",620,.75),"talk":("someone-to-talk-to-flagstaff",620,.75),
 "safety":("fire-flood-snow-flagstaff",560,.6),"safety-fire":("wildfire-flagstaff",698,.15),"safety-flood":("flood-sandbags-flagstaff",700,.2),"safety-winter":("snow-road-flagstaff",698,.3),
-"quiet":("hard-hours-lantern",600,.6),"hard-hours":("hard-hours-lantern",600,.6),"kids-corner":("kids-blanket-fort",600,.6),"free":("downtown-flagstaff-street",620,.5)}
+"quiet":("hard-hours-lantern",600,.6),"hard-hours":("hard-hours-lantern",600,.6),"kids-corner":("kids-blanket-fort",600,.6),"free":("downtown-flagstaff-street",620,.5),
+"free-meals":("free-meals-flagstaff",560,.5),"warm-tonight":("warm-tonight-flagstaff",560,.5),"outside":("sleeping-outside-flagstaff",560,.5),"transport":("bus-stop-flagstaff",560,.5),"veterans":("veterans-help-flagstaff",560,.5),"disability":("disability-help-flagstaff",560,.5),"pets":("pet-help-flagstaff",560,.5),"phone":("free-wifi-flagstaff",560,.5),"legal":("free-legal-help-flagstaff",560,.5),"work":("jobs-and-school-flagstaff",560,.5),"elders":("older-adults-flagstaff",560,.5),"safety-power-and-water":("power-outage-flagstaff",560,.5)}
 def art_card(path, title, sub, art, lang):
     W,H=1200,630; night=(0x16,0x18,0x1a); im=Image.new("RGB",(W,H),night)
     name,x0,fy=art; pic=Image.open(f"public/img/art/{name}.webp").convert("RGB")
     w=W-x0; h=round(w*pic.height/pic.width)
-    if name=="open-door-cabin-flagstaff" or name=="fire-flood-snow-flagstaff": pass
+    if pic.width/pic.height>1.25: pass  # wide pictures sit in the middle, uncropped
     elif h<H: h=H; w=round(h*pic.width/pic.height)
     pic=pic.resize((w,h),Image.LANCZOS); y=round((H-h)*fy)
     m=Image.new("L",(w,1)); m.putdata([min(255,round(255*i/110)) for i in range(w)])
