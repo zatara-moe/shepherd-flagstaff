@@ -1145,8 +1145,8 @@ h1 { font-size: var(--fs-3xl); }
 .guide-main h2:not(:first-child) { margin-top: 26px; }
 .guide-main h2 { margin-bottom: 12px; }
 .w:has(> .start-more) { padding-bottom: 14px; }
-.foot-trust { align-items: baseline; }
-.foot-trust svg { flex-shrink: 0; position: relative; top: 2px; }
+.foot-trust { display: block; text-wrap: balance; }
+.foot-trust svg { display: inline; vertical-align: -2px; margin-right: 5px; }
 .card-head, .card-badges, .guide-main, .guide-side { min-width: 0; }
 .card-badges { max-width: 60%; }
 .card-badges .tag { white-space: normal; }
