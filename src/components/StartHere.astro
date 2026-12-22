@@ -2,14 +2,19 @@
 import { directionsUrl, type Place } from "../lib/site";
 import { ui, lp, type Lang } from "../i18n";
 import type { Start } from "../data/start";
+import { getCollection } from "astro:content";
 export interface Props { start: Start; place: Place; lang: Lang }
 const { start, place, lang } = Astro.props;
 const t = ui(lang);
 const d = place.data;
 const [h, line] = start[lang];
+// Another place that has the next meal, shown by the clock. The first card
+// is the one people see with no script, or on a holiday.
+const all = start.next ? await getCollection("resources") : [];
+const next = (start.next ?? []).map((n) => ({ ...n, p: all.find((x) => x.slug === n.place)!.data }));
 const openData = d.open247 ? "247" : d.open ? JSON.stringify(d.open) : undefined;
 ---
-<div class="start" data-open={openData} data-holiday-ok={d.openHolidaysUntil}>
+<div class="start" data-start-default data-open={openData} data-holiday-ok={d.openHolidaysUntil}>
   <div class="start-copy">
     <h2>{h}</h2>
     <p class="start-place">{d.title} <span class="open-badge" hidden></span></p>
@@ -22,3 +27,35 @@ const openData = d.open247 ? "247" : d.open ? JSON.stringify(d.open) : undefined
     {d.address && <a class="btn btn-ghost" href={directionsUrl(d.address)} target="_blank" rel="noopener">{t.directions}<span class="sr-only">{t.opensMaps}</span></a>}
   </div>
 </div>
+{next.map((n) => (
+  <div class="start" data-from={n.from} data-to={n.to} hidden>
+    <div class="start-copy">
+      <h2>{h}</h2>
+      <p class="start-place">{n.p.title} <span class="open-badge is-closed">{n[lang][0]}</span></p>
+      <p>{n[lang][1]}</p>
+      {start.more && Astro.url.pathname !== lp(lang, start.more.to) && <p class="start-more"><a href={lp(lang, start.more.to)}>{start.more[lang]}</a></p>}
+    </div>
+    <div class="start-act">
+      <a class="btn btn-call" href={`tel:${n.p.phoneRaw}`}>{t.call} {n.p.phone}</a>
+      <a class="btn btn-ghost" href={directionsUrl(n.p.address!)} target="_blank" rel="noopener">{t.directions}<span class="sr-only">{t.opensMaps}</span></a>
+    </div>
+  </div>
+))}
+{next.length > 0 && <script is:inline>
+  // Show the place with the next meal, in Flagstaff time. On holidays, and the
+  // evening before one, keep the first card, whose holiday hours we know.
+  (function () {
+    var first = document.querySelector("[data-start-default]"); if (!first || !window.Intl) return;
+    var f = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Phoenix", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    function at(ms) { var o = {}; f.formatToParts(new Date(ms)).forEach(function (p) { o[p.type] = p.value; }); return o; }
+    function holiday(o) {
+      var m = +o.month, d = +o.day, w = new Date(Date.UTC(+o.year, m - 1, d)).getUTCDay();
+      return (m === 12 && (d === 24 || d === 25)) || (m === 1 && d === 1) || (m === 7 && d === 4) || (m === 11 && w === 4 && d > 21 && d < 29);
+    }
+    var ms = Date.now(), o = at(ms), now = o.hour + ":" + o.minute;
+    if (holiday(o) || (now >= "18:30" && holiday(at(ms + 864e5)))) return;
+    document.querySelectorAll(".start[data-from]").forEach(function (c) {
+      if (now >= c.getAttribute("data-from") && now < c.getAttribute("data-to")) { first.hidden = true; c.hidden = false; }
+    });
+  })();
+</script>}

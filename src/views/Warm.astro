@@ -14,8 +14,8 @@ export interface Props { lang: Lang }
 const { lang } = Astro.props;
 const es = lang === "es", t = ui(lang);
 const start: Start = { place: "flagstaff-shelter-services",
-  en: ["Cold right now? Go here.", "The shelter is open all day and all night, for adults 18 and older. You can come in at any hour. If you can, check in by 4:30 pm."],
-  es: ["¿Tiene frío ahora? Vaya aquí.", "El refugio está abierto todo el día y toda la noche, para adultos de 18 años o más. Puede entrar a cualquier hora. Si puede, regístrese antes de las 4:30 pm."] };
+  en: ["Cold right now? Go here.", "The shelter is open all day and all night, for adults 18 and older. Check-in for a bed begins at 4:30 pm, and you can still come in later at night."],
+  es: ["¿Tiene frío ahora? Vaya aquí.", "El refugio está abierto todo el día y toda la noche, para adultos de 18 años o más. El registro para una cama empieza a las 4:30 pm, y puede entrar más tarde en la noche."] };
 const T = es ? {
   title: "Dónde calentarse esta noche en Flagstaff, AZ",
   desc: "Dónde calentarse en Flagstaff, Arizona, esta noche: refugio abierto las 24 horas, camas para hombres, mujeres y niños, bibliotecas de día y señales de hipotermia.",

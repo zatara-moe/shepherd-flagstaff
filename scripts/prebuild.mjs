@@ -44,6 +44,15 @@ else if (nowIdx - monthIndex(+chk[1], +chk[2]) > 6) fail("src/data/tonight.ts: t
 for (const [, sl] of tonight.matchAll(/"((?:flagstaff|sunshine|fffc|senior)-[a-z-]+)"/g))
   if (!places.some((p) => p.slug === sl)) fail(`src/data/tonight.ts: no listing called "${sl}".`);
 
+// ---------- GUARD 1c: search puts 988 first for words about suicide
+// Add any phrase people really type to scripts/search-words.json.
+const sw = fs.readFileSync(path.join(ROOT, "src/data/search-words.ts"), "utf8");
+const { CRISIS } = await import("data:text/javascript," + encodeURIComponent(sw));
+const cases = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/search-words.json"), "utf8"));
+const foldQ = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+for (const q of cases.crisis) if (!new RegExp(CRISIS).test(foldQ(q))) fail(`Search: "${q}" must show 988 first. See src/data/search-words.ts.`);
+for (const q of cases.other) if (new RegExp(CRISIS).test(foldQ(q))) fail(`Search: "${q}" should not show the crisis box.`);
+
 // ---------- GUARD 2: the number people see is the number their phone dials
 const digits = (s) => String(s).replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
 for (const p of places) {
