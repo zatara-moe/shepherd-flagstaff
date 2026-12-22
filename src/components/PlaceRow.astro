@@ -17,7 +17,7 @@ const openData = d.open247 ? "247" : d.open ? JSON.stringify(d.open) : "";
 const href = lp(lang, placeUrl(place));
 const more = lang === "es" ? "Más detalles" : "More details";
 ---
-<li class="prow" id={place.slug} data-open={openData || undefined}>
+<li class="prow" id={place.slug} data-open={openData || undefined} data-holiday-ok={d.openHolidaysUntil}>
   <div class="prow-main">
     <div class="prow-head">
       <h3 class="prow-title"><a href={href}>{d.title}</a></h3>

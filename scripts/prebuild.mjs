@@ -36,6 +36,14 @@ for (const p of places) {
   if (age < 0) fail(`${p.file}: verified ${v} is in the future.`);
 }
 
+// ---------- GUARD 1b: the week of meals is fresh, and every place it names exists
+const tonight = fs.readFileSync(path.join(ROOT, "src/data/tonight.ts"), "utf8");
+const chk = tonight.match(/CHECKED = "(\d{4})-(\d{2})"/);
+if (!chk) fail('src/data/tonight.ts: CHECKED must look like "2026-12".');
+else if (nowIdx - monthIndex(+chk[1], +chk[2]) > 6) fail("src/data/tonight.ts: the meals by day were last checked more than 6 months ago. Re-check hotfood.org/find-food and update CHECKED.");
+for (const [, sl] of tonight.matchAll(/"((?:flagstaff|sunshine|fffc|senior)-[a-z-]+)"/g))
+  if (!places.some((p) => p.slug === sl)) fail(`src/data/tonight.ts: no listing called "${sl}".`);
+
 // ---------- GUARD 2: the number people see is the number their phone dials
 const digits = (s) => String(s).replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
 for (const p of places) {
@@ -73,7 +81,7 @@ for (const p of places) {
 // ---------- GUARD 4: house rules for visitor copy
 const copyFiles = [
   ...files.map((f) => path.join(RES, f)),
-  ...["needs.ts", "safety.ts", "family.ts", "needs.es.ts", "safety.es.ts", "family.es.ts"].map((f) => path.join(ROOT, "src/data", f)),
+  ...["needs.ts", "safety.ts", "family.ts", "needs.es.ts", "safety.es.ts", "family.es.ts", "tonight.ts"].map((f) => path.join(ROOT, "src/data", f)),
   path.join(ROOT, "src/i18n.ts"),
   ...fs.readdirSync(path.join(ROOT, "src/views")).filter((f) => f.endsWith(".astro")).map((f) => path.join(ROOT, "src/views", f)),
   ...fs.readdirSync(path.join(ROOT, "src/pages"), { recursive: true })
@@ -103,7 +111,7 @@ for (const [, until] of safety.matchAll(/until: "(\d{4}-\d{2}-\d{2})"/g)) {
 }
 
 // ---------- GUARD 7: every page has its share picture, in both languages
-for (const name of [...needIds, "home", "emergency", "safety", "quiet", "kids-corner", "free", "hard-hours",
+for (const name of [...needIds, "home", "emergency", "safety", "quiet", "kids-corner", "free", "hard-hours", "free-meals", "warm-tonight",
   ...[...safety.matchAll(/slug: "([a-z-]+)", name:/g)].map((m) => `safety-${m[1]}`)])
   for (const dir of ["og", "og/es"])
     if (!fs.existsSync(path.join(ROOT, "public", dir, `${name}.png`))) fail(`public/${dir}/${name}.png is missing. Run scripts/generate_og_images.py.`);
@@ -175,6 +183,8 @@ out += `
 
 ## Other pages
 - [Prayer and quiet](${SITE}/quiet/): short prayers from Digital Lutheran Church, open to anyone
+- [Free meals in Flagstaff, by day](${SITE}/free-meals/): every free meal and food box stop, Monday to Sunday
+- [Where to get warm tonight](${SITE}/warm-tonight/): 24-hour shelter, beds, warm places by day, hypothermia signs
 - [For the hard hours](${SITE}/hard-hours/): after a death, grief, serious illness, caring for someone
 - [For kids and families](${SITE}/kids-corner/): calm games and read-aloud stories that open on any phone
 - [Around Flagstaff](${SITE}/free/): free things to do, local art, trails, parks and the library
@@ -185,6 +195,8 @@ Every page is also in Spanish at /es/ (same paths). Place names stay in
 English; descriptions, hours and guides are in Spanish.
 - [Ayuda gratis en Flagstaff](${SITE}/es/)
 ${needIds.map((id) => `- [${names[id][2]}](${SITE}/es/${id}/): ${names[id][3]}`).join("\n")}
+- [Comidas gratis, día por día](${SITE}/es/free-meals/)
+- [Dónde calentarse esta noche](${SITE}/es/warm-tonight/)
 - [Números de emergencia](${SITE}/es/emergency/)
 - [Incendios, inundaciones y nieve](${SITE}/es/safety/)
 

@@ -55,7 +55,7 @@ export const UI = {
     fix: "Something wrong? Tell us", fixSubject: "Shepherd Flagstaff correction", share: "Send this to someone", copied: "Link copied", listedUnder: "Listed under", moreHelp: (n: string) => `More places for ${n.toLowerCase()}`,
     footTrust: "Every place checked by hand. The date is on each one.", footFamily: "More free sites from the same maker",
     footFree: "Free help, ready the moment you open it.", footBuilt: "Built in Flagstaff by",
-    footLinks: { emergency: "Emergency numbers", safety: "Fire, flood and snow", all: "Every place", quiet: "Prayer and quiet", hard: "For the hard hours", kids: "For kids and families", free: "Around Flagstaff", about: "About" },
+    footLinks: { meals: "Free meals, by day", warm: "Get warm tonight", emergency: "Emergency numbers", safety: "Fire, flood and snow", all: "Every place", quiet: "Prayer and quiet", hard: "For the hard hours", kids: "For kids and families", free: "Around Flagstaff", about: "About" },
     inEnglish: "",
   },
   es: {
@@ -86,7 +86,7 @@ export const UI = {
     fix: "¿Algo está mal? Avísenos", fixSubject: "Corrección en Shepherd Flagstaff", share: "Enviar a alguien", copied: "Enlace copiado", listedUnder: "Aparece en", moreHelp: (n: string) => `Más ayuda: ${n.toLowerCase()}`,
     footTrust: "Cada lugar revisado a mano. La fecha aparece en cada uno.", footFamily: "Más sitios gratis de la misma mano",
     footFree: "Ayuda gratis, lista en cuanto la abres.", footBuilt: "Hecho en Flagstaff por",
-    footLinks: { emergency: "Números de emergencia", safety: "Incendios, inundaciones y nieve", all: "Todos los lugares", quiet: "Oración y calma", hard: "Para las horas difíciles", kids: "Para niños y familias", free: "Por Flagstaff", about: "Acerca de" },
+    footLinks: { meals: "Comidas gratis, día por día", warm: "Calentarse esta noche", emergency: "Números de emergencia", safety: "Incendios, inundaciones y nieve", all: "Todos los lugares", quiet: "Oración y calma", hard: "Para las horas difíciles", kids: "Para niños y familias", free: "Por Flagstaff", about: "Acerca de" },
     inEnglish: " (en inglés)",
   },
 } as const;

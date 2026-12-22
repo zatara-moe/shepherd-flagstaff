@@ -14,5 +14,6 @@ address: "1903 N. 2nd St, Flagstaff"
 website: "https://hotfood.org"
 order: 1
 es: {"summary": "Cena caliente todos los días, sin papeleo", "description": "Una cena caliente gratis todos los días en la cocina de la calle 2nd Street. Almuerzo para llevar en la ventanilla todos los días. No se piden papeles para las comidas. Las cajas de comida están en el Food Bank en Huntington.", "tag": "Sin cita", "hours": "Cena caliente de 4 a 5:30 pm todos los días. Almuerzo para llevar de 10 am a 2 pm todos los días."}
-verified: "2026-11"
+verified: "2026-12"
+openHolidaysUntil: "2027-01-01"
 ---

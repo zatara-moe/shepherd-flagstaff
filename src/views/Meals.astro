@@ -1,0 +1,101 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import ArtHead from "../components/ArtHead.astro";
+import StartHere from "../components/StartHere.astro";
+import PlaceRow from "../components/PlaceRow.astro";
+import DayRows from "../components/DayRows.astro";
+import FaqList from "../components/FaqList.astro";
+import CallBox from "../components/CallBox.astro";
+import { START } from "../data/start";
+import { CHECKED, DAYS, EVERY_DAY, HOLIDAY } from "../data/tonight";
+import { breadcrumb, faqSchema, placeSchema, verifiedDate, SITE } from "../lib/site";
+import { ui, lp, monthLabel, type Lang } from "../i18n";
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === "es", t = ui(lang);
+const T = es ? {
+  title: "Comidas gratis en Flagstaff, AZ, día por día",
+  desc: "Comidas calientes y cajas de comida gratis en Flagstaff, Arizona, de lunes a domingo. Horarios, direcciones y un número para llamar. Cena gratis todos los días.",
+  h1: "Comidas gratis en Flagstaff, día por día",
+  intro: "Hay cena caliente gratis todos los días. Casi todos los días también hay lugares con comida para llevar a casa.",
+  every: "Todos los días", everyS: "De lunes a domingo", jump: "Ir a", week: "Y además, cada día", weekS: "Almuerzo para mayores y cajas de comida",
+  none: "Las comidas de todos los días. El domingo no hay cajas de comida.", today: "Hoy", where: "Dónde se sirven las comidas",
+  change: "Las cajas de comida pueden cambiar por el clima. Mande la palabra UPDATES por texto al", more: "Más ayuda con comida",
+  l: [["/food/", "Toda la ayuda con comida", "Despensas, SNAP, WIC, escuelas y mayores"], ["/warm-tonight/", "Dónde calentarse esta noche", "Refugio, bibliotecas y qué hacer con el frío"], ["/transport/", "Cómo llegar", "Autobuses y viajes en Flagstaff"]],
+} : {
+  title: "Free meals in Flagstaff, AZ by day: times and places",
+  desc: "Free hot meals and food boxes in Flagstaff, Arizona for every day, Monday to Sunday. Times, addresses and a number to call. Free dinner every single day.",
+  h1: "Free meals in Flagstaff, by day",
+  intro: "There is a free hot dinner every day. Most days also have places giving out food to take home.",
+  every: "Every day", everyS: "Monday through Sunday", jump: "Jump to", week: "Also on each day", weekS: "Senior lunch and food boxes",
+  none: "The everyday meals above. No food boxes on Sunday.", today: "Today", where: "Where the meals are",
+  change: "Weather can change the food box stops. For updates, text the word UPDATES to", more: "More help with food",
+  l: [["/food/", "All food help", "Food boxes, SNAP, WIC, schools and seniors"], ["/warm-tonight/", "Where to get warm tonight", "Shelter, libraries, and what to do in the cold"], ["/transport/", "Getting there", "Buses and rides in Flagstaff"]],
+};
+const faqs = es ? [
+  { q: "¿Dónde puedo comer gratis hoy en Flagstaff?", a: "En Flagstaff Family Food Center, 1903 N. 2nd St, todos los días: almuerzo para llevar de 10 am a 2 pm y cena caliente de 4 a 5:30 pm. No piden papeles. Sunshine Rescue Mission, en 124 S. San Francisco St, sirve la cena a las 6 pm y todos son bienvenidos." },
+  { q: "¿Hay comida gratis los domingos en Flagstaff?", a: "Sí. La cocina de Flagstaff Family Food Center abre los siete días: almuerzo para llevar de 10 am a 2 pm y cena de 4 a 5:30 pm." },
+  { q: "¿Tengo que mostrar identificación o ir a la iglesia para comer?", a: "Para comer en Flagstaff Family Food Center no piden papeles. Sunshine Rescue Mission es una misión cristiana y da de comer a todos." },
+  { q: "¿Dónde consigo una caja de comida gratis en Flagstaff?", a: "En el Food Bank, 3805 E. Huntington Dr, de martes a sábado de 9 am a 1 pm, solo en carro. También hay paradas en escuelas, en Coconino Community College y en estaciones de bomberos. Llame al (928) 526-2211." },
+] : [
+  { q: "Where can I eat for free today in Flagstaff?", a: "Flagstaff Family Food Center, 1903 N. 2nd St, every day: sack lunches from 10 am to 2 pm and a hot dinner from 4 to 5:30 pm. No paperwork. Sunshine Rescue Mission at 124 S. San Francisco St serves dinner at 6 pm, and everyone is welcome." },
+  { q: "Is there a free meal in Flagstaff on Sunday?", a: "Yes. The Flagstaff Family Food Center kitchen is open all seven days: sack lunch from 10 am to 2 pm, and hot dinner from 4 to 5:30 pm." },
+  { q: "Do I need ID, or to attend a service, to eat?", a: "Flagstaff Family Food Center asks for no paperwork for meals. Sunshine Rescue Mission is a Christian mission and feeds anyone who is hungry." },
+  { q: "Where can I get a free food box in Flagstaff?", a: "The Food Bank at 3805 E. Huntington Dr, Tuesday to Saturday, 9 am to 1 pm, drive-through only. There are also weekly stops at schools, Coconino Community College and fire stations. Call (928) 526-2211." },
+];
+const all = await getCollection("resources");
+const by = (s: string) => all.find((p) => p.slug === s)!;
+const served = [by("flagstaff-family-food-center"), by("sunshine-rescue-mission")];
+const todayIso = new Date().toISOString().slice(0, 10);
+const path = lp(lang, "/free-meals/");
+const schema = [breadcrumb([{ name: T.h1, path }], lang),
+  { "@type": "ItemList", name: T.title, url: SITE + path, itemListElement: served.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: placeSchema(p, lang) })) },
+  faqSchema(faqs), { "@type": "WebPage", url: SITE + path, name: T.title, inLanguage: es ? "es-US" : "en-US", dateModified: verifiedDate(CHECKED) }];
+---
+<Layout title={T.title} description={T.desc} schema={schema} og={`/og/${es ? "es/" : ""}free-meals.png`}>
+  <ArtHead art="food" h1={T.h1} lang={lang} />
+  <div class="w" style="padding-top:18px">
+    <StartHere start={START.food} place={served[0]} lang={lang} />
+    <p class="sec-intro">{T.intro} {t.lastChecked} {monthLabel(lang, CHECKED)}.</p>
+    {HOLIDAY.filter((h) => h.until >= todayIso).map((h) => <div class="quick" data-until={h.until}><p class="quick-p">{h.meals[lang]}</p></div>)}
+  </div>
+  <section style="padding-top:8px">
+    <div class="w">
+      <div class="shelf" id="every-day">
+        <div class="shelf-h"><h2>{T.every}</h2><p>{T.everyS}</p></div>
+        <div class="daycard"><DayRows rows={EVERY_DAY} lang={lang} /></div>
+      </div>
+      <div class="shelf" id="week">
+        <div class="shelf-h"><h2>{T.week}</h2><p>{T.weekS}</p></div>
+        <div class="daygrid" data-week>
+          {DAYS.map((d) => (
+            <div class="daycard" id={d.id} data-day={d.id}>
+              <h3>{d.name[lang]} <span class="tag daycard-today" hidden>{T.today}</span></h3>
+              {d.rows.length ? <DayRows rows={d.rows} lang={lang} /> : <p class="daycard-none">{T.none}</p>}
+            </div>
+          ))}
+        </div>
+        <p class="sec-intro" style="margin-top:14px">{T.change} <a class="tel" href="sms:9288904348">928-890-4348</a>.</p>
+      </div>
+      <div class="shelf">
+        <div class="shelf-h"><h2>{T.where}</h2></div>
+        <ul class="rows">{served.map((p) => <PlaceRow place={p} lang={lang} need="food" />)}</ul>
+      </div>
+      <h2 style="margin-top:28px">{T.more}</h2>
+      <div class="tiles" style="margin-top:10px">{T.l.map(([to, name, sub]) => <a href={lp(lang, to)} class="tile"><span class="tile-name">{name}</span><span class="tile-sub">{sub}</span></a>)}</div>
+      <CallBox lang={lang} text={t.callboxStuck} />
+    </div>
+  </section>
+  <script is:inline>
+    // Start the week at today, in Flagstaff time, and mark it.
+    (function () {
+      var week = document.querySelector("[data-week]"); if (!week || !window.Intl) return;
+      var day = new Intl.DateTimeFormat("en-US", { timeZone: "America/Phoenix", weekday: "long" }).format(new Date()).toLowerCase();
+      var now = week.querySelector('[data-day="' + day + '"]'); if (!now) return;
+      while (week.firstElementChild !== now) week.appendChild(week.firstElementChild);
+      now.classList.add("is-today"); now.querySelector(".daycard-today").hidden = false;
+    })();
+  </script>
+  <section><div class="w"><FaqList faqs={faqs} lang={lang} /></div></section>
+</Layout>

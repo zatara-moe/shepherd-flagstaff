@@ -1,6 +1,6 @@
 ---
 import { directionsUrl, type Place } from "../lib/site";
-import { ui, type Lang } from "../i18n";
+import { ui, lp, type Lang } from "../i18n";
 import type { Start } from "../data/start";
 export interface Props { start: Start; place: Place; lang: Lang }
 const { start, place, lang } = Astro.props;
@@ -9,11 +9,12 @@ const d = place.data;
 const [h, line] = start[lang];
 const openData = d.open247 ? "247" : d.open ? JSON.stringify(d.open) : undefined;
 ---
-<div class="start" data-open={openData}>
+<div class="start" data-open={openData} data-holiday-ok={d.openHolidaysUntil}>
   <div class="start-copy">
     <h2>{h}</h2>
     <p class="start-place">{d.title} <span class="open-badge" hidden></span></p>
     <p>{line}</p>
+    {start.more && Astro.url.pathname !== lp(lang, start.more.to) && <p class="start-more"><a href={lp(lang, start.more.to)}>{start.more[lang]}</a></p>}
   </div>
   <div class="start-act">
     <a class="btn btn-call" href={`tel:${d.phoneRaw}`}>{t.call} {d.phone}</a>

@@ -38,6 +38,8 @@ const resources = defineCollection({
     sms: z.string().optional(),
     hours: z.string().optional(),
     open: z.array(hoursRow).optional(),
+    // The last date the place has told us it keeps its hours on holidays too.
+    openHolidaysUntil: z.string().optional(),
     open247: z.boolean().default(false),
     address: z.string().optional(),
     website: z.string().url().optional(),

@@ -35,6 +35,8 @@ const switchTo = /^\/(es\/)?(offline\/?|404(\.html)?\/?)$/.test(Astro.url.pathna
         <nav class="menu-panel" aria-label={t.menu}>
           <div class="menu-top">
             <a href={lp(lang, "/emergency/")} class="menu-urgent">{t.menuEmergency}</a>
+            <a href={lp(lang, "/free-meals/")}>{t.footLinks.meals}</a>
+            <a href={lp(lang, "/warm-tonight/")}>{t.footLinks.warm}</a>
             <a href={lp(lang, "/safety/")}>{t.menuSafety}</a>
             <a href={lp(lang, "/hard-hours/")}>{t.menuHard}</a>
             <a href={lp(lang, "/quiet/")}>{t.menuQuiet}</a>

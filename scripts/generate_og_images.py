@@ -48,7 +48,7 @@ def card(path, title, sub, color, lang):
     d.text((W-72-tw,H-64),tag,font=font("dm-sans-latin-400-normal.ttf",30),fill=fg)
     im.save(path, optimize=True)
 # page: (picture in public/img/art/, left edge of the picture on the card, focus down the picture 0 to 1)
-ART={"home":("open-door-cabin-flagstaff",560,.5),"food":("free-food-flagstaff",640,.5),"shelter":("place-to-sleep-flagstaff",600,.5),
+ART={"free-meals":("free-food-flagstaff",640,.5),"warm-tonight":("place-to-sleep-flagstaff",600,.5),"home":("open-door-cabin-flagstaff",560,.5),"food":("free-food-flagstaff",640,.5),"shelter":("place-to-sleep-flagstaff",600,.5),
 "money":("help-with-bills-flagstaff",620,.8),"health":("free-clinic-flagstaff",620,.75),"talk":("someone-to-talk-to-flagstaff",620,.75),
 "safety":("fire-flood-snow-flagstaff",560,.6),"safety-fire":("wildfire-flagstaff",698,.15),"safety-flood":("flood-sandbags-flagstaff",700,.2),"safety-winter":("snow-road-flagstaff",698,.3),
 "quiet":("hard-hours-lantern",600,.6),"hard-hours":("hard-hours-lantern",600,.6),"kids-corner":("kids-blanket-fort",600,.6),"free":("downtown-flagstaff-street",620,.5)}
@@ -112,6 +112,8 @@ EN={
 "quiet":("Prayer and quiet","Short prayers for a hard moment, any hour","rose"),
 "kids-corner":("For kids and families","Calm games and stories, on any phone","purple"),
 "free":("Around Flagstaff","Free things to do, local art, trails","green"),
+"free-meals":("Free meals, by day","A hot dinner every day in Flagstaff","green"),
+"warm-tonight":("Where to get warm tonight","A shelter open 24 hours, beds, warm places","sky"),
 "hard-hours":("For the hard hours","Grief, illness, caring for someone","rose"),
 }
 ES={
@@ -141,6 +143,8 @@ ES={
 "quiet":("Oración y calma","Oraciones cortas para un momento difícil","rose"),
 "kids-corner":("Para niños y familias","Juegos y cuentos, en cualquier teléfono","purple"),
 "free":("Por Flagstaff","Cosas gratis para hacer, arte, senderos","green"),
+"free-meals":("Comidas gratis, día por día","Cena caliente todos los días en Flagstaff","green"),
+"warm-tonight":("Dónde calentarse esta noche","Refugio abierto las 24 horas, camas y calor","sky"),
 "hard-hours":("Para las horas difíciles","Duelo, enfermedad, cuidar a alguien","rose"),
 }
 out="public/og"; only=set(sys.argv[1:])

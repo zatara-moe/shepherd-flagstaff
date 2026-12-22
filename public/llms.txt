@@ -1,7 +1,7 @@
 # Shepherd Flagstaff
 
 > Free help in Flagstaff, Arizona and Coconino County, built for a phone.
-> 83 places for food, shelter, bills, health, legal aid, crisis
+> 84 places for food, shelter, bills, health, legal aid, crisis
 > lines, veterans, families, Native American families, disability and more,
 > each checked by hand with the month it was last checked. Plus guides for
 > flood, wildfire, snow and outages. Free for everyone.
@@ -39,6 +39,8 @@ Emergency: 911. Crisis: call or text 988. Coconino County crisis line:
 
 ## Other pages
 - [Prayer and quiet](https://shepherdflagstaff.com/quiet/): short prayers from Digital Lutheran Church, open to anyone
+- [Free meals in Flagstaff, by day](https://shepherdflagstaff.com/free-meals/): every free meal and food box stop, Monday to Sunday
+- [Where to get warm tonight](https://shepherdflagstaff.com/warm-tonight/): 24-hour shelter, beds, warm places by day, hypothermia signs
 - [For the hard hours](https://shepherdflagstaff.com/hard-hours/): after a death, grief, serious illness, caring for someone
 - [For kids and families](https://shepherdflagstaff.com/kids-corner/): calm games and read-aloud stories that open on any phone
 - [Around Flagstaff](https://shepherdflagstaff.com/free/): free things to do, local art, trails, parks and the library
@@ -64,15 +66,17 @@ English; descriptions, hours and guides are in Spanish.
 - [Transporte](https://shepherdflagstaff.com/es/transport/): Autobús, viajes a citas médicas
 - [Teléfono, wifi y computadoras](https://shepherdflagstaff.com/es/phone/): Wifi gratis, computadoras, descuento en teléfono
 - [Mascotas](https://shepherdflagstaff.com/es/pets/): Comida para mascotas y veterinario barato
+- [Comidas gratis, día por día](https://shepherdflagstaff.com/es/free-meals/)
+- [Dónde calentarse esta noche](https://shepherdflagstaff.com/es/warm-tonight/)
 - [Números de emergencia](https://shepherdflagstaff.com/es/emergency/)
 - [Incendios, inundaciones y nieve](https://shepherdflagstaff.com/es/safety/)
 
 ## Places
 
 ### Food
-- [Flagstaff Family Food Center](https://shepherdflagstaff.com/place/flagstaff-family-food-center/): Hot dinner every day, no paperwork. Phone (928) 526-2211. 1903 N. 2nd St, Flagstaff. Hot dinner 4-5:30 pm daily. Sack lunch 10 am-2 pm daily. Checked November 2026
-- [Flagstaff Family Food Center Food Bank](https://shepherdflagstaff.com/place/flagstaff-family-food-bank/): Emergency food boxes. Phone (928) 526-2211. 3805 E. Huntington Dr, Flagstaff. Food boxes Tue-Sat 9 am-1 pm. Checked November 2026
-- [Flagstaff Family Food Center Mobile Pantry](https://shepherdflagstaff.com/place/fffc-mobile-pantry/): Food brought to your neighborhood. Phone (928) 526-2211. Checked November 2026
+- [Flagstaff Family Food Center](https://shepherdflagstaff.com/place/flagstaff-family-food-center/): Hot dinner every day, no paperwork. Phone (928) 526-2211. 1903 N. 2nd St, Flagstaff. Hot dinner 4-5:30 pm daily. Sack lunch 10 am-2 pm daily. Checked December 2026
+- [Flagstaff Family Food Center Food Bank](https://shepherdflagstaff.com/place/flagstaff-family-food-bank/): Emergency food boxes. Phone (928) 526-2211. 3805 E. Huntington Dr, Flagstaff. Food boxes Tue-Sat 9 am-1 pm. Checked December 2026
+- [Flagstaff Family Food Center Mobile Pantry](https://shepherdflagstaff.com/place/fffc-mobile-pantry/): Food brought to your neighborhood. Phone (928) 526-2211. Tue 10 am-noon and 2-4 pm, Wed 10 am-noon (Leupp), Fri 9-11 am and 1:30-3:30 pm, Sat 9-11 am. Places are on the Free meals by day page. Checked December 2026
 - [Salvation Army Flagstaff](https://shepherdflagstaff.com/place/salvation-army-flagstaff/): Food box and utility bill help. Phone (928) 774-1403. 507 N. Humphreys St, Flagstaff. Mon-Thu 9 am-4 pm. Call first. Checked November 2026
 - [WIC, Coconino County](https://shepherdflagstaff.com/place/wic-coconino-county/): For pregnant moms and kids under 5. Phone (928) 679-7250. 2625 N. King St, Flagstaff. Mon-Fri 8 am-5 pm. Checked November 2026
 - [SNAP food assistance](https://shepherdflagstaff.com/place/snap-food-assistance/): Grocery money on a card. Phone (855) 432-7587. Phone Mon-Fri 7 am-6 pm. Online any time. Checked November 2026
@@ -177,7 +181,8 @@ English; descriptions, hours and guides are in Spanish.
 - [AZ511 road conditions](https://shepherdflagstaff.com/place/az511/): Road closures and weather, free. Phone 511. Checked November 2026
 
 ### Phone, wifi and computers
-- [Flagstaff Public Library](https://shepherdflagstaff.com/place/coconino-county-public-library/): Free computers, wifi and a warm place. Phone (928) 213-2330. 300 W. Aspen Ave, Flagstaff. Mon-Thu 9 am-8 pm, Fri 9 am-6 pm, Sat 9 am-5 pm, Sun 9 am-1 pm. Checked November 2026
+- [Flagstaff Public Library](https://shepherdflagstaff.com/place/coconino-county-public-library/): Free computers, wifi and a warm place. Phone (928) 213-2330. 300 W. Aspen Ave, Flagstaff. Mon-Thu 9 am-8 pm, Fri 9 am-6 pm, Sat 9 am-5 pm, Sun 9 am-1 pm. Checked December 2026
+- [East Flagstaff Community Library](https://shepherdflagstaff.com/place/east-flagstaff-library/): The library on 4th Street, open 7 days. Phone (928) 213-2348. 3000 N. 4th St, Suite 5, Flagstaff. Mon-Thu 9 am-8 pm, Fri 9 am-6 pm, Sat 9 am-1 pm, Sun 9 am-5 pm. Checked December 2026
 - [Lifeline phone and internet discount](https://shepherdflagstaff.com/place/lifeline/): Monthly discount on phone or internet. Phone (800) 234-9473. Checked November 2026
 
 ### Pets

@@ -54,12 +54,16 @@ const SYN_ES: Record<string, string> = {
 const syn = lang === "es" ? { ...SYN, ...Object.fromEntries(Object.entries(SYN_ES).map(([k, v]) => [k, `${v} ${SYN[k]}`])) } : SYN;
 const guides = lang === "es" ? GUIDES_ES : GUIDES;
 const P = lang === "es"
-  ? [["Números de emergencia", "911, 988, líneas de crisis", "/emergency/", "emergencia crisis linea 911 988 ayuda ahora"],
+  ? [["Comidas gratis, día por día", "Cena caliente todos los días", "/free-meals/", "comida hoy cena desayuno almuerzo lunes martes miercoles jueves viernes sabado domingo navidad comedor"],
+     ["Dónde calentarse esta noche", "Refugio, camas y lugares calientes", "/warm-tonight/", "frio calor calentarse nieve hipotermia helada invierno noche"],
+     ["Números de emergencia", "911, 988, líneas de crisis", "/emergency/", "emergencia crisis linea 911 988 ayuda ahora"],
      ["Oración y calma", "Oraciones cortas", "/quiet/", "orar oracion dios iglesia pastor calma"],
      ["Para las horas difíciles", "Duelo, enfermedad, cuidar a alguien", "/hard-hours/", "duelo muerte murio fallecio funeral hospicio luto cuidador enfermedad grave"],
      ["Para niños y familias", "Juegos y cuentos en el teléfono", "/kids-corner/", "cuentos historias juegos ninos jugar aburrido esperar"],
      ["Por Flagstaff", "Cosas gratis para hacer", "/free/", "arte galeria cosas hacer gratis eventos diversion senderos parques museo"]]
-  : [["Emergency numbers", "911, 988, crisis lines", "/emergency/", "emergency crisis hotline 911 988 help now"],
+  : [["Free meals, by day", "A hot dinner every day", "/free-meals/", "meal meals dinner lunch breakfast soup kitchen today monday tuesday wednesday thursday friday saturday sunday christmas"],
+     ["Where to get warm tonight", "Shelter, beds and warm places", "/warm-tonight/", "warm warming center cold freezing snow hypothermia winter night heat"],
+     ["Emergency numbers", "911, 988, crisis lines", "/emergency/", "emergency crisis hotline 911 988 help now"],
      ["Prayer and quiet", "Short prayers, a pastor to talk to", "/quiet/", "pray prayer god church pastor quiet calm"],
      ["For the hard hours", "Grief, illness, caring for someone", "/hard-hours/", "grief death died dying funeral burial hospice loss mourning widow caregiver caregiving illness cancer"],
      ["For kids and families", "Games and stories, right on your phone", "/kids-corner/", "stories story games kids play bored waiting fun"],

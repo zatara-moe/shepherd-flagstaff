@@ -134,6 +134,8 @@ const T = es ? {
       </ul>
       <div class="also">
         <span class="also-h">{es ? "También:" : "Also:"}</span>
+        <a class="chip" href={lp(lang, "/free-meals/")}><Icon name="food" size={20} />{es ? "Comidas gratis, día por día" : "Free meals, by day"}</a>
+        <a class="chip" href={lp(lang, "/warm-tonight/")}><Icon name="shelter" size={20} />{es ? "Calentarse esta noche" : "Get warm tonight"}</a>
         <a class="chip" href={lp(lang, "/emergency/")}><Icon name="emergency" size={20} />{T.t1[0]}</a>
         <a class="chip" href={lp(lang, "/safety/")}><Icon name="safety" size={20} />{T.t2[0]}</a>
         <a class="chip" href={lp(lang, "/quiet/")}><Icon name="quiet" size={20} />{T.t3[0]}</a>

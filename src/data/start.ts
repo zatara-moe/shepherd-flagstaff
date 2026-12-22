@@ -2,15 +2,15 @@
 // top. Everything else on the page comes after it. The number, address and
 // hours badge come from the listing itself, so there is nothing to keep in
 // sync except the sentence.
-export interface Start { place: string; en: [string, string]; es: [string, string]; text?: string }
+export interface Start { place: string; en: [string, string]; es: [string, string]; text?: string; more?: { to: string; en: string; es: string } }
 export const START: Record<string, Start> = {
-  food: { place: "flagstaff-family-food-center",
+  food: { place: "flagstaff-family-food-center", more: { to: "/free-meals/", en: "See every free meal, by day", es: "Vea todas las comidas gratis, día por día" },
     en: ["Hungry right now?", "A hot dinner every day from 4 to 5:30 pm, and sack lunches from 10 am to 2 pm. Free, with no paperwork."],
     es: ["¿Tiene hambre ahora?", "Cena caliente todos los días de 4 a 5:30 pm, y almuerzo para llevar de 10 am a 2 pm. Gratis y sin papeles."] },
-  shelter: { place: "flagstaff-shelter-services",
+  shelter: { place: "flagstaff-shelter-services", more: { to: "/warm-tonight/", en: "More ways to get warm tonight", es: "Más formas de calentarse esta noche" },
     en: ["Need a bed tonight?", "Open 24 hours for adults 18 and older. Check-in begins at 4:30 pm. Call ahead if you can."],
     es: ["¿Necesita una cama esta noche?", "Abierto las 24 horas para adultos de 18 años o más. El registro empieza a las 4:30 pm. Llame antes si puede."] },
-  outside: { place: "flagstaff-shelter-services",
+  outside: { place: "flagstaff-shelter-services", more: { to: "/warm-tonight/", en: "More ways to get warm tonight", es: "Más formas de calentarse esta noche" },
     en: ["Need to get warm?", "The door is open at any hour, day or night, for adults 18 and older."],
     es: ["¿Necesita calentarse?", "La puerta está abierta a cualquier hora, de día o de noche, para adultos de 18 años o más."] },
   talk: { place: "988-suicide-and-crisis-lifeline", text: "988",

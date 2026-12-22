@@ -17,6 +17,7 @@ Version 4.1 (December 2026). Built with Astro.
 | `src/data/safety.ts` | Flood, fire, snow and outage guides, and emergency notices. |
 | `src/data/family.ts` | Links to our other free sites, their icons, and the lists on the hard hours, kids and Around Flagstaff pages. |
 | `src/data/start.ts` | The "start here" box at the top of the six most urgent need pages: one place, one sentence. |
+| `src/data/tonight.ts` | The week of free meals and food box stops, and dated holiday notes, for the Free meals and Get warm pages. Re-check and update `CHECKED` at least every 6 months. |
 | `src/data/art.ts` | The open-door pictures: which page gets which, the crop, and the description in both languages. |
 | `src/pages/` | Home, need pages, a page per place, safety, emergency, prayer, kids' games, free things to do, about. |
 | `scripts/prebuild.mjs` | The guards, and the llms.txt writer. Runs before every build. |

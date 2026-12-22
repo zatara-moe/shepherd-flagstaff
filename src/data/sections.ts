@@ -22,7 +22,7 @@ export const SECTIONS: Record<string, Section[]> = {
     { id: "keep", en: "Keeping your home", es: "Mantener su casa", places: ["coconino-county-community-services", "dna-peoples-legal-services", "az-tenant-rights"] },
   ],
   outside: [
-    { id: "warm", en: "A warm place and a meal", es: "Un lugar cálido y una comida", places: ["flagstaff-shelter-services", "flagstaff-family-food-center", "sunshine-rescue-mission", "coconino-county-public-library"] },
+    { id: "warm", en: "A warm place and a meal", es: "Un lugar cálido y una comida", places: ["flagstaff-shelter-services", "flagstaff-family-food-center", "sunshine-rescue-mission", "coconino-county-public-library", "east-flagstaff-library"] },
     { id: "help", en: "Someone to help you", es: "Alguien que le ayude", places: ["catholic-charities-path-outreach", "front-door-of-coconino", "211-arizona", "va-homeless-veterans-line"] },
     { id: "safe", en: "Staying safe and knowing your rights", es: "Seguridad y sus derechos", places: ["free-naloxone-machine"], online: ["fc-police-stop", "fc-searched", "dlc-before-sleep"] },
     { id: "road", en: "On the road", es: "De viaje", places: ["greyhound-flagstaff", "amtrak-flagstaff", "az511"] },
@@ -57,7 +57,7 @@ export const SECTIONS: Record<string, Section[]> = {
   ],
   kids: [
     { id: "baby", en: "Pregnancy and babies", es: "Embarazo y bebés", places: ["healthy-families-flagstaff", "wic-coconino-county", "azeip"], online: ["mama-flagstaff"] },
-    { id: "school", en: "School", es: "Escuela", places: ["fusd-family-resource-center", "fusd-school-meals", "coconino-county-public-library"] },
+    { id: "school", en: "School", es: "Escuela", places: ["fusd-family-resource-center", "fusd-school-meals", "coconino-county-public-library", "east-flagstaff-library"] },
     { id: "support", en: "Health and extra support", es: "Salud y apoyo adicional", places: ["coconino-public-health-clinic", "encircle-families", "arizona-dcs-kinship"] },
     { id: "fun", en: "Free fun", es: "Diversión gratis", places: [], online: ["moe-games", "fp-stories", "lw-family"] },
   ],

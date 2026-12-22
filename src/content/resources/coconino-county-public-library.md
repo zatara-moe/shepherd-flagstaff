@@ -14,5 +14,5 @@ address: "300 W. Aspen Ave, Flagstaff"
 website: "https://flagstaffpubliclibrary.org"
 order: 1
 es: {"summary": "Computadoras, wifi gratis y un lugar calientito", "description": "Computadoras gratis, wifi, programas para niños y ayuda con la tarea, y un lugar público y calientito para sentarse. Uno de los últimos lugares de verdad gratis en la ciudad.", "tag": "Siempre gratis", "hours": "Lun a jue de 9 am a 8 pm, vie de 9 am a 6 pm, sáb de 9 am a 5 pm, dom de 9 am a 1 pm."}
-verified: "2026-11"
+verified: "2026-12"
 ---

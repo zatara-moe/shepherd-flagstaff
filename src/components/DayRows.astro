@@ -1,0 +1,21 @@
+---
+// A short timetable: the time on the left, what and where on the right.
+import { directionsUrl, placeUrl } from "../lib/site";
+import { ui, lp, type Lang } from "../i18n";
+import type { Row } from "../data/tonight";
+export interface Props { rows: Row[]; lang: Lang }
+const { rows, lang } = Astro.props;
+const street = (at: string) => /^\d/.test(at); // a town name alone gets no map link
+const t = ui(lang);
+---
+<ul class="dayrows">
+  {rows.map((r) => (
+    <li>
+      <span class="dayrows-t">{r.time[lang]}</span>
+      <span>
+        {r.slug ? <a href={lp(lang, placeUrl({ slug: r.slug } as never))}>{r.what[lang]}</a> : r.what[lang]}
+        {r.at && <span class="dayrows-at">{street(r.at) ? <a href={directionsUrl(r.at)} target="_blank" rel="noopener">{r.at}<span class="sr-only">{t.opensMaps}</span></a> : r.at}</span>}
+      </span>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,108 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import ArtHead from "../components/ArtHead.astro";
+import StartHere from "../components/StartHere.astro";
+import PlaceRow from "../components/PlaceRow.astro";
+import FaqList from "../components/FaqList.astro";
+import CallBox from "../components/CallBox.astro";
+import { CHECKED, HOLIDAY } from "../data/tonight";
+import type { Start } from "../data/start";
+import { breadcrumb, faqSchema, placeSchema, verifiedDate, linkPhones, SITE } from "../lib/site";
+import { ui, lp, monthLabel, type Lang } from "../i18n";
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === "es", t = ui(lang);
+const start: Start = { place: "flagstaff-shelter-services",
+  en: ["Cold right now? Go here.", "The shelter is open all day and all night, for adults 18 and older. You can come in at any hour. If you can, check in by 4:30 pm."],
+  es: ["¿Tiene frío ahora? Vaya aquí.", "El refugio está abierto todo el día y toda la noche, para adultos de 18 años o más. Puede entrar a cualquier hora. Si puede, regístrese antes de las 4:30 pm."] };
+const T = es ? {
+  title: "Dónde calentarse esta noche en Flagstaff, AZ",
+  desc: "Dónde calentarse en Flagstaff, Arizona, esta noche: refugio abierto las 24 horas, camas para hombres, mujeres y niños, bibliotecas de día y señales de hipotermia.",
+  h1: "Dónde calentarse esta noche",
+  intro: "En Flagstaff hace mucho frío de noche. Hay una puerta abierta a cualquier hora.",
+  danger: "Llame al 911 si alguien", signs: "no deja de temblar, está confundido, habla enredado o tiene mucho sueño. En un bebé: piel fría y roja, o muy poca energía. Mientras llega la ayuda, quítele la ropa mojada y cúbralo con cobijas secas.", call: "Llamar al 911",
+  beds: "Una cama esta noche", bedsS: "Para hombres, para mujeres con niños, y si no está seguro en casa",
+  day: "Lugares calientes de día", dayS: "Las dos bibliotecas son gratis y abren los siete días. También puede cenar adentro en el Food Center, de 4 a 5:30 pm.",
+  out: "Si va a pasar la noche afuera", steps: [
+    "Cámbiese la ropa mojada. Use varias capas sueltas, y cúbrase la cabeza, las manos y los pies.",
+    "Ponga algo entre usted y el suelo, como cartón o una colchoneta, y protéjase del viento.",
+    "No use estufas, asadores ni fuego dentro de una carpa o un carro. El monóxido de carbono no huele y mata.",
+    "Si prende el carro para calentarse, quite primero la nieve del tubo de escape y abra un poco una ventana. No se duerma con el motor prendido.",
+    "Coma, y tome algo caliente. El alcohol hace que el cuerpo pierda calor más rápido.",
+    "Dígale a alguien dónde va a estar. Puede entrar al refugio aunque ya sea de madrugada: (928) 225-2533.",
+    "¿Necesita una carpa o una bolsa de dormir? Llame a PATH entre semana, de 8 am a 4 pm: (928) 774-9125 ext. 53024.",
+  ],
+  more: "Más ayuda para el frío",
+  l: [["/free-meals/", "Comidas gratis, día por día", "Cena caliente todos los días"], ["/money/#bills", "Ayuda con la calefacción", "Si no puede pagar la luz o el gas"], ["/safety/winter/", "Nieve y frío", "Carreteras, estacionamiento y nieve"], ["/transport/", "Cómo llegar", "Autobuses y viajes en Flagstaff"]],
+} : {
+  title: "Where to get warm tonight in Flagstaff, AZ",
+  desc: "Where to get warm in Flagstaff, Arizona tonight: a shelter open 24 hours, beds for men, women and children, warm places by day, and the signs of hypothermia.",
+  h1: "Where to get warm tonight",
+  intro: "Flagstaff nights get very cold. One door is open at every hour.",
+  danger: "Call 911 if someone", signs: "can't stop shaking, is confused, slurs their words or is very sleepy. In a baby: cold red skin, or very little energy. While you wait, take off wet clothes and wrap them in dry blankets.", call: "Call 911",
+  beds: "A bed tonight", bedsS: "For men, for women with children, and if you're not safe at home",
+  day: "Warm places in the daytime", dayS: "Both libraries are free to sit in and open seven days a week. You can also eat dinner indoors at the Food Center, 4 to 5:30 pm.",
+  out: "If you'll be outside tonight", steps: [
+    "Change out of anything wet. Wear loose layers, and cover your head, hands and feet.",
+    "Put something between you and the ground, like cardboard or a pad, and get out of the wind.",
+    "Never use a stove, grill or fire inside a tent or car. Carbon monoxide has no smell, and it kills.",
+    "If you run the car for heat, clear snow from the tailpipe first and open a window a little. Don't fall asleep with the engine on.",
+    "Eat something, and drink something warm. Alcohol makes your body lose heat faster.",
+    "Tell someone where you'll be. You can still come in to the shelter in the middle of the night: (928) 225-2533.",
+    "Need a tent or sleeping bag? Call PATH on weekdays, 8 am to 4 pm: (928) 774-9125 ext. 53024.",
+  ],
+  more: "More help with the cold",
+  l: [["/free-meals/", "Free meals, by day", "A hot dinner every day"], ["/money/#bills", "Help with heating bills", "If you can't pay for power or gas"], ["/safety/winter/", "Snow and cold", "Roads, parking and plowing"], ["/transport/", "Getting there", "Buses and rides in Flagstaff"]],
+};
+const faqs = es ? [
+  { q: "¿Qué lugar está abierto toda la noche en Flagstaff para calentarse?", a: "Flagstaff Shelter Services, en 4185 E. Huntington Dr, abre las 24 horas, todos los días del año, para adultos de 18 años o más. Llame al (928) 225-2533." },
+  { q: "¿Puedo ir al refugio si he tomado alcohol?", a: "Flagstaff Shelter Services dice que recibe a todos, sin importar la sobriedad. Sunshine Rescue Mission y Hope Cottage sí piden estar sobrio para pasar la noche." },
+  { q: "¿Dónde puede ir una mujer con niños esta noche?", a: "Llame a Hope Cottage al (928) 774-9270 para preguntar si hay espacio. Si no contestan, llame al 211. Si no está segura en casa, llame al (800) 799-7233 a cualquier hora." },
+  { q: "¿Dónde puedo calentarme gratis de día en Flagstaff?", a: "En la biblioteca del centro, 300 W. Aspen Ave, o en la de East Flagstaff, 3000 N. 4th St. Las dos abren los siete días." },
+] : [
+  { q: "What is open all night in Flagstaff to get warm?", a: "Flagstaff Shelter Services at 4185 E. Huntington Dr is open 24 hours, every day of the year, for adults 18 and older. Call (928) 225-2533." },
+  { q: "Can I go to the shelter if I've been drinking?", a: "Flagstaff Shelter Services says it serves everyone, regardless of sobriety. Sunshine Rescue Mission and Hope Cottage do ask you to be sober to stay the night." },
+  { q: "Where can a woman with children go tonight in Flagstaff?", a: "Call Hope Cottage at (928) 774-9270 to ask about space. If no one answers, call 211. If you're not safe at home, call (800) 799-7233 at any hour." },
+  { q: "Where can I get warm for free during the day in Flagstaff?", a: "The downtown library at 300 W. Aspen Ave, or the East Flagstaff library at 3000 N. 4th St. Both are open seven days a week." },
+];
+const all = await getCollection("resources");
+const by = (s: string) => all.find((p) => p.slug === s)!;
+const shelter = by(start.place);
+const beds = ["sunshine-rescue-mission", "hope-cottage", "domestic-violence-hotline"].map(by);
+const warm = ["coconino-county-public-library", "east-flagstaff-library", "flagstaff-family-food-center"].map(by);
+const todayIso = new Date().toISOString().slice(0, 10);
+const path = lp(lang, "/warm-tonight/");
+const schema = [breadcrumb([{ name: T.h1, path }], lang),
+  { "@type": "ItemList", name: T.title, url: SITE + path, itemListElement: [shelter, ...beds, ...warm].map((p, i) => ({ "@type": "ListItem", position: i + 1, item: placeSchema(p, lang) })) },
+  faqSchema(faqs), { "@type": "WebPage", url: SITE + path, name: T.title, inLanguage: es ? "es-US" : "en-US", dateModified: verifiedDate(CHECKED) }];
+---
+<Layout title={T.title} description={T.desc} schema={schema} og={`/og/${es ? "es/" : ""}warm-tonight.png`}>
+  <ArtHead art="shelter" h1={T.h1} lang={lang} />
+  <div class="w" style="padding-top:18px">
+    <StartHere start={start} place={shelter} lang={lang} />
+    <div class="cta-box warn-box"><p><strong>{T.danger}</strong> {T.signs}</p><a class="btn btn-urgent" href="tel:911">{T.call}</a></div>
+    <p class="sec-intro">{T.intro} {t.lastChecked} {monthLabel(lang, CHECKED)}.</p>
+    {HOLIDAY.filter((h) => h.until >= todayIso).map((h) => <div class="quick" data-until={h.until}><p class="quick-p">{h.warm[lang]}</p></div>)}
+  </div>
+  <section style="padding-top:8px">
+    <div class="w">
+      <div class="shelf" id="beds">
+        <div class="shelf-h"><h2>{T.beds}</h2><p>{T.bedsS}</p></div>
+        <ul class="rows">{beds.map((p) => <PlaceRow place={p} lang={lang} need="shelter" />)}</ul>
+      </div>
+      <div class="shelf" id="outside">
+        <div class="shelf-h"><h2>{T.out}</h2></div>
+        <ol class="steps">{T.steps.map((s) => <li set:html={linkPhones(s)} />)}</ol>
+      </div>
+      <div class="shelf" id="day">
+        <div class="shelf-h"><h2>{T.day}</h2><p>{T.dayS}</p></div>
+        <ul class="rows">{warm.map((p) => <PlaceRow place={p} lang={lang} need="outside" />)}</ul>
+      </div>
+      <h2 style="margin-top:28px">{T.more}</h2>
+      <div class="tiles" style="margin-top:10px">{T.l.map(([to, name, sub]) => <a href={lp(lang, to)} class="tile"><span class="tile-name">{name}</span><span class="tile-sub">{sub}</span></a>)}</div>
+      <CallBox lang={lang} text={t.callboxStuck} />
+    </div>
+  </section>
+  <section><div class="w"><FaqList faqs={faqs} lang={lang} /></div></section>
+</Layout>
