@@ -107,7 +107,7 @@ const T = es ? {
             <ul aria-labelledby={`g-${g.id}`}>
               {CATEGORIES.filter((c) => c.group === g.id).map((c) => (
                 <li><a href={lp(lang, `/${c.id}/`)} class="needrow">
-                  <Icon name={c.id} size={40} />
+                  <Icon name={c.id} size={40} eager />
                   <span><span class="needrow-name">{catName(c, lang)}</span><span class="needrow-sub">{es ? c.es.sub : c.sub}</span></span>
                 </a></li>
               ))}
