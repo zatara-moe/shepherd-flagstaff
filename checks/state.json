@@ -1,0 +1,730 @@
+{
+ "places": {
+  "211-arizona": {
+   "id": "e359b82e270d6677",
+   "base": {
+    "lines": [
+     "dial 2-1-1 to get connected to local resources in your community throughout the state. help is available from 9:00am - 7:00pm, seven days a week: in english and spanish. get connected, get answers, and get the help you need!"
+    ]
+   }
+  },
+  "988-suicide-and-crisis-lifeline": {
+   "id": "a1b70c32d905c49a",
+   "base": {
+    "lines": []
+   }
+  },
+  "aa-flagstaff": {
+   "id": "a96103da22fc5255",
+   "base": {
+    "lines": [],
+    "phone": false
+   }
+  },
+  "aarp-tax-aide": {
+   "id": "cadc780b4b914a81",
+   "base": {
+    "lines": [],
+    "phone": false,
+    "missingTimes": [
+     480,
+     720,
+     960
+    ]
+   }
+  },
+  "ahcccs-arizona-medicaid": {
+   "id": "d2157c16eb7f9406",
+   "base": {
+    "lines": [],
+    "phone": false
+   }
+  },
+  "ahcccs-rides": {
+   "id": "7665761e71ff8d73",
+   "base": {
+    "lines": []
+   }
+  },
+  "amtrak-flagstaff": {
+   "id": "2d9df0dee67c3614",
+   "base": {
+    "lines": [
+     "chat with a live agent every day from 7:00am - 11:00pm et."
+    ]
+   }
+  },
+  "aps-crisis-bill-assistance": {
+   "id": "2a0515633da881f2",
+   "base": {
+    "lines": [],
+    "phone": false
+   }
+  },
+  "aps-energy-support": {
+   "id": "df57856d9c9bc516",
+   "base": {
+    "lines": [],
+    "phone": true
+   }
+  },
+  "arizona-at-work-coconino": {
+   "id": "29f761c73fc9df64",
+   "down": 1
+  },
+  "arizona-center-for-disability-law": {
+   "id": "309cb05e2158a12a",
+   "down": 1
+  },
+  "arizona-dcs-kinship": {
+   "id": "1280d3edddb94c98",
+   "down": 1
+  },
+  "arizona-free-legal-answers": {
+   "id": "b579d6abf4cf052f",
+   "base": {
+    "lines": []
+   }
+  },
+  "arizona-ship": {
+   "id": "1cfa6b96e5a80575",
+   "down": 1
+  },
+  "az-tenant-rights": {
+   "id": "72adc23c05c11853",
+   "base": {
+    "lines": []
+   }
+  },
+  "az511": {
+   "id": "36119a0784c198f5",
+   "down": 1
+  },
+  "azeip": {
+   "id": "e85511721a5d827e",
+   "down": 1
+  },
+  "catholic-charities-path-outreach": {
+   "id": "64d1b2539b4108bd",
+   "base": {
+    "lines": [],
+    "phone": true,
+    "missingTimes": [
+     480,
+     960
+    ]
+   }
+  },
+  "ccc-comet-cupboard": {
+   "id": "e9f32b77eb8242bd",
+   "base": {
+    "lines": [
+     "ccc fourth street campus , 3000 n. fourth street, every friday from 1:30 p.m. to 3:30 p.m.",
+     "kinsey elementary school , 1601 s. lone tree road, every tuesday from 10 a.m. to 12 p.m."
+    ],
+    "phone": true,
+    "missingTimes": [
+     660,
+     540
+    ]
+   }
+  },
+  "certificate-of-second-chance": {
+   "id": "a501516efb71d4da",
+   "base": {
+    "lines": []
+   }
+  },
+  "city-of-flagstaff-housing": {
+   "id": "f0967f580394c985",
+   "base": {
+    "lines": [],
+    "phone": true
+   }
+  },
+  "coconino-county-community-services": {
+   "id": "e6b7b03ffc5078a1",
+   "down": 1
+  },
+  "coconino-county-public-library": {
+   "id": "6f6dfc53e43184ee",
+   "base": {
+    "lines": [
+     "f 10:00 a.m. - 5:00 p.m.",
+     "f 10:00 a.m. - 6:00 p.m.",
+     "fri 9am - 6pm",
+     "m - f 8:00 a.m. - 4:30 p.m.",
+     "m - f 8:00 a.m. - 5:00 p.m.",
+     "m - f 9:00 a.m. - 5:00 p.m.",
+     "m - th 10:00 a.m. - 6:00 p.m.",
+     "m - th 9:00 a.m. - 6:00 p.m.",
+     "m 12:00 p.m. - 6:00 p.m.",
+     "m, w, f 10:00 a.m. - 5:00 p.m.",
+     "mon - thurs 9am - 8pm",
+     "sa 10:00 a.m. - 12:00 noon",
+     "sa 10:00 a.m. - 6:00 p.m.",
+     "sa 9:00 a.m. - 3:00 p.m.",
+     "sat 9am - 1pm",
+     "sat 9am - 5pm",
+     "su 1:00 p.m. - 5:00 p.m.",
+     "sun 9am - 1pm",
+     "sun 9am - 5pm",
+     "t - th 9:00 a.m. - 8:00 p.m.",
+     "t, th 10:00 a.m. - 6:00 p.m.",
+     "w - f 9:00 a.m. - 4:00 p.m."
+    ],
+    "phone": true,
+    "missingTimes": []
+   }
+  },
+  "coconino-law-library": {
+   "id": "cc54cdfccf1e3dad",
+   "down": 1
+  },
+  "coconino-public-health-clinic": {
+   "id": "5ca245a9ecb0f854",
+   "down": 1
+  },
+  "crisis-text-line": {
+   "id": "8f6a68bf222ee62e",
+   "base": {
+    "lines": [
+     "a parent up at 3am. a teenager with no one else to talk to. someone’s first cry for help. everyone deserves someone to turn to. your gift makes that possible."
+    ]
+   }
+  },
+  "dd214-recording": {
+   "id": "19a189913e2d1df6"
+  },
+  "ddd-flagstaff": {
+   "id": "dd9013370d703ae0",
+   "down": 1
+  },
+  "des-flagstaff-office": {
+   "id": "eb1d5c98c798add1",
+   "down": 1
+  },
+  "digital-lutheran-church": {
+   "id": "8a7df8d2c8b207d2",
+   "base": {
+    "lines": [
+     "it stays lit on this device until midnight. nobody else sees the name."
+    ]
+   }
+  },
+  "dna-peoples-legal-services": {
+   "id": "954d5738e10a26af",
+   "base": {
+    "lines": [
+     "8am-5pm monday-friday"
+    ],
+    "phone": false,
+    "missingTimes": [
+     660,
+     540,
+     900,
+     780
+    ]
+   }
+  },
+  "domestic-violence-hotline": {
+   "id": "69534c22e63b66a5",
+   "base": {
+    "lines": [],
+    "phone": true
+   }
+  },
+  "elk-ridge-community-health": {
+   "id": "79081e5be7fc0fbd",
+   "base": {
+    "lines": [],
+    "phone": true
+   }
+  },
+  "encircle-families": {
+   "id": "45e218b1d5672164",
+   "base": {
+    "lines": [],
+    "phone": true
+   }
+  },
+  "fffc-mobile-pantry": {
+   "id": "8eb0ada002f8f812",
+   "base": {
+    "lines": [
+     "monday - friday: 8 am - 4 pm",
+     "open fridays, 1:30 pm - 3:30 pm, and located at 3000 n 4th st, flagstaff, az 86004 .",
+     "open fridays, 9 am - 11 am, and located at 2300 e 6th ave, flagstaff, az 86004 .",
+     "open saturdays, 9 am - 11 am, and located at 8905 koch field dr, flagstaff, az 86004 .",
+     "open the fourth thursday of each month, 1 pm - 3 pm, and located at 106 s 9th st, williams, az 86046 .",
+     "open the second thursday of each month, 11 am - 1 pm, and located at 500 n. indiana ave, winslow, az 86047 .",
+     "open tuesdays - saturdays, 9 am - 1 pm, and located at 3805 e huntington dr, flagstaff, az 86004 .",
+     "open tuesdays, 10 am - 12 pm, and located at 1601 s lone tree rd, flagstaff, az 86001 .",
+     "open tuesdays, 2 pm - 4 pm, and located at 3350 old munds hwy, flagstaff, az 86001 .",
+     "open wednesdays, 10 am - 12 pm azmt, and located at church of latter day saints leupp schools rd, leupp, az 86035 .",
+     "served every day, 10 am - 2 pm",
+     "served every day, 4 pm - 5:30 pm"
+    ],
+    "phone": true
+   }
+  },
+  "flagstaff-family-food-bank": {
+   "id": "f3407f2d1014ca3a",
+   "base": {
+    "lines": [
+     "monday - friday: 8 am - 4 pm",
+     "open fridays, 1:30 pm - 3:30 pm, and located at 3000 n 4th st, flagstaff, az 86004 .",
+     "open fridays, 9 am - 11 am, and located at 2300 e 6th ave, flagstaff, az 86004 .",
+     "open saturdays, 9 am - 11 am, and located at 8905 koch field dr, flagstaff, az 86004 .",
+     "open the fourth thursday of each month, 1 pm - 3 pm, and located at 106 s 9th st, williams, az 86046 .",
+     "open the second thursday of each month, 11 am - 1 pm, and located at 500 n. indiana ave, winslow, az 86047 .",
+     "open tuesdays - saturdays, 9 am - 1 pm, and located at 3805 e huntington dr, flagstaff, az 86004 .",
+     "open tuesdays, 10 am - 12 pm, and located at 1601 s lone tree rd, flagstaff, az 86001 .",
+     "open tuesdays, 2 pm - 4 pm, and located at 3350 old munds hwy, flagstaff, az 86001 .",
+     "open wednesdays, 10 am - 12 pm azmt, and located at church of latter day saints leupp schools rd, leupp, az 86035 .",
+     "served every day, 10 am - 2 pm",
+     "served every day, 4 pm - 5:30 pm"
+    ],
+    "phone": true,
+    "missingTimes": []
+   }
+  },
+  "flagstaff-family-food-center": {
+   "id": "63608f60a1cfb5c3",
+   "base": {
+    "lines": [
+     "monday - friday: 8 am - 4 pm",
+     "open fridays, 1:30 pm - 3:30 pm, and located at 3000 n 4th st, flagstaff, az 86004 .",
+     "open fridays, 9 am - 11 am, and located at 2300 e 6th ave, flagstaff, az 86004 .",
+     "open saturdays, 9 am - 11 am, and located at 8905 koch field dr, flagstaff, az 86004 .",
+     "open the fourth thursday of each month, 1 pm - 3 pm, and located at 106 s 9th st, williams, az 86046 .",
+     "open the second thursday of each month, 11 am - 1 pm, and located at 500 n. indiana ave, winslow, az 86047 .",
+     "open tuesdays - saturdays, 9 am - 1 pm, and located at 3805 e huntington dr, flagstaff, az 86004 .",
+     "open tuesdays, 10 am - 12 pm, and located at 1601 s lone tree rd, flagstaff, az 86001 .",
+     "open tuesdays, 2 pm - 4 pm, and located at 3350 old munds hwy, flagstaff, az 86001 .",
+     "open wednesdays, 10 am - 12 pm azmt, and located at church of latter day saints leupp schools rd, leupp, az 86035 .",
+     "served every day, 10 am - 2 pm",
+     "served every day, 4 pm - 5:30 pm"
+    ],
+    "phone": true,
+    "missingTimes": []
+   }
+  },
+  "flagstaff-medical-center-er": {
+   "id": "5712c2c6bf342729",
+   "base": {
+    "lines": [],
+    "phone": true
+   }
+  },
+  "flagstaff-shelter-services": {
+   "id": "81b4bf2bfe38b460",
+   "base": {
+    "lines": [],
+    "phone": true,
+    "missingTimes": [
+     990
+    ]
+   }
+  },
+  "flagstaff-va-clinic": {
+   "id": "07a89e2af683baea",
+   "base": {
+    "lines": [
+     "fri : 7:00 a.m. to 5:00 p.m.",
+     "mon : 7:00 a.m. to 5:00 p.m.",
+     "thu : 7:00 a.m. to 5:00 p.m.",
+     "tue : 7:00 a.m. to 5:00 p.m.",
+     "wed : 7:00 a.m. to 5:00 p.m."
+    ],
+    "phone": false,
+    "missingTimes": []
+   }
+  },
+  "free-naloxone-machine": {
+   "id": "40741232cb8f4ac9",
+   "down": 1
+  },
+  "front-door-of-coconino": {
+   "id": "8748d51d53cb225c",
+   "base": {
+    "lines": [],
+    "phone": false,
+    "missingTimes": [
+     540,
+     900
+    ]
+   }
+  },
+  "fusd-family-resource-center": {
+   "id": "80593e05397b57f7",
+   "base": {
+    "lines": [
+     "laundry machines: 9 am - 3pm",
+     "monday - thursday: 9 am - 5 pm",
+     "showers: 9 am - 4 pm"
+    ],
+    "phone": true,
+    "missingTimes": []
+   }
+  },
+  "fusd-school-meals": {
+   "id": "2b5f1bc621f7b5f4",
+   "base": {
+    "lines": [],
+    "phone": true
+   }
+  },
+  "greyhound-flagstaff": {
+   "id": "7303bf2499d4a204",
+   "base": {
+    "lines": [
+     "10:00 am - 5:30 pm",
+     "10:00 pm - 11:59 pm",
+     "12:00 am - 1:30 am"
+    ],
+    "phone": true,
+    "missingTimes": []
+   }
+  },
+  "habitat-for-humanity-flagstaff": {
+   "id": "ae6aa4514921b6bb",
+   "base": {
+    "lines": [],
+    "phone": true
+   }
+  },
+  "healthy-families-flagstaff": {
+   "id": "abf9db824a8bdb13",
+   "down": 1
+  },
+  "high-country-humane-pet-food-bank": {
+   "id": "f366b5b44eeaed18",
+   "base": {
+    "lines": [
+     "hours: 11am-5pm thursday-tuesday, closed on wednesdays.",
+     "hours: 11am-5pm, thursday-tuesday. closed wednesdays."
+    ],
+    "phone": true,
+    "missingTimes": []
+   }
+  },
+  "high-country-humane-vet": {
+   "id": "2433e2ecbb62d6fa",
+   "base": {
+    "lines": [
+     "hours: 11am-5pm, thursday-tuesday. closed wednesdays."
+    ],
+    "phone": true
+   }
+  },
+  "hope-cottage": {
+   "id": "fd9e38659b3cf2ca",
+   "base": {
+    "lines": [],
+    "phone": true
+   }
+  },
+  "hopi-social-services": {
+   "id": "29d95f9512df39ce",
+   "base": {
+    "lines": [],
+    "phone": true
+   }
+  },
+  "hopi-veterans-services": {
+   "id": "8d26c12619df97e6",
+   "base": {
+    "lines": [],
+    "phone": true
+   }
+  },
+  "irs-vita": {
+   "id": "1602d42364a6a5f5",
+   "base": {
+    "lines": [],
+    "phone": true
+   }
+  },
+  "joe-c-montoya-center": {
+   "id": "f8ce4d51d70a2fba",
+   "base": {
+    "lines": [],
+    "phone": true,
+    "missingTimes": []
+   }
+  },
+  "lifeline": {
+   "id": "d55c0735d4dd5e86",
+   "base": {
+    "lines": [
+     "if you still need help, call us at (800) 234-9473 or email us at lifelinesupport@usac.org . open 7 days a week between 9:00 a.m. and 9:00 p.m. et."
+    ],
+    "phone": true
+   }
+  },
+  "meals-on-wheels-coconino": {
+   "id": "926182fa3cdbb2b4",
+   "down": 1
+  },
+  "mountain-lift-paratransit": {
+   "id": "73aa4a165efce346",
+   "base": {
+    "lines": [],
+    "phone": false,
+    "missingTimes": [
+     375,
+     1335,
+     435,
+     1215
+    ]
+   }
+  },
+  "mountain-line-reduced-fare": {
+   "id": "c2c4bb748692caf3",
+   "base": {
+    "lines": [],
+    "phone": true
+   }
+  },
+  "mountain-line": {
+   "id": "eee52d6475859ae7",
+   "base": {
+    "lines": [],
+    "phone": true,
+    "missingTimes": [
+     480,
+     1020
+    ]
+   }
+  },
+  "naca-family-health-center": {
+   "id": "7f9c63b2580dac14",
+   "base": {
+    "lines": [
+     "m-f | 8am-12pm, 1pm-5pm",
+     "m-f | 8am-5pm"
+    ],
+    "phone": true,
+    "missingTimes": []
+   }
+  },
+  "naca": {
+   "id": "bfdf34241d3fed1a",
+   "base": {
+    "lines": [
+     "m-f | 8am-12pm, 1pm-5pm",
+     "m-f | 8am-5pm"
+    ],
+    "phone": true,
+    "missingTimes": []
+   }
+  },
+  "nacog-area-agency-on-aging": {
+   "id": "45647dd99c724fc3",
+   "base": {
+    "lines": [],
+    "phone": true,
+    "missingTimes": [
+     480,
+     1020
+    ]
+   }
+  },
+  "nations-finest-flagstaff": {
+   "id": "3d7e5cd87c91b6bf",
+   "base": {
+    "lines": [
+     "friday - 7:30 am to 4:30 pm",
+     "friday - 8am to 5pm",
+     "friday - 8am to 5pm mst",
+     "monday - 7:30 am to 4:30 pm",
+     "monday - 8am to 5pm",
+     "monday - 8am to 5pm mst",
+     "thursday - 7:30 am to 4:30 pm",
+     "thursday - 8am to 5pm",
+     "thursday - 8am to 5pm mst",
+     "tuesday - 7:30 am to 4:30 pm",
+     "tuesday - 8am to 5pm",
+     "tuesday - 8am to 5pm mst",
+     "wednesday - 7:30 am to 4:30 pm",
+     "wednesday - 8am to 5pm",
+     "wednesday - 8am to 5pm mst"
+    ],
+    "phone": true,
+    "missingTimes": []
+   }
+  },
+  "nau-disability-resources": {
+   "id": "05cd65600048b7a4",
+   "base": {
+    "lines": [],
+    "phone": true
+   }
+  },
+  "nau-lumberjack-food-pantry": {
+   "id": "a431f53ddb0170ab",
+   "base": {
+    "lines": [
+     "1903 n 2nd street 928-774-3188 free, hot evening meal daily 4:00 p.m. - 5:30 p.m. supervised children’s reading room open during meal time.",
+     "3805 e. huntington drive 928-526-2211 food boxes available between 9:00 a.m. - 1:00 p.m. tuesday-saturday. individuals and families can receive food boxes twice per month as supplies allow.",
+     "availability: friday from 11:00 a.m. - 2:00 p.m. (see dates above)",
+     "availability: monday-friday: 8:00 a.m. - 5:00 p.m.",
+     "every wednesday from 11:00 a.m. - 4:00 p.m."
+    ],
+    "phone": true,
+    "missingTimes": []
+   }
+  },
+  "northern-arizona-crisis-line": {
+   "id": "65514583b907c5e5"
+  },
+  "phoenix-indian-center-flagstaff": {
+   "id": "8f13f9da57f7d761",
+   "base": {
+    "lines": [],
+    "phone": true
+   }
+  },
+  "poore-dental-clinic": {
+   "id": "efc7d8397e7b32ca",
+   "base": {
+    "lines": [],
+    "phone": true
+   }
+  },
+  "poore-medical-clinic": {
+   "id": "8b6da587fd7a92ce",
+   "base": {
+    "lines": [],
+    "phone": true
+   }
+  },
+  "sacred-peaks-health-center": {
+   "id": "d166e0442ab7ecff",
+   "base": {
+    "lines": [
+     "8:00 a.m. to 5:00 p.m.",
+     "monday-friday 8am-5pm",
+     "• monday-friday: 8:00 a.m. to 7:00 p.m.",
+     "• saturday-sunday: 9:00 a.m. to 5:00 p.m."
+    ],
+    "phone": true,
+    "missingTimes": []
+   }
+  },
+  "salvation-army-flagstaff": {
+   "id": "d8b17078fb109076",
+   "base": {
+    "lines": [],
+    "phone": true,
+    "missingTimes": [
+     540,
+     960
+    ]
+   }
+  },
+  "samhsa-helpline": {
+   "id": "ca1cc2dd380ca467",
+   "down": 1
+  },
+  "senior-lunch-flagstaff": {
+   "id": "a1badc7769ac802c",
+   "down": 1
+  },
+  "sharon-manor": {
+   "id": "672fe2ece16ea591",
+   "base": {
+    "lines": [],
+    "phone": true
+   }
+  },
+  "snap-food-assistance": {
+   "id": "b78c0ddc7d6699d2",
+   "down": 1
+  },
+  "st-vincent-de-paul-flagstaff": {
+   "id": "779a7a54076415eb"
+  },
+  "sunshine-rescue-mission": {
+   "id": "78c63a17c1cec2f7",
+   "base": {
+    "lines": [],
+    "phone": true,
+    "missingTimes": [
+     420,
+     720,
+     1080,
+     960
+    ]
+   }
+  },
+  "the-guidance-center": {
+   "id": "e25d9b7842d22869",
+   "base": {
+    "lines": [],
+    "phone": true,
+    "missingTimes": [
+     480,
+     1020
+    ]
+   }
+  },
+  "unisource-cares": {
+   "id": "bf5a95cd5ff8991d",
+   "base": {
+    "lines": [
+     "our customer care team is available to assist you, monday-friday, 7 a.m.-6 p.m. at 1-877-837-4968"
+    ],
+    "phone": true,
+    "missingTimes": []
+   }
+  },
+  "va-homeless-veterans-line": {
+   "id": "f90c7e0ae0d82cf9",
+   "base": {
+    "lines": [],
+    "phone": true
+   }
+  },
+  "vet-center-call-center": {
+   "id": "888db0854cf1a78e",
+   "base": {
+    "lines": [],
+    "phone": true
+   }
+  },
+  "veterans-crisis-line": {
+   "id": "42c9e55b83fe1759",
+   "base": {
+    "lines": []
+   }
+  },
+  "wic-coconino-county": {
+   "id": "fcde04f30b7ba273",
+   "down": 1
+  },
+  "food-box-stops": {
+   "id": "55a7f37fb48e5155",
+   "base": {
+    "lines": [
+     "monday - friday: 8 am - 4 pm",
+     "open fridays, 1:30 pm - 3:30 pm, and located at 3000 n 4th st, flagstaff, az 86004 .",
+     "open fridays, 9 am - 11 am, and located at 2300 e 6th ave, flagstaff, az 86004 .",
+     "open saturdays, 9 am - 11 am, and located at 8905 koch field dr, flagstaff, az 86004 .",
+     "open the fourth thursday of each month, 1 pm - 3 pm, and located at 106 s 9th st, williams, az 86046 .",
+     "open the second thursday of each month, 11 am - 1 pm, and located at 500 n. indiana ave, winslow, az 86047 .",
+     "open tuesdays - saturdays, 9 am - 1 pm, and located at 3805 e huntington dr, flagstaff, az 86004 .",
+     "open tuesdays, 10 am - 12 pm, and located at 1601 s lone tree rd, flagstaff, az 86001 .",
+     "open tuesdays, 2 pm - 4 pm, and located at 3350 old munds hwy, flagstaff, az 86001 .",
+     "open wednesdays, 10 am - 12 pm azmt, and located at church of latter day saints leupp schools rd, leupp, az 86035 .",
+     "served every day, 10 am - 2 pm",
+     "served every day, 4 pm - 5:30 pm"
+    ],
+    "missingText": []
+   }
+  }
+ },
+ "due": false,
+ "checked": "2026-12-22"
+}
