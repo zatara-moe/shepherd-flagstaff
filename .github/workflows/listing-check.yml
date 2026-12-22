@@ -6,9 +6,6 @@ on:
   schedule:
     - cron: "17 13 * * 1" # Mondays, 6:17 am in Flagstaff
   workflow_dispatch: # the "Run workflow" button
-  push:
-    branches: [claude/listing-check] # test runs only: writes the report, opens no issue
-    paths-ignore: ["checks/state.json", "checks/report.md"]
 
 permissions:
   contents: write # saves checks/state.json and checks/report.md
