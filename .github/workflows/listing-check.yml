@@ -1,0 +1,42 @@
+# Opens the web page behind every listing once a week and reports what changed.
+# It never edits a listing. See scripts/check-listings.mjs and the README.
+name: Weekly listing check
+
+on:
+  schedule:
+    - cron: "17 13 * * 1" # Mondays, 6:17 am in Flagstaff
+  workflow_dispatch: # the "Run workflow" button
+  push:
+    branches: [claude/listing-check] # test runs only: writes the report, opens no issue
+    paths-ignore: ["checks/state.json", "checks/report.md"]
+
+permissions:
+  contents: write # saves checks/state.json and checks/report.md
+  issues: write # opens the one issue
+
+concurrency: listing-check
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test scripts/check-listings.test.mjs
+      - run: node scripts/check-listings.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          OPEN_ISSUE: ${{ github.ref_name == github.event.repository.default_branch }}
+      # Saving the result also keeps the schedule alive: GitHub switches off
+      # scheduled jobs in a public repository after 60 days with no activity.
+      - name: Save the result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add checks
+          git commit -m "Weekly listing check"
+          git pull --rebase
+          git push
