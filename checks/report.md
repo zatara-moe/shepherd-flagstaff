@@ -3,7 +3,7 @@
 0 need a look. 44 of 84 confirmed by their own page. 40 can only be fully checked by phone.
 
 <details>
-<summary>Check by phone: the script can't open their page (18)</summary>
+<summary>Check by phone: the script can't open their page (19)</summary>
 
 - [ARIZONA@WORK Coconino County](https://shepherdflagstaff.com/place/arizona-at-work-coconino/) ([their page](https://arizonaatwork.com/Coconino)): the site answered 403. Call (928) 213-3532.
 - [Arizona Center for Disability Law](https://shepherdflagstaff.com/place/arizona-center-for-disability-law/) ([their page](https://www.azdisabilitylaw.org/getting-help/)): the site answered 500. Call (800) 927-2260.
@@ -22,12 +22,13 @@
 - [SAMHSA National Helpline](https://shepherdflagstaff.com/place/samhsa-helpline/) ([their page](https://www.samhsa.gov/find-help/helplines/national-helpline)): the site answered 403. Call (800) 662-4357.
 - [Senior lunch at the Flagstaff Senior Center](https://shepherdflagstaff.com/place/senior-lunch-flagstaff/) ([their page](https://www.coconino.az.gov/151/Senior-Nutrition-Programs)): the site answered 403. Call (928) 774-2606.
 - [SNAP food assistance](https://shepherdflagstaff.com/place/snap-food-assistance/) ([their page](https://des.az.gov/na)): the site answered 403. Call (855) 432-7587.
+- [The Guidance Center](https://shepherdflagstaff.com/place/the-guidance-center/) ([their page](https://tgcaz.org)): no connection (UND_ERR_CONNECT_TIMEOUT). Call (928) 527-1899.
 - [WIC, Coconino County](https://shepherdflagstaff.com/place/wic-coconino-county/) ([their page](https://www.coconino.az.gov/251/WIC)): the site answered 403. Call (928) 679-7250.
 
 </details>
 
 <details>
-<summary>Check by phone: their page doesn't show everything we list (22)</summary>
+<summary>Check by phone: their page doesn't show everything we list (21)</summary>
 
 - [211 Arizona](https://shepherdflagstaff.com/place/211-arizona/) ([their page](https://211arizona.org)): their page doesn't show our hours. Call 211.
 - [AA Flagstaff](https://shepherdflagstaff.com/place/aa-flagstaff/) ([their page](https://flagstaffaa.org)): their page doesn't show our phone number. Call (928) 699-4287.
@@ -50,7 +51,6 @@
 - [Salvation Army Flagstaff](https://shepherdflagstaff.com/place/salvation-army-flagstaff/) ([their page](https://www.salvationarmyusa.org/az/flagstaff/)): their page doesn't show our hours (9 am, 4 pm not found). Call (928) 774-1403.
 - [St. Vincent de Paul Flagstaff](https://shepherdflagstaff.com/place/st-vincent-de-paul-flagstaff/): it has no web page. Call (928) 774-6511.
 - [Sunshine Rescue Mission](https://shepherdflagstaff.com/place/sunshine-rescue-mission/) ([their page](https://www.srm-hc.org)): their page doesn't show our hours (7 am, 12 pm, 6 pm, 4 pm not found). Call (928) 774-3512.
-- [The Guidance Center](https://shepherdflagstaff.com/place/the-guidance-center/) ([their page](https://tgcaz.org)): their page doesn't show our hours (8 am, 5 pm not found). Call (928) 527-1899.
 
 </details>
 
