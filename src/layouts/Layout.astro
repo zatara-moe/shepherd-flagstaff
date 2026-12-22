@@ -41,7 +41,7 @@ const desc = description.length <= 158 ? description : description.slice(0, 155)
 
 // Every page says who publishes it, so answer engines can attribute it.
 const graph = [
-  { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: SITE_NAME, inLanguage: ["en-US", "es-US"],
+  { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: SITE_NAME, alternateName: ["shepherdflagstaff.com"], inLanguage: ["en-US", "es-US"],
     publisher: { "@id": `${SITE}/#org` },
     potentialAction: { "@type": "SearchAction", target: `${SITE}/?q={search_term_string}`, "query-input": "required name=search_term_string" } },
   { "@type": "Organization", "@id": `${SITE}/#org`, name: SITE_NAME, alternateName: ["shepherdflagstaff.com", "Shepherd Flagstaff free help directory"],
