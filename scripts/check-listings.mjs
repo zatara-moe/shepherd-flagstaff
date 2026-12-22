@@ -215,7 +215,7 @@ export function report({ flags, unread, partial, confirmed, due }, { today, tota
 
 const TITLE = "Listings that need a look";
 async function gh(method, p, body) {
-  const r = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}${p}`, { method, body: body && JSON.stringify(body),
+  const r = await fetch(`${process.env.GITHUB_API_URL ?? "https://api.github.com"}/repos/${process.env.GITHUB_REPOSITORY}${p}`, { method, body: body && JSON.stringify(body),
     headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: "application/vnd.github+json", "user-agent": UA } });
   if (!r.ok) throw new Error(`GitHub ${method} ${p}: ${r.status} ${await r.text()}`);
   return r.json();
