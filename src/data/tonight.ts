@@ -15,9 +15,9 @@ const same = (s: string): Two => ({ en: s, es: s });
 
 /** Meals served seven days a week, in the order of the day. */
 export const EVERY_DAY: Row[] = [
-  { time: same("7 am"), what: { en: "Breakfast at Sunshine Rescue Mission. Call first.", es: "Desayuno en Sunshine Rescue Mission. Llame antes." }, slug: SRM },
+  { time: same("7 am"), what: { en: "Breakfast at Sunshine Rescue Mission", es: "Desayuno en Sunshine Rescue Mission" }, slug: SRM },
   { time: { en: "10 am to 2 pm", es: "10 am a 2 pm" }, what: { en: "Sack lunch to go at Flagstaff Family Food Center", es: "Almuerzo para llevar en Flagstaff Family Food Center" }, slug: FFFC },
-  { time: { en: "Noon", es: "Mediodía" }, what: { en: "Lunch at Sunshine Rescue Mission. Call first.", es: "Almuerzo en Sunshine Rescue Mission. Llame antes." }, slug: SRM },
+  { time: { en: "Noon", es: "Mediodía" }, what: { en: "Lunch at Sunshine Rescue Mission", es: "Almuerzo en Sunshine Rescue Mission" }, slug: SRM },
   { time: { en: "4 to 5:30 pm", es: "4 a 5:30 pm" }, what: { en: "Hot dinner at Flagstaff Family Food Center. Eat there or take it with you.", es: "Cena caliente en Flagstaff Family Food Center. Coma ahí o llévesela." }, slug: FFFC },
   { time: same("6 pm"), what: { en: "Dinner at Sunshine Rescue Mission", es: "Cena en Sunshine Rescue Mission" }, slug: SRM },
 ];
