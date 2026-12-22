@@ -1,0 +1,17 @@
+---
+// The rows of a panel. Each row is the same height and starts at the same
+// place: icon, name, one line, arrow.
+import Icon from "./Icon.astro";
+export interface Row { href: string; icon: string; name: string; sub?: string }
+export interface Props { rows: Row[]; eager?: boolean }
+const { rows, eager } = Astro.props;
+---
+<ul class="panel">
+  {rows.map((r) => (
+    <li><a href={r.href}>
+      <Icon name={r.icon} size={40} eager={eager} />
+      <span><span class="panel-name">{r.name}</span>{r.sub && <span class="panel-sub">{r.sub}</span>}</span>
+      <span class="panel-go" aria-hidden="true">&rsaquo;</span>
+    </a></li>
+  ))}
+</ul>

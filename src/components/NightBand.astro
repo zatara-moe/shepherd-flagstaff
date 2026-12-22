@@ -1,0 +1,27 @@
+---
+// A pause between two lists: the page goes from day to night over the San
+// Francisco Peaks, with one whole picture on the right, and back to day as the
+// light spills out. Same grid as the top of every page (.arthead-in), so the
+// heading, text and picture land where people already look. It never moves.
+import { statSync } from "node:fs";
+import { ART, type ArtName } from "../data/art";
+import type { Lang } from "../i18n";
+export interface Props { title: string; line?: string; art: ArtName; lang: Lang; id?: string }
+const { title, line, art, lang, id } = Astro.props;
+const a = ART[art];
+statSync(`public/img/art/${a.file}-top.webp`);
+---
+<section class="band" id={id}>
+  <svg class="band-ridge" viewBox="0 0 1200 48" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path class="band-hill" d="M0 48V40L150 34 260 38 380 26 450 30 520 14 560 18 604 4 640 15 676 9 730 25 800 21 910 35 1040 31 1200 40V48Z" />
+    <path class="band-line" d="M0 40L150 34 260 38 380 26 450 30 520 14 560 18 604 4 640 15 676 9 730 25 800 21 910 35 1040 31 1200 40" vector-effect="non-scaling-stroke" />
+  </svg>
+  <div class="band-body night">
+    <div class="w band-in">
+      <div class="band-head"><h2>{title}</h2>{line && <p class="panel-line">{line}</p>}</div>
+      <img class="band-pic" src={`/img/art/${a.file}-top.webp`} alt={a.alt[lang]} loading="lazy" decoding="async" />
+      <div class="band-rest"><slot /></div>
+    </div>
+  </div>
+  <div class="spill" aria-hidden="true"></div>
+</section>
