@@ -39,7 +39,7 @@ const T = es ? {
 <Layout title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/safety/") }], lang), faqSchema(faqs)]} fullNotice og={es ? "/og/es/safety.png" : "/og/safety.png"}>
   <ArtHead art="safety" h1={T.h1} intro={T.intro} lang={lang} />
   <div class="w" style="padding-top:18px">
-    <div class="actions" style="margin:0 0 20px">
+    <div class="actions actions-even" style="margin:0 0 20px">
       <a class="btn btn-call" href={ALERTS_SIGNUP} target="_blank" rel="noopener">{T.signup}</a>
       <a class="btn btn-ghost" href={`tel:${COUNTY_CALL.raw}`}>{T.county} {COUNTY_CALL.phone}</a>
     </div>

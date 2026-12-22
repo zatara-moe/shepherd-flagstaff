@@ -1,4 +1,6 @@
 ---
+import PanelRows from "../components/PanelRows.astro";
+import { pageRows } from "../lib/links";
 import Layout from "../layouts/Layout.astro";
 import ArtHead from "../components/ArtHead.astro";
 import LinkList from "../components/LinkList.astro";
@@ -73,7 +75,7 @@ const arrow = `<path d="M7 17 17 7M8 7h9v9"/>`;
         ))}
       </div>
       <LinkList links={es ? DO_ONLINE_ES : DO_ONLINE} title={T.online} intro={T.onlineI} lang={lang} />
-      <a href={lp(lang, "/kids-corner/")} class="tile" style="margin:24px 0 8px"><span class="tile-name">{T.kids}</span><span class="tile-sub">{T.kidsS}</span></a>
+      <div style="margin-top:24px"><PanelRows rows={pageRows([["/kids-corner/", T.kids, T.kidsS]], lang)} /></div>
     </div>
   </section>
 </Layout>

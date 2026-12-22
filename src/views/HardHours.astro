@@ -1,4 +1,6 @@
 ---
+import PanelRows from "../components/PanelRows.astro";
+import { pageRows } from "../lib/links";
 import Layout from "../layouts/Layout.astro";
 import ArtHead from "../components/ArtHead.astro";
 import LinkList from "../components/LinkList.astro";
@@ -39,10 +41,8 @@ const local = [["/talk/", T.l1, T.l1s], ["/elders/", T.l2, T.l2s], ["/quiet/", T
       <LinkList links={es ? HARD_NOW_ES : HARD_NOW} title={T.now} lang={lang} />
       <LinkList links={es ? HARD_CARE_ES : HARD_CARE} title={T.care} intro={T.careI} lang={lang} />
       <LinkList links={es ? HARD_PRAY_ES : HARD_PRAY} title={T.pray} intro={T.prayI} showSite={false} lang={lang} />
-      <h2 style="margin-top:28px">{T.local}</h2>
-      <div class="tiles" style="margin-top:10px">
-        {local.map(([to, name, sub]) => <a href={lp(lang, to)} class="tile"><span class="tile-name">{name}</span><span class="tile-sub">{sub}</span></a>)}
-      </div>
+      <h2 class="panel-h">{T.local}</h2>
+      <PanelRows rows={pageRows(local, lang)} />
     </div>
   </section>
 </Layout>

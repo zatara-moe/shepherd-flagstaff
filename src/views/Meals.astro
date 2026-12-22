@@ -1,5 +1,7 @@
 ---
 import { getCollection } from "astro:content";
+import PanelRows from "../components/PanelRows.astro";
+import { pageRows } from "../lib/links";
 import Layout from "../layouts/Layout.astro";
 import ArtHead from "../components/ArtHead.astro";
 import StartHere from "../components/StartHere.astro";
@@ -81,8 +83,8 @@ const schema = [breadcrumb([{ name: T.h1, path }], lang),
         <div class="shelf-h"><h2>{T.where}</h2></div>
         <ul class="rows">{served.map((p) => <PlaceRow place={p} lang={lang} need="food" />)}</ul>
       </div>
-      <h2 style="margin-top:28px">{T.more}</h2>
-      <div class="tiles" style="margin-top:10px">{T.l.map(([to, name, sub]) => <a href={lp(lang, to)} class="tile"><span class="tile-name">{name}</span><span class="tile-sub">{sub}</span></a>)}</div>
+      <h2 class="panel-h">{T.more}</h2>
+      <PanelRows rows={pageRows(T.l, lang)} />
       <CallBox lang={lang} text={t.callboxStuck} />
     </div>
   </section>
