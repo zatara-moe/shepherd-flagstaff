@@ -60,6 +60,25 @@ verified: "2026-11"           # year and month you last checked it
 
 Only fill in `open` when the place itself publishes those hours.
 
+## The weekly listing check
+
+Every Monday morning GitHub opens the web page behind each listing and
+compares it with ours: does the page open, is our phone number on it, are our
+hours on it. It runs by itself. Nobody has to be signed in to anything.
+
+- **Something changed:** it opens one GitHub issue, "Listings that need a
+  look", assigned to the repo owner, so GitHub emails it. New findings are
+  added to the same issue.
+- **We were wrong:** fix the listing file and set `verified` to this month.
+- **It's fine as it is:** close the issue. Next week those pages count as correct.
+- **Full report:** `checks/report.md`, including the places that can only be
+  checked by phone. Run it any time from the Actions tab, "Weekly listing
+  check", "Run workflow".
+- **A better page to read** than a listing's website goes in `checks/pages.json`.
+
+It never edits a listing, its hours or its `verified` month. A page that opens
+doesn't prove the hours are right, so a person still decides.
+
 ## The guards (the build stops if any fail)
 
 1. A place goes more than 6 months without a check. Update `verified`.

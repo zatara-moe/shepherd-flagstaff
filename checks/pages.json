@@ -1,0 +1,17 @@
+{
+  "_help": "Better pages to read than a listing's website, by listing file name. 'extra' holds pages that back up something on the site that isn't a listing: every phrase in 'expect' should stay on the page.",
+  "pages": {
+    "flagstaff-family-food-center": "https://hotfood.org/find-food/",
+    "flagstaff-family-food-bank": "https://hotfood.org/find-food/",
+    "fffc-mobile-pantry": "https://hotfood.org/find-food/",
+    "flagstaff-shelter-services": "https://flagshelter.org/faq/",
+    "coconino-county-public-library": "https://www.flagstaffpubliclibrary.org/contact-us/hours-location"
+  },
+  "extra": {
+    "food-box-stops": {
+      "title": "Weekly food box stops (Free meals page)",
+      "url": "https://hotfood.org/find-food/",
+      "expect": ["Kinsey", "Station #23", "Leupp", "Killip", "Coconino Community College", "Station #32"]
+    }
+  }
+}
