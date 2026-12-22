@@ -1,0 +1,12 @@
+---
+// For someone who isn't safe at home: one tap swaps this page for the
+// weather, and Back won't return here. It can't clear the browser history,
+// so it says so.
+import type { Lang } from "../i18n";
+export interface Props { lang: Lang }
+const es = Astro.props.lang === "es";
+---
+<div class="leave">
+  <a class="btn btn-ghost" href="https://forecast.weather.gov/MapClick.php?lat=35.1983&lon=-111.6513" onclick="location.replace(this.href);return false">{es ? "Salir de esta página ya" : "Leave this page fast"}</a>
+  <p>{es ? "Abre el pronóstico del tiempo. No borra el historial de su teléfono." : "Opens the weather forecast. It doesn't clear your phone's history."}</p>
+</div>

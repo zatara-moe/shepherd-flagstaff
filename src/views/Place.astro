@@ -1,7 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ResourceCard from "../components/ResourceCard.astro";
-import Back from "../components/Back.astro";
+import ArtHead from "../components/ArtHead.astro";
+import LeaveFast from "../components/LeaveFast.astro";
+import { NEED_ART } from "../data/art";
 import CallBox from "../components/CallBox.astro";
 import Icon from "../components/Icon.astro";
 import { categoryById, catName } from "../categories";
@@ -47,12 +49,10 @@ const schema = [
 ];
 ---
 <Layout title={title} description={desc} schema={schema} og={`/og/${lang === "es" ? "es/" : ""}${d.category}.png`}>
-  <div class="w">
-    <Back lang={lang} href={lp(lang, `/${main.id}/`)} label={catName(main, lang)} />
-    <div class="page-h"><span class="page-ic"><Icon name={main.id} size={40} /></span><h1>{d.title}</h1></div>
-  </div>
-  <section style="padding-top:4px">
+  <ArtHead art={NEED_ART[d.category]} h1={d.title} lang={lang} backHref={lp(lang, `/${main.id}/`)} backLabel={catName(main, lang)} />
+  <section style="padding-top:20px">
     <div class="w">
+      {["sharon-manor", "domestic-violence-hotline"].includes(place.slug) && <LeaveFast lang={lang} />}
       <div class="place-grid">
       <div class="place-main">
       <ResourceCard place={place} main lang={lang} />

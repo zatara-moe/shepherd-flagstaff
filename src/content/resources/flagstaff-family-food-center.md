@@ -9,6 +9,7 @@ tag: "Walk-in"
 phone: "(928) 526-2211"
 phoneRaw: "9285262211"
 hours: "Hot dinner 4-5:30 pm daily. Sack lunch 10 am-2 pm daily."
+open: [{"days": ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"], "opens": "10:00", "closes": "14:00"}, {"days": ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"], "opens": "16:00", "closes": "17:30"}]
 address: "1903 N. 2nd St, Flagstaff"
 website: "https://hotfood.org"
 order: 1

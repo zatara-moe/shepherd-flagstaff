@@ -15,7 +15,6 @@ export const NEEDS: Record<string, NeedPage> = {
     desc: "Free hot meals every day, emergency food boxes, WIC, SNAP and senior lunches in Flagstaff, Arizona. Where to go today, hours, and a number to call.",
     h1: "Food", intro: "A free hot meal today, food boxes to take home, and help buying groceries.",
     tips: [
-      "Hungry right now? Flagstaff Family Food Center serves a free hot dinner every day, 4-5:30 pm, at 1903 N. 2nd St, and sack lunches from 10 am to 2 pm. No paperwork.",
       "Sunshine Rescue Mission serves three meals a day, open to anyone: 7 am, noon and 6 pm.",
       "Have kids with you? There are free games on our For kids and families page to pass the wait.",
     ],
@@ -30,7 +29,6 @@ export const NEEDS: Record<string, NeedPage> = {
     desc: "Emergency shelters in Flagstaff, Arizona open tonight: Flagstaff Shelter Services (24/7), Sunshine Rescue Mission, Hope Cottage for women and children, and housing help.",
     h1: "A place to sleep", intro: "A safe place tonight, and help finding a home after that.",
     tips: [
-      "Flagstaff Shelter Services is open 24 hours for adults 18 and older. Check-in begins at 4:30 pm. Call ahead: (928) 225-2533.",
       "Women with children: call Hope Cottage at (928) 774-9270.",
       "Not safe at home? Call the domestic violence hotline any time: (800) 799-7233.",
     ],
@@ -45,7 +43,6 @@ export const NEEDS: Record<string, NeedPage> = {
     desc: "For people sleeping outside, living in a car or passing through Flagstaff, Arizona: meals, 24-hour shelter, outreach workers, free Narcan, library wifi, bus and train stations, and your rights.",
     h1: "Outside or on the road", intro: "For anyone sleeping outside, living in a car or passing through town.",
     tips: [
-      "Warm place any hour: Flagstaff Shelter Services is open 24/7 at 4185 E. Huntington Dr.",
       "Free hot dinner every day, 4-5:30 pm, at 1903 N. 2nd St.",
       "Free wifi and computers during open hours at the downtown library, 300 W. Aspen Ave.",
       "Save this page to your home screen. It keeps working with no signal.",
@@ -70,7 +67,6 @@ export const NEEDS: Record<string, NeedPage> = {
     desc: "Help paying rent, APS and UniSource bills, and emergency costs in Flagstaff, Arizona. County human services, utility discounts, SNAP, AHCCCS and free tax prep.",
     h1: "Money and bills", intro: "Help with rent, power and gas bills, benefits and taxes.",
     tips: [
-      "Behind on rent or a bill? Call 211 first. They know which funds are open this week.",
       "APS and UniSource both have monthly discounts if your income is low. They're on this page.",
     ],
     faqs: [

@@ -1,7 +1,5 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Back from "../components/Back.astro";
-import Icon from "../components/Icon.astro";
 import ArtHead from "../components/ArtHead.astro";
 import { GUIDE_ART } from "../data/art";
 import FaqList from "../components/FaqList.astro";
@@ -34,10 +32,8 @@ const schema = [
 const waiting = (es ? PRAYERS_ES : PRAYERS).filter((p) => /wait for news|anxiety|esperando|ansiedad/.test(p.title));
 ---
 <Layout title={g.title} description={g.desc} schema={schema} fullNotice={g.slug === "flood"} og={`/og/${es ? "es/" : ""}safety-${g.slug}.png`}>
-  {art && <ArtHead art={art} h1={g.name} lang={lang} backHref={lp(lang, "/safety/")} backLabel={T.hub} />}
-  <div class="w" style={art ? "padding-top:18px" : undefined}>
-    {!art && <Back lang={lang} href={lp(lang, "/safety/")} label={T.hub} />}
-    {!art && <div class="page-h"><span class="page-ic"><Icon name={g.slug} size={40} /></span><h1>{g.name}</h1></div>}
+  <ArtHead art={art} h1={g.name} lang={lang} backHref={lp(lang, "/safety/")} backLabel={T.hub} />
+  <div class="w" style="padding-top:18px">
     <p class="sec-intro">{g.intro}</p>
   </div>
   <section style="padding-top:0">

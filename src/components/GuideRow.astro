@@ -1,23 +1,19 @@
 ---
-// A free guide on one of our sister sites, shown as a row in the same list
-// style as places, with that site's own icon.
+// A free guide on one of our sister sites. The whole row is one link, and it
+// is quieter than a place, so the places people can call stand out.
 import { SITE_ICON, type FamilyLink } from "../data/family";
 import { ui, type Lang } from "../i18n";
 export interface Props { link: FamilyLink; lang: Lang }
 const { link, lang } = Astro.props;
 const t = ui(lang);
-const open = lang === "es" ? "Abrir" : "Open";
 ---
-<li class="prow prow-guide">
-  <div class="prow-main prow-guide-main">
+<li class="prow-guide">
+  <a href={link.url} target="_blank" rel="noopener">
     <img class="site-ic" src={`/img/sites/${SITE_ICON[link.site]}`} width="40" height="40" alt="" />
-    <div>
-      <p class="prow-site">{link.site}</p>
-      <h3 class="prow-title">{link.title}</h3>
-      <p class="prow-sum">{link.line}</p>
-    </div>
-  </div>
-  <div class="prow-act">
-    <a class="btn btn-ghost" href={link.url} target="_blank" rel="noopener">{open} {link.site} <span aria-hidden="true">&nearr;</span><span class="sr-only">{t.opensTab}</span></a>
-  </div>
+    <span>
+      <span class="prow-title">{link.title}</span>
+      <span class="prow-sum">{link.line} <span class="prow-site">{link.site}</span></span>
+    </span>
+    <span class="guide-go" aria-hidden="true">&nearr;</span><span class="sr-only">{t.opensTab}</span>
+  </a>
 </li>

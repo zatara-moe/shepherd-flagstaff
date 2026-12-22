@@ -38,6 +38,7 @@ export const ART: Record<ArtName, Art> = {
     alt: { en: "A brick downtown street at night with string lights and one red door open", es: "Una calle de ladrillo en el centro, de noche, con luces y una puerta roja abierta" } },
 };
 
-// Which need page gets which picture. Needs not listed keep the plain heading.
-export const NEED_ART: Record<string, ArtName> = { food: "food", shelter: "shelter", money: "money", health: "health", talk: "talk", outside: "winter", kids: "kids" };
-export const GUIDE_ART: Record<string, ArtName> = { fire: "fire", flood: "flood", winter: "winter" };
+// Which need page gets which picture. "native" has none on purpose (see above).
+export const NEED_ART: Record<string, ArtName> = { food: "food", shelter: "shelter", money: "money", health: "health", talk: "talk", outside: "winter", kids: "kids",
+  legal: "money", work: "street", elders: "talk", veterans: "home", disability: "home", transport: "winter", phone: "home", pets: "home" };
+export const GUIDE_ART: Record<string, ArtName> = { fire: "fire", flood: "flood", winter: "winter", "power-and-water": "home" };

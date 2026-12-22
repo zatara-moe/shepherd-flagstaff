@@ -6,7 +6,6 @@ export const NEEDS_ES: Record<string, NeedPage> = {
     desc: "Comidas calientes gratis cada día, despensas de emergencia, WIC, SNAP y almuerzos para mayores en Flagstaff, Arizona. Dónde ir hoy, horarios y a quién llamar.",
     h1: "Comida", intro: "Una comida caliente gratis hoy, despensas para llevar a casa y ayuda para comprar comida.",
     tips: [
-      "¿Tiene hambre ahora? Flagstaff Family Food Center da una cena caliente gratis todos los días, de 4 a 5:30 pm, en 1903 N. 2nd St, y almuerzo para llevar de 10 am a 2 pm. No piden papeles.",
       "Sunshine Rescue Mission da tres comidas al día, abiertas a todos: 7 am, mediodía y 6 pm.",
       "¿Trae niños? Hay juegos gratis en nuestra página Para niños y familias para pasar la espera.",
     ],
@@ -21,7 +20,6 @@ export const NEEDS_ES: Record<string, NeedPage> = {
     desc: "Refugios abiertos hoy en Flagstaff, AZ: Flagstaff Shelter Services (24/7), Sunshine Rescue Mission, Hope Cottage para mujeres y niños, y ayuda con vivienda.",
     h1: "Un lugar para dormir", intro: "Un lugar seguro esta noche, y ayuda para encontrar un hogar después.",
     tips: [
-      "Flagstaff Shelter Services está abierto las 24 horas para adultos de 18 años o más. El registro empieza a las 4:30 pm. Llame antes: (928) 225-2533.",
       "Si es mujer con niños, llame a Hope Cottage al (928) 774-9270.",
       "¿No se siente a salvo en casa? Llame a la línea de violencia doméstica a cualquier hora: (800) 799-7233.",
     ],
@@ -36,7 +34,6 @@ export const NEEDS_ES: Record<string, NeedPage> = {
     desc: "¿Duerme afuera o vive en su carro en Flagstaff, AZ? Comidas, refugio 24 horas, ayuda en la calle, Narcan gratis, wifi, autobús, tren y sus derechos.",
     h1: "En la calle o de viaje", intro: "Para quien duerme afuera, vive en su carro o va de paso por la ciudad.",
     tips: [
-      "Un lugar caliente a cualquier hora: Flagstaff Shelter Services está abierto 24/7 en 4185 E. Huntington Dr.",
       "Cena caliente gratis todos los días, de 4 a 5:30 pm, en 1903 N. 2nd St.",
       "Wifi y computadoras gratis en el horario de la biblioteca del centro, 300 W. Aspen Ave.",
       "Guarde esta página en su pantalla de inicio. Sigue funcionando sin señal.",
@@ -61,7 +58,6 @@ export const NEEDS_ES: Record<string, NeedPage> = {
     desc: "Ayuda con la renta, recibos de APS y UniSource y gastos de emergencia en Flagstaff, AZ. Servicios del condado, descuentos, SNAP, AHCCCS e impuestos gratis.",
     h1: "Dinero y cuentas", intro: "Ayuda con la renta, la luz y el gas, beneficios e impuestos.",
     tips: [
-      "¿Está atrasado con la renta o un recibo? Llame primero al 211. Ellos saben qué fondos están abiertos esta semana.",
       "APS y UniSource tienen descuentos mensuales si sus ingresos son bajos. Están en esta página.",
     ],
     faqs: [

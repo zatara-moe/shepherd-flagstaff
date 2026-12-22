@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
-import Back from "../components/Back.astro";
+import ArtHead from "../components/ArtHead.astro";
 import Search from "../components/Search.astro";
 import Icon from "../components/Icon.astro";
 import { CATEGORIES, catName } from "../categories";
@@ -23,9 +23,8 @@ const T = es ? {
 };
 ---
 <Layout title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/all/") }], lang)]}>
-  <div class="w">
-    <Back lang={lang} />
-    <div class="page-h"><span class="page-ic"><Icon name="all" size={40} /></span><h1>{T.h1}</h1></div>
+  <ArtHead art="home" h1={T.h1} lang={lang} />
+  <div class="w" style="padding-top:18px">
     <p class="sec-intro">{T.intro}</p>
     <Search id="qa" placeholder={T.ph} lang={lang} />
     <div class="chips" style="margin:16px 0 4px">

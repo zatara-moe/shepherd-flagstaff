@@ -166,19 +166,39 @@ const graph = [
           var get = function (t) { return (parts.find(function (p) { return p.type === t; }) || {}).value; };
           var day = { Mon: "Mo", Tue: "Tu", Wed: "We", Thu: "Th", Fri: "Fr", Sat: "Sa", Sun: "Su" }[get("weekday")];
           var now = get("hour") + ":" + get("minute");
-          cards.forEach(function (c) {
-            var raw = c.getAttribute("data-open"), badge = c.querySelector(".open-badge");
-            if (!badge || !raw) return;
-            var open = raw === "247";
-            if (!open) {
-              try {
-                JSON.parse(raw).forEach(function (r) {
-                  if (r.days.indexOf(day) > -1 && now >= r.opens && now < r.closes) open = true;
-                });
-              } catch (e) { return; }
+          var es = document.documentElement.lang === "es";
+          var D = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"], di = D.indexOf(day);
+          var EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], ES = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+          var iso = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Phoenix" }).format(new Date()).split("-");
+          // Days many places close or keep short hours. We don't guess: we say to call.
+          function holiday(ahead) {
+            var x = new Date(Date.UTC(+iso[0], +iso[1] - 1, +iso[2] + ahead)), m = x.getUTCMonth() + 1, n = x.getUTCDate();
+            return (m === 12 && (n === 24 || n === 25)) || (m === 1 && n === 1) || (m === 7 && n === 4) || (m === 11 && x.getUTCDay() === 4 && n > 21 && n < 29);
+          }
+          function clock(v) { var h = +v.slice(0, 2), m = v.slice(3); return (h % 12 || 12) + (m === "00" ? "" : ":" + m) + (h < 12 ? " am" : " pm"); }
+          var CALL = es ? "Día festivo: llame antes" : "Holiday: call first";
+          function next(rows) {
+            for (var a = 0; a < 8; a++) {
+              var o = rows.filter(function (r) { return r.days.indexOf(D[(di + a) % 7]) > -1 && (a > 0 || r.opens > now); })
+                .map(function (r) { return r.opens; }).sort()[0];
+              if (!o) continue;
+              if (holiday(a)) return CALL;
+              var when = a === 0 ? "" : a === 1 ? (es ? "mañana " : "tomorrow ") : (es ? ES : EN)[(di + a) % 7] + " ";
+              return (es ? "Abre " : "Opens ") + when + clock(o);
             }
-            var es = document.documentElement.lang === "es";
-            badge.textContent = open ? (raw === "247" ? (es ? "Abierto 24/7" : "Open 24/7") : (es ? "Abierto ahora" : "Open now")) : (es ? "Cerrado ahora" : "Closed now");
+            return es ? "Cerrado ahora" : "Closed now";
+          }
+          cards.forEach(function (c) {
+            var raw = c.getAttribute("data-open"), badge = c.querySelector(".open-badge"), label, open = false;
+            if (!badge || !raw) return;
+            if (raw === "247") { open = true; label = es ? "Abierto 24/7" : "Open 24/7"; }
+            else {
+              try { var rows = JSON.parse(raw); } catch (e) { return; }
+              open = rows.some(function (r) { return r.days.indexOf(day) > -1 && now >= r.opens && now < r.closes; });
+              if (holiday(0)) { open = false; label = CALL; }
+              else label = open ? (es ? "Abierto ahora" : "Open now") : next(rows);
+            }
+            badge.textContent = label;
             badge.className = "open-badge " + (open ? "is-open" : "is-closed");
             badge.hidden = false;
           });

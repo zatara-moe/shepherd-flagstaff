@@ -10,7 +10,7 @@ import { GUIDES } from "../data/safety";
 import { GUIDES_ES } from "../data/safety.es";
 import { SITES } from "../data/family";
 import { SITES_ES } from "../data/family.es";
-import { ART, type ArtName } from "../data/art";
+import { ART, NEED_ART, type ArtName } from "../data/art";
 import { placesFor, faqSchema } from "../lib/site";
 import { lp, type Lang } from "../i18n";
 export interface Props { lang: Lang }
@@ -56,6 +56,8 @@ const SENTENCES = [
 ];
 const sites = es ? SITES_ES : SITES;
 const art = ART.home;
+// The six needs that can't wait get a picture; the rest are short tiles.
+const PICTURED: string[] = ["food", "shelter", "outside", "talk", "money", "health"];
 // The three things people need tonight, one tap from the top.
 const NOW = es ? [["/food/#today", "Comer hoy"], ["/shelter/#tonight", "Dormir adentro esta noche"], ["/talk/#now", "Hablar con alguien"]]
   : [["/food/#today", "Eat today"], ["/shelter/#tonight", "Sleep inside tonight"], ["/talk/#now", "Talk to someone"]];
@@ -67,7 +69,7 @@ const DOORS: { to: string; art: ArtName; en: string[]; es: string[] }[] = [
 const T = es ? {
   title: "Ayuda gratis en Flagstaff, AZ: comida, refugio, renta, crisis",
   desc: `Ayuda gratis en Flagstaff, Arizona, revisada a mano: ${all.length} lugares para comida, refugio, renta y cuentas, clínicas, ayuda legal, líneas de crisis y más.`,
-  h1: "¿Qué necesita?", lead: "Ayuda gratis en Flagstaff. Cada lugar tiene su horario, un número para llamar y la fecha de la última revisión.",
+  h1: "¿Qué necesita?", lead: "Está en el lugar correcto. Aquí hay ayuda gratis en Flagstaff, con horarios y un número para llamar.",
   t1: ["Números de emergencia", "911, 988, líneas de crisis"], t2: ["Incendios, inundaciones y nieve", "Qué hacer, alertas, sacos de arena"],
   t3: ["Oración y calma", "Para un momento difícil"], t4: ["Para niños y familias", "Gratis, sin descargar"],
   moreH: "Más que días difíciles", moreI: "Para el resto de la vida, también gratis.",
@@ -78,7 +80,7 @@ const T = es ? {
 } : {
   title: "Free help in Flagstaff, AZ: food, shelter, rent, crisis",
   desc: `Free help in Flagstaff, Arizona, checked by hand: ${all.length} places for food, shelter, rent and bills, clinics, legal aid, crisis lines, veterans, families and more.`,
-  h1: "What do you need?", lead: "Free help in Flagstaff. Every place has its hours, a number to call, and the date we last checked it.",
+  h1: "What do you need?", lead: "You're in the right place. Here is free help in Flagstaff, with hours and a number to call.",
   t1: ["Emergency numbers", "911, 988, crisis lines"], t2: ["Fire, flood and snow", "What to do, alerts, sandbags"],
   t3: ["Prayer and quiet", "For a hard moment"], t4: ["For kids and families", "Free, no download"],
   moreH: "More than hard days", moreI: "For the rest of life, also free.",
@@ -101,22 +103,32 @@ const T = es ? {
         <ul class="hero-now" aria-label={es ? "Ayuda para hoy" : "Help for today"}>
           {NOW.map(([to, label]) => <li><a href={lp(lang, to)}>{label}</a></li>)}
         </ul>
+        <p class="hero-choose"><a href="#choose">{es ? "¿No sabe por dónde empezar? Le ayudamos a elegir" : "Not sure where to start? Help me choose"}</a></p>
         {T.esNote && <p class="es-note">{T.esNote}</p>}
       </div>
     </div>
   </div>
+  <div class="spill" aria-hidden="true"></div>
 
   <!-- Door one: "I know what I need." Every need as an app-style icon. -->
   <section style="padding-top:26px" id="needs">
     <div class="w">
       <h2 class="door-h">{es ? "Elija lo que necesita" : "Choose what you need"}</h2>
-      <p class="sec-intro">{es ? "Toque uno. Cada página está ordenada en secciones cortas." : "Tap one. Each page is sorted into short sections."}</p>
-      <ul class="needgrid">
-        {CATEGORIES.map((c) => (
+      <p class="sec-intro">{es ? "Cada lugar se revisa a mano, y la fecha aparece en cada uno." : "Every place is checked by hand, and shows the date."}</p>
+      <ul class="picgrid">
+        {CATEGORIES.filter((c) => PICTURED.includes(c.id)).map((c) => { const a = ART[NEED_ART[c.id]]; return (
+          <li><a href={lp(lang, `/${c.id}/`)} class="door night">
+            <img src={`/img/art/${a.file}${a.sm ? "-sm" : ""}.webp`} width={a.sm ?? a.w} height={Math.round(((a.sm ?? a.w) * a.h) / a.w)} alt="" loading="lazy" decoding="async" style={`object-position:${a.pos}`} />
+            <span class="door-name">{catName(c, lang)}</span>
+            <span class="door-sub">{countFor(c.id)} {T.places}</span>
+          </a></li>
+        ); })}
+      </ul>
+      <ul class="needgrid needgrid-sm">
+        {CATEGORIES.filter((c) => !PICTURED.includes(c.id)).map((c) => (
           <li><a href={lp(lang, `/${c.id}/`)} class="needtile">
-            <span class="needtile-ic"><Icon name={c.id} size={34} /></span>
+            <span class="needtile-ic"><Icon name={c.id} size={28} /></span>
             <span class="needtile-name">{catName(c, lang)}</span>
-            <span class="needtile-n">{countFor(c.id)} {T.places}</span>
           </a></li>
         ))}
       </ul>
@@ -133,7 +145,7 @@ const T = es ? {
   <!-- Door two: "Help me choose." Pick the sentence that's true for you. -->
   <section>
     <div class="w">
-      <div class="chooser">
+      <div class="chooser" id="choose">
         <p class="chooser-k">{es ? "Ayúdeme a elegir" : "Help me choose"}</p>
         <h2>{es ? "¿No sabe por dónde empezar?" : "Not sure where to start?"}</h2>
         <p class="sec-intro">{es ? "Elija la frase que es cierta para usted ahora. Le llevamos directo a la sección correcta." : "Pick the sentence that's true for you right now. It takes you straight to the right section."}</p>

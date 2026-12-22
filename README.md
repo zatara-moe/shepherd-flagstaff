@@ -16,6 +16,7 @@ Version 4.1 (December 2026). Built with Astro.
 | `src/data/needs.ts` | Each need page's title, intro, tips and questions. |
 | `src/data/safety.ts` | Flood, fire, snow and outage guides, and emergency notices. |
 | `src/data/family.ts` | Links to our other free sites, their icons, and the lists on the hard hours, kids and Around Flagstaff pages. |
+| `src/data/start.ts` | The "start here" box at the top of the six most urgent need pages: one place, one sentence. |
 | `src/data/art.ts` | The open-door pictures: which page gets which, the crop, and the description in both languages. |
 | `src/pages/` | Home, need pages, a page per place, safety, emergency, prayer, kids' games, free things to do, about. |
 | `scripts/prebuild.mjs` | The guards, and the llms.txt writer. Runs before every build. |
