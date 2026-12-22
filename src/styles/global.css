@@ -927,9 +927,6 @@ h1 { font-size: var(--fs-3xl); }
 .needtile-n { font-size: var(--fs-xs); color: var(--ink3); align-self: start; margin-top: 2px; }
 @media (min-width: 640px) { .needgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 960px) { .needgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.also { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; }
-.also-h { font-size: var(--fs-sm); font-weight: 700; color: var(--ink3); }
-.also .chip { background: var(--paper); }
 
 /* Home: door two, "Help me choose" (like HfA's need finder). */
 .chooser { background: var(--paper); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); padding: 20px var(--pad); }
@@ -940,12 +937,6 @@ h1 { font-size: var(--fs-3xl); }
   padding: 8px 14px; border: 1px solid var(--border); border-radius: var(--r-btn); background: var(--bg); font-weight: 700; color: var(--ink); }
 .chooser-list a:hover { border-color: var(--sage); background: var(--paper); }
 .chooser-list .go { color: var(--sage-dk); font-size: 20px; }
-.chooser-list li.more { display: none; }
-.chooser-more { margin-top: 10px; }
-.chooser-more summary { cursor: pointer; list-style: none; display: inline-flex; min-height: 44px; align-items: center; font-weight: 700; color: var(--sage-dk); text-decoration: underline; text-underline-offset: 3px; }
-.chooser-more summary::-webkit-details-marker { display: none; }
-.chooser:has(.chooser-more[open]) li.more { display: block; }
-.chooser:has(.chooser-more[open]) .chooser-more { display: none; }
 @media (min-width: 768px) { .chooser-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .chooser { padding: 28px; } }
 /* Every need tile the same height, row to row. */
 .needgrid { grid-auto-rows: 1fr; }
@@ -1121,3 +1112,12 @@ h1 { font-size: var(--fs-3xl); }
 .quick-p { margin: 0 0 8px; line-height: 1.5; color: var(--ink); }
 .warn-box { border-left: 4px solid var(--rust); text-align: left; margin-bottom: 18px; }
 .start-more a { display: inline-block; padding: 10px 0 4px; color: var(--sage-dk); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Home: tonight ---------- */
+.tonight { padding-top: 26px; }
+.tonight-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: var(--gap); }
+.tonight-list .door { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; padding: 0; }
+.tonight-list .door img { width: 112px; height: 100%; min-height: 104px; max-height: 132px; }
+.tonight-copy { padding: 14px 0; }
+.tonight-copy .door-name, .tonight-copy .door-sub { padding-top: 0; }
+@media (min-width: 640px) { .tonight-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
