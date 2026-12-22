@@ -915,19 +915,7 @@ h1 { font-size: var(--fs-3xl); }
   .prow { grid-template-columns: minmax(0, 1fr) 17rem; gap: 28px; align-items: start; padding: 20px 24px; }
   .prow-links { justify-content: center; }
 }
-/* Home: door one, every need as an app-style icon (like HfA's site grid). */
 .door-h { font-size: 26px; margin: 0 0 4px; }
-.needgrid { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
-.needtile { display: grid; grid-template-columns: 52px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px; align-items: center;
-  height: 100%; min-height: 76px; padding: 12px; background: var(--paper); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); }
-.needtile:hover { border-color: var(--sage); }
-.needtile-ic { grid-row: span 2; width: 52px; height: 52px; border-radius: 13px; background: var(--bg); display: inline-flex; align-items: center; justify-content: center; }
-.needtile-ic .ic { width: 34px; height: 34px; }
-.needtile-name { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.25; align-self: end; }
-.needtile-n { font-size: var(--fs-xs); color: var(--ink3); align-self: start; margin-top: 2px; }
-@media (min-width: 640px) { .needgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 960px) { .needgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-
 /* Home: door two, "Help me choose" (like HfA's need finder). */
 .chooser { background: var(--paper); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); padding: 20px var(--pad); }
 .chooser-k { font-size: var(--fs-sm); font-weight: 700; color: var(--honey-dk); margin: 0 0 2px; }
@@ -938,22 +926,6 @@ h1 { font-size: var(--fs-3xl); }
 .chooser-list a:hover { border-color: var(--sage); background: var(--paper); }
 .chooser-list .go { color: var(--sage-dk); font-size: 20px; }
 @media (min-width: 768px) { .chooser-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .chooser { padding: 28px; } }
-/* Every need tile the same height, row to row. */
-.needgrid { grid-auto-rows: 1fr; }
-/* Phones: need tiles stack icon over name, like apps on a home screen,
-   so long names never squeeze. */
-@media (max-width: 639px) {
-  .needtile { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; }
-  .needtile-ic { width: 48px; height: 48px; }
-  .needtile-name { font-size: 15px; }
-  .needtile-n { margin-top: -4px; }
-}
-@media (max-width: 639px) {
-  .needgrid { grid-auto-rows: auto; }
-  .needtile { min-height: 132px; }
-  .needtile-name, .needtile-n { align-self: flex-start; text-align: left; }
-}
-
 /* =================================================================
    v4.1 the open door at night
    One picture idea on every page: gold line on night, red only for the
@@ -1006,17 +978,7 @@ h1 { font-size: var(--fs-3xl); }
 }
 
 /* The three doors on the home page. */
-.doors { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: var(--gap); }
-.door { display: block; height: 100%; border-radius: var(--r); overflow: hidden; border: 1px solid #33383c; padding-bottom: 16px; }
-.door:hover, .door:focus-visible { border-color: #d9a75c; }
-.door img { display: block; width: 100%; height: 168px; object-fit: cover; }
-.door-name { display: block; font-family: var(--display); font-size: 20px; font-weight: 600; line-height: 1.25; padding: 14px var(--pad) 0; }
-.door-sub { display: block; font-size: var(--fs-base); color: var(--ink3); line-height: 1.4; padding: 4px var(--pad) 0; }
-@media (min-width: 760px) { .doors { grid-template-columns: repeat(3, minmax(0, 1fr)); } .door img { height: 190px; } }
-
-.tlink { color: var(--sage-dk); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
-.linklist .site-ic { width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; }
-@media print { .arthead-pic, .hero-art, .doors { display: none; } .night { background: none; color: #000; --ink: #000; } }
+@media print { .arthead-pic, .hero-art { display: none; } .night { background: none; color: #000; --ink: #000; } }
 
 /* =================================================================
    v4.2 comfort pass
@@ -1059,21 +1021,8 @@ h1 { font-size: var(--fs-3xl); }
 .prow-site { font-weight: 700; color: var(--ink3); white-space: nowrap; }
 .guide-go { color: var(--sage-dk); font-weight: 700; }
 
-/* Home: six pictured needs, then short tiles. */
 .hero-choose { margin: 14px 0 0; }
 .hero-choose a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sage-dk); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.picgrid { list-style: none; margin: 14px 0 var(--gap); padding: 0; display: grid; gap: var(--gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.picgrid .door { padding-bottom: 12px; }
-.picgrid .door img { height: 112px; }
-.picgrid .door-name { font-size: 17px; padding: 10px 12px 0; }
-.picgrid .door-sub { font-size: var(--fs-sm); padding: 2px 12px 0; }
-.needgrid-sm { margin-top: 0; }
-.needgrid-sm .needtile { display: flex; flex-direction: row; align-items: center; gap: 10px; min-height: 64px; padding: 10px 12px; }
-.needgrid-sm .needtile-ic { width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; }
-.needgrid-sm .needtile-ic .ic { width: 26px; height: 26px; }
-.needgrid-sm .needtile-name { align-self: center; overflow-wrap: anywhere; min-width: 0; }
-@media (min-width: 640px) { .picgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .picgrid .door img { height: 150px; } }
-@media (min-width: 960px) { .needgrid-sm { grid-template-columns: repeat(5, minmax(0, 1fr)); } .picgrid .door img { height: 168px; } }
 
 /* The last box on a page: a lantern, and a person who answers. */
 .callbox { position: relative; overflow: hidden; background: #16181a !important; border-color: #33383c !important; text-align: left; margin-top: 24px; }
@@ -1089,8 +1038,6 @@ h1 { font-size: var(--fs-3xl); }
 /* Phones: a shorter header, so help starts higher up. */
 @media (max-width: 767px) { .top-in { padding: 9px 20px 7px; } .tool { min-height: 50px; } }
 @media print { .callbox img, .spill, .leave { display: none; } }
-.needgrid-sm .needtile-name { font-size: 14.5px; overflow-wrap: break-word; hyphens: auto; }
-@media (max-width: 639px) { .needgrid-sm .needtile { padding: 10px; gap: 8px; } .needgrid-sm .needtile-ic { width: 34px; height: 34px; } }
 .cards { display: grid; }
 .place-grid + h2 { margin-top: 32px; margin-bottom: 12px; }
 
@@ -1113,26 +1060,14 @@ h1 { font-size: var(--fs-3xl); }
 .warn-box { border-left: 4px solid var(--rust); text-align: left; margin-bottom: 18px; }
 .start-more a { display: inline-block; padding: 10px 0 4px; color: var(--sage-dk); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
-/* ---------- Home: tonight ---------- */
-.tonight { padding-top: 26px; }
-.tonight-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: var(--gap); }
-.tonight-list .door { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; padding: 0; }
-.tonight-pic { display: block; align-self: stretch; overflow: hidden; }
-/* Closer in on the stove and the pots, so they read at this size. */
-.tonight-list .door img { width: 100%; height: 100%; min-height: 112px; max-height: 140px; transform: scale(1.3); }
-.tonight-copy { padding: 14px 0; }
-.tonight-copy .door-name, .tonight-copy .door-sub { padding-top: 0; }
-@media (min-width: 640px) { .tonight-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
 /* ---------- Gold icons: each one brings its own night tile ---------- */
-.needtile-ic, .cat-icon, .page-ic { background: none !important; border: 0; box-shadow: none; }
-.needtile-ic .ic, .needgrid-sm .needtile-ic .ic, .cat-icon .ic, .page-ic .ic { width: 100%; height: 100%; }
+.cat-icon, .page-ic { background: none !important; border: 0; box-shadow: none; }
+.cat-icon .ic, .page-ic .ic { width: 100%; height: 100%; }
 .tile-ic { width: 44px; height: 44px; margin-bottom: 6px; }
 .h-ic .ic { width: 36px; height: 36px; }
 .chip .ic { width: 26px; height: 26px; }
 .chooser-list a { grid-template-columns: 38px minmax(0, 1fr) auto; }
 .chooser-list .ic { width: 38px; height: 38px; }
-@media (min-width: 960px) { .tonight-list .door { grid-template-columns: 172px minmax(0, 1fr); } }
 /* Long Spanish buttons wrap on small phones instead of pushing the page wide. */
 @media (max-width: 380px) { .actions, .actions-3 { min-width: 0; } main .btn { min-width: 0; max-width: 100%; white-space: normal; } }
 
@@ -1151,3 +1086,29 @@ h1 { font-size: var(--fs-3xl); }
 .card-badges { max-width: 60%; }
 .card-badges .tag { white-space: normal; }
 .guide-side .btn { white-space: normal; min-width: 0; }
+
+/* ---------- Home: every need as a plain row, in four named groups ---------- */
+.needcols { display: grid; gap: 22px 20px; margin-top: 16px; }
+.needcol h3 { font-family: var(--body); font-size: var(--fs-base); font-weight: 700; color: var(--honey-dk); margin: 0 0 8px; }
+.needcol ul, .linkrow { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.linkrow { margin-top: 14px; }
+.needrow { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; height: 100%; min-height: 64px; padding: 10px 12px;
+  background: var(--paper); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); }
+.needrow:hover, .needrow:focus-visible { border-color: var(--sage); }
+.needrow .ic { width: 40px; height: 40px; }
+.needrow-name { display: block; font-size: 17px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+.needrow-sub { display: block; font-size: var(--fs-sm); line-height: 1.35; color: var(--ink3); margin-top: 2px; }
+@media (min-width: 640px) {
+  .needcols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .linkrow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .linkrow-2, .linkrow-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .needcols { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .linkrow-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .needrow { min-height: 84px; }
+  #needs { padding-top: 34px; }
+  /* A smaller cabin, so the list of needs starts on the first screen. */
+  .hero-home .hero-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .hero-home .hero-art img { max-height: 300px; }
+}

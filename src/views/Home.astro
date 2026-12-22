@@ -5,18 +5,17 @@ import Search from "../components/Search.astro";
 import FaqList from "../components/FaqList.astro";
 import CallBox from "../components/CallBox.astro";
 import Icon from "../components/Icon.astro";
-import { CATEGORIES, catName } from "../categories";
+import { CATEGORIES, GROUPS, catName, groupName } from "../categories";
 import { GUIDES } from "../data/safety";
 import { GUIDES_ES } from "../data/safety.es";
-import { ART, NEED_ART, type ArtName } from "../data/art";
-import { placesFor, faqSchema } from "../lib/site";
+import { ART } from "../data/art";
+import { faqSchema } from "../lib/site";
 import { lp, type Lang } from "../i18n";
 export interface Props { lang: Lang }
 const { lang } = Astro.props;
 const es = lang === "es";
 
 const all = await getCollection("resources");
-const countFor = (id: string) => placesFor(all, id).length;
 
 // Visible on the page and fed to FAQPage schema from this one list.
 const FAQS = es ? [
@@ -48,19 +47,17 @@ const SENTENCES = [
   { en: "Someone close to me has died", es: "Murió alguien cercano a mí", to: "/hard-hours/", icon: "quiet" },
 ];
 const art = ART.home;
-// The six needs that can't wait get a picture; the rest are short tiles.
-const PICTURED: string[] = ["food", "shelter", "outside", "talk", "money", "health"];
 // The three things people need tonight, one tap from the top.
 const NOW = es ? [["/food/#today", "Comer hoy"], ["/shelter/#tonight", "Dormir adentro esta noche"], ["/talk/#now", "Hablar con alguien"]]
   : [["/food/#today", "Eat today"], ["/shelter/#tonight", "Sleep inside tonight"], ["/talk/#now", "Talk to someone"]];
-const TONIGHT: { to: string; art: ArtName; en: string[]; es: string[] }[] = [
-  { to: "/free-meals/", art: "meals", en: ["Free meals, by day", "Where to eat today, with times"], es: ["Comidas gratis, día por día", "Dónde comer hoy, con horarios"] },
-  { to: "/warm-tonight/", art: "warm", en: ["Get warm tonight", "Places to come in from the cold"], es: ["Calentarse esta noche", "Lugares para entrar del frío"] },
+const TONIGHT: { to: string; icon: string; en: string[]; es: string[] }[] = [
+  { to: "/free-meals/", icon: "food", en: ["Free meals, by day", "Where to eat today, with times"], es: ["Comidas gratis, día por día", "Dónde comer hoy, con horarios"] },
+  { to: "/warm-tonight/", icon: "winter", en: ["Get warm tonight", "Places to come in from the cold"], es: ["Calentarse esta noche", "Lugares para entrar del frío"] },
 ];
-const DOORS: { to: string; art: ArtName; en: string[]; es: string[] }[] = [
-  { to: "/hard-hours/", art: "hours", en: ["For the hard hours", "Grief, illness, caring for someone, prayer"], es: ["Para las horas difíciles", "Duelo, enfermedad, cuidar a alguien, oración"] },
-  { to: "/kids-corner/", art: "kids", en: ["For kids and families", "Calm games, stories, help for mothers"], es: ["Para niños y familias", "Juegos tranquilos, cuentos, ayuda para mamás"] },
-  { to: "/free/", art: "street", en: ["Around Flagstaff", "Free things to do, local art, trails"], es: ["Por Flagstaff", "Cosas gratis para hacer, arte local, senderos"] },
+const DOORS: { to: string; icon: string; en: string[]; es: string[] }[] = [
+  { to: "/hard-hours/", icon: "quiet", en: ["For the hard hours", "Grief, illness, caring for someone, prayer"], es: ["Para las horas difíciles", "Duelo, enfermedad, cuidar a alguien, oración"] },
+  { to: "/kids-corner/", icon: "kids-corner", en: ["For kids and families", "Calm games, stories, help for mothers"], es: ["Para niños y familias", "Juegos tranquilos, cuentos, ayuda para mamás"] },
+  { to: "/free/", icon: "free", en: ["Around Flagstaff", "Free things to do, local art, trails"], es: ["Por Flagstaff", "Cosas gratis para hacer, arte local, senderos"] },
 ];
 const T = es ? {
   title: "Ayuda gratis en Flagstaff, AZ: comida, refugio, renta, crisis",
@@ -68,7 +65,6 @@ const T = es ? {
   h1: "¿Qué necesita?", lead: "Está en el lugar correcto. Aquí hay ayuda gratis en Flagstaff, con horarios y un número para llamar.",
   moreH: "Más que días difíciles", moreI: "Para el resto de la vida, también gratis.",
   safeH: "Listos para incendios, inundaciones y nieve", safeI: "Qué hacer y dónde están los avisos oficiales.",
-  places: "lugares",
   esNote: "Muchos lugares atienden solo en inglés. El 211 tiene personal que habla español y le puede ayudar.",
 } : {
   title: "Shepherd Flagstaff: free help with food, shelter and rent",
@@ -76,7 +72,7 @@ const T = es ? {
   h1: "What do you need?", lead: "You're in the right place. Here is free help in Flagstaff, with hours and a number to call.",
   moreH: "More than hard days", moreI: "For the rest of life, also free.",
   safeH: "Ready for fire, flood and snow", safeI: "What to do, and where the official updates are.",
-  places: "places", esNote: "",
+  esNote: "",
 };
 ---
 <Layout title={T.title} description={T.desc} schema={[faqSchema(FAQS)]} fullNotice og={es ? "/og/es/home.png" : "/og/home.png"}>
@@ -100,42 +96,35 @@ const T = es ? {
   </div>
   <div class="spill" aria-hidden="true"></div>
 
-  <!-- Tonight: the two pages people need most in the cold months. -->
-  <section class="tonight" id="tonight">
-    <div class="w">
-      <h2 class="door-h">{es ? "Hoy y esta noche en Flagstaff" : "Today and tonight in Flagstaff"}</h2>
-      <ul class="tonight-list">
-        {TONIGHT.map((d) => { const a = ART[d.art]; return (
-          <li><a href={lp(lang, d.to)} class="door night">
-            <span class="tonight-pic"><img src={`/img/art/${a.file}${a.sm ? "-sm" : ""}.webp`} width={a.sm ?? a.w} height={Math.round(((a.sm ?? a.w) * a.h) / a.w)} alt="" decoding="async" style={`object-position:${a.pos};transform-origin:${a.pos}`} /></span>
-            <span class="tonight-copy"><span class="door-name">{d[lang][0]}</span><span class="door-sub">{d[lang][1]}</span></span>
-          </a></li>
-        ); })}
-      </ul>
-    </div>
-  </section>
-
-  <!-- "I know what I need." Every need, once. -->
+  <!-- "I know what I need." Every need, once, in words. The only picture on
+       this page is the cabin; each need's own picture opens its page. -->
   <section id="needs">
     <div class="w">
       <h2 class="door-h">{es ? "Elija lo que necesita" : "Choose what you need"}</h2>
-      <p class="sec-intro">{es ? "Cada lugar se revisa a mano, y la fecha aparece en cada uno." : "Every place is checked by hand, and shows the date."}</p>
-      <ul class="picgrid">
-        {CATEGORIES.filter((c) => PICTURED.includes(c.id)).map((c) => { const a = ART[NEED_ART[c.id]]; return (
-          <li><a href={lp(lang, `/${c.id}/`)} class="door night">
-            <img src={`/img/art/${a.file}${a.sm ? "-sm" : ""}.webp`} width={a.sm ?? a.w} height={Math.round(((a.sm ?? a.w) * a.h) / a.w)} alt="" loading="lazy" decoding="async" style={`object-position:${a.pos}`} />
-            <span class="door-name">{catName(c, lang)}</span>
-            <span class="door-sub">{countFor(c.id)} {T.places}</span>
-          </a></li>
-        ); })}
-      </ul>
-      <ul class="needgrid needgrid-sm">
-        {CATEGORIES.filter((c) => !PICTURED.includes(c.id)).map((c) => (
-          <li><a href={lp(lang, `/${c.id}/`)} class="needtile">
-            <span class="needtile-ic"><Icon name={c.id} size={28} /></span>
-            <span class="needtile-name">{catName(c, lang).replace("neurodiver", "neuro\u00ADdiver")}</span>
-          </a></li>
+      <div class="needcols">
+        {GROUPS.map((g) => (
+          <div class="needcol">
+            <h3 id={`g-${g.id}`}>{groupName(g, lang)}</h3>
+            <ul aria-labelledby={`g-${g.id}`}>
+              {CATEGORIES.filter((c) => c.group === g.id).map((c) => (
+                <li><a href={lp(lang, `/${c.id}/`)} class="needrow">
+                  <Icon name={c.id} size={40} />
+                  <span><span class="needrow-name">{catName(c, lang)}</span><span class="needrow-sub">{es ? c.es.sub : c.sub}</span></span>
+                </a></li>
+              ))}
+            </ul>
+          </div>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tonight: the two pages people need most in the cold months. -->
+  <section id="tonight">
+    <div class="w">
+      <h2>{es ? "Hoy y esta noche en Flagstaff" : "Today and tonight in Flagstaff"}</h2>
+      <ul class="linkrow linkrow-2">
+        {TONIGHT.map((d) => <li><a href={lp(lang, d.to)} class="needrow"><Icon name={d.icon} size={40} /><span><span class="needrow-name">{d[lang][0]}</span><span class="needrow-sub">{d[lang][1]}</span></span></a></li>)}
       </ul>
     </div>
   </section>
@@ -162,14 +151,8 @@ const T = es ? {
     <div class="w">
       <h2>{T.moreH}</h2>
       <p class="sec-intro">{T.moreI}</p>
-      <ul class="doors">
-        {DOORS.map((d) => (
-          <li><a class="door night" href={lp(lang, d.to)}>
-            <img src={`/img/art/${ART[d.art].file}-sm.webp`} width={ART[d.art].sm} height={Math.round((ART[d.art].sm! * ART[d.art].h) / ART[d.art].w)} alt="" loading="lazy" decoding="async" style={`object-position:${ART[d.art].pos}`} />
-            <span class="door-name">{es ? d.es[0] : d.en[0]}</span>
-            <span class="door-sub">{es ? d.es[1] : d.en[1]}</span>
-          </a></li>
-        ))}
+      <ul class="linkrow">
+        {DOORS.map((d) => <li><a href={lp(lang, d.to)} class="needrow"><Icon name={d.icon} size={40} /><span><span class="needrow-name">{d[lang][0]}</span><span class="needrow-sub">{d[lang][1]}</span></span></a></li>)}
       </ul>
     </div>
   </section>
@@ -178,11 +161,9 @@ const T = es ? {
     <div class="w">
       <h2>{T.safeH}</h2>
       <p class="sec-intro">{T.safeI}</p>
-      <div class="tiles">
-        {guides.map((g) => (
-          <a href={lp(lang, `/safety/${g.slug}/`)} class="tile"><Icon name={g.slug} size={34} class="tile-ic" /><span class="tile-name">{g.name}</span><span class="tile-sub">{g.short}</span></a>
-        ))}
-      </div>
+      <ul class="linkrow linkrow-4">
+        {guides.map((g) => <li><a href={lp(lang, `/safety/${g.slug}/`)} class="needrow"><Icon name={g.slug} size={40} /><span><span class="needrow-name">{g.name}</span><span class="needrow-sub">{g.short}</span></span></a></li>)}
+      </ul>
     </div>
   </section>
 
