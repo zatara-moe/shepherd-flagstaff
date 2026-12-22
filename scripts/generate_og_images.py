@@ -16,7 +16,7 @@ COL={"green":("#e3f0db","#3b6d11"),"blue":("#ddeaf7","#185fa5"),"sienna":("#f6e1
 "plum":("#f0e0ee","#7a2f6e"),"gray":("#e8e8e4","#4a4a44"),"cyan":("#d6eff2","#17646f"),"honey":("#f4e4c8","#845d25"),"rust":("#f4d8c8","#8a3a1a"),"sage":("#d8e5cf","#3a5a2a")}
 def card(path, title, sub, color, lang):
     W,H=1200,630; im=Image.new("RGB",(W,H),"#f4f1ea"); d=ImageDraw.Draw(im)
-    d.rectangle([0,0,W,14],fill="#4f6f42")
+    d.rectangle([0,0,W,14],fill="#c08a3e")
     bg,fg=COL[color]
     # wordmark
     # Dec 2026 logo: the open door with the Peaks roofline
@@ -24,7 +24,7 @@ def card(path, title, sub, color, lang):
     im.paste(mark,(64,36),mark)
     d.text((128,44),"Shepherd",font=font("fraunces-latin-500-normal.ttf",40),fill="#1a1a1a")
     w=d.textlength("Shepherd ",font=font("fraunces-latin-500-normal.ttf",40))
-    d.text((128+w,44),"Flagstaff",font=font("fraunces-latin-600-normal.ttf",40),fill="#4f6f42")
+    d.text((128+w,44),"Flagstaff",font=font("fraunces-latin-600-normal.ttf",40),fill="#845d25")
     # color chip
     d.rounded_rectangle([72,150,72+18,150+300],radius=9,fill=fg)
     # title
@@ -65,7 +65,7 @@ def art_card(path, title, sub, art, lang):
     mark=Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"og-mark.png")).convert("RGBA")
     im.paste(mark,(64,52),mark)
     serif="source-serif-4-latin-600-normal.ttf"; wf=font(serif,36)
-    d.text((128,60),"Shepherd",font=wf,fill="#f1eee7"); d.text((128+d.textlength("Shepherd ",font=wf),60),"Flagstaff",font=wf,fill="#9cc489")
+    d.text((128,60),"Shepherd",font=wf,fill="#f1eee7"); d.text((128+d.textlength("Shepherd ",font=wf),60),"Flagstaff",font=wf,fill="#e2b876")
     def fit(text,fnt,maxw):
         lines=[""]
         for word in text.split():

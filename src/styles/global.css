@@ -560,7 +560,7 @@ h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.2px; }
 .wm-badge svg { width: 38px; height: 38px; color: #f4f1ea; }
 .wm-text { display: flex; flex-direction: column; line-height: 1.1; }
 .wm-name { font-family: var(--display); font-size: 21px; font-weight: 600; color: var(--ink); letter-spacing: -0.2px; }
-.wm-name b { font-weight: 700; color: var(--sage-dk); }
+.wm-name b { font-weight: 700; color: var(--honey-dk); }
 .wm-tag { font-family: var(--body); font-size: 12.5px; font-weight: 500; color: var(--ink3); margin-top: 3px; }
 .tools-row { border-top: 1px solid var(--border); }
 .tools-in { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); }
@@ -1121,3 +1121,12 @@ h1 { font-size: var(--fs-3xl); }
 .tonight-copy { padding: 14px 0; }
 .tonight-copy .door-name, .tonight-copy .door-sub { padding-top: 0; }
 @media (min-width: 640px) { .tonight-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Gold icons: each one brings its own night tile ---------- */
+.needtile-ic, .cat-icon, .page-ic { background: none !important; border: 0; box-shadow: none; }
+.needtile-ic .ic, .needgrid-sm .needtile-ic .ic, .cat-icon .ic, .page-ic .ic { width: 100%; height: 100%; }
+.tile-ic { width: 44px; height: 44px; margin-bottom: 6px; }
+.h-ic .ic { width: 36px; height: 36px; }
+.chip .ic { width: 26px; height: 26px; }
+.chooser-list a { grid-template-columns: 38px minmax(0, 1fr) auto; }
+.chooser-list .ic { width: 38px; height: 38px; }
