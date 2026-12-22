@@ -4,10 +4,8 @@ import Layout from "../layouts/Layout.astro";
 import Search from "../components/Search.astro";
 import FaqList from "../components/FaqList.astro";
 import CallBox from "../components/CallBox.astro";
-import Icon from "../components/Icon.astro";
-import { CATEGORIES, GROUPS, catName, groupName } from "../categories";
-import { GUIDES } from "../data/safety";
-import { GUIDES_ES } from "../data/safety.es";
+import RowPanel from "../components/RowPanel.astro";
+import { CATEGORIES, catName } from "../categories";
 import { ART } from "../data/art";
 import { faqSchema } from "../lib/site";
 import { lp, type Lang } from "../i18n";
@@ -35,7 +33,6 @@ const FAQS = es ? [
   { q: "How do I get emergency alerts for fire and flood in Flagstaff?", a: "Sign up for the Coconino County Emergency Notification System. It sends evacuation and flood alerts by call, text and email. During an emergency, the county call center is (928) 679-8525." },
   { q: "Is Shepherd Flagstaff free?", a: "Yes. It is free for everyone, and what you look at is your business. Every place is checked by hand, and the date it was last checked is shown on it." },
 ];
-const guides = es ? GUIDES_ES : GUIDES;
 // "Help me choose": each sentence opens the exact section that answers it.
 // Only the situations the needs above don't name.
 const SENTENCES = [
@@ -57,21 +54,21 @@ const TONIGHT: { to: string; icon: string; en: string[]; es: string[] }[] = [
 const DOORS: { to: string; icon: string; en: string[]; es: string[] }[] = [
   { to: "/hard-hours/", icon: "quiet", en: ["For the hard hours", "Grief, illness, caring for someone, prayer"], es: ["Para las horas difíciles", "Duelo, enfermedad, cuidar a alguien, oración"] },
   { to: "/kids-corner/", icon: "kids-corner", en: ["For kids and families", "Calm games, stories, help for mothers"], es: ["Para niños y familias", "Juegos tranquilos, cuentos, ayuda para mamás"] },
+  { to: "/safety/", icon: "safety", en: ["Fire, flood and snow", "What to do, and where official updates are"], es: ["Incendios, inundaciones y nieve", "Qué hacer y dónde están los avisos oficiales"] },
   { to: "/free/", icon: "free", en: ["Around Flagstaff", "Free things to do, local art, trails"], es: ["Por Flagstaff", "Cosas gratis para hacer, arte local, senderos"] },
 ];
+const row = (d: (typeof DOORS)[number]) => ({ href: lp(lang, d.to), icon: d.icon, name: d[lang][0], sub: d[lang][1] });
 const T = es ? {
   title: "Ayuda gratis en Flagstaff, AZ: comida, refugio, renta, crisis",
   desc: `Ayuda gratis en Flagstaff, Arizona, revisada a mano: ${all.length} lugares para comida, refugio, renta y cuentas, clínicas, ayuda legal, líneas de crisis y más.`,
   h1: "¿Qué necesita?", lead: "Está en el lugar correcto. Aquí hay ayuda gratis en Flagstaff, con horarios y un número para llamar.",
   moreH: "Más que días difíciles", moreI: "Para el resto de la vida, también gratis.",
-  safeH: "Listos para incendios, inundaciones y nieve", safeI: "Qué hacer y dónde están los avisos oficiales.",
   esNote: "Muchos lugares atienden solo en inglés. El 211 tiene personal que habla español y le puede ayudar.",
 } : {
   title: "Shepherd Flagstaff: free help with food, shelter and rent",
   desc: `Free help in Flagstaff, Arizona, checked by hand: ${all.length} places for food, shelter, rent and bills, clinics, legal aid, crisis lines, veterans, families and more.`,
   h1: "What do you need?", lead: "You're in the right place. Here is free help in Flagstaff, with hours and a number to call.",
   moreH: "More than hard days", moreI: "For the rest of life, also free.",
-  safeH: "Ready for fire, flood and snow", safeI: "What to do, and where the official updates are.",
   esNote: "",
 };
 ---
@@ -95,76 +92,14 @@ const T = es ? {
   </div>
   <div class="spill" aria-hidden="true"></div>
 
-  <!-- "I know what I need." Every need, once, in words. The only picture on
-       this page is the cabin; each need's own picture opens its page. -->
-  <section id="needs">
-    <div class="w">
-      <h2>{es ? "Elija lo que necesita" : "Choose what you need"}</h2>
-      <div class="needcols">
-        {GROUPS.map((g) => (
-          <div class="needcol">
-            <h3 id={`g-${g.id}`}>{groupName(g, lang)}</h3>
-            <ul aria-labelledby={`g-${g.id}`}>
-              {CATEGORIES.filter((c) => c.group === g.id).map((c) => (
-                <li><a href={lp(lang, `/${c.id}/`)} class="needrow">
-                  <Icon name={c.id} size={40} eager />
-                  <span><span class="needrow-name">{catName(c, lang)}</span><span class="needrow-sub">{es ? c.es.sub : c.sub}</span></span>
-                </a></li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <!-- Every list on this page is the same panel, so there is one thing to learn.
+       The only picture is the cabin; each need's own picture opens its page. -->
+  <RowPanel id="needs" eager title={es ? "Elija lo que necesita" : "Choose what you need"} line={es ? "Cada lugar se revisa a mano." : "Every place is checked by hand."}
+    rows={CATEGORIES.map((c) => ({ href: lp(lang, `/${c.id}/`), icon: c.id, name: catName(c, lang), sub: es ? c.es.sub : c.sub }))} />
+  <RowPanel id="tonight" title={es ? "Hoy y esta noche en Flagstaff" : "Today and tonight in Flagstaff"} line={es ? "Con horarios y direcciones." : "With times and addresses."} rows={TONIGHT.map(row)} />
+  <RowPanel id="choose" title={es ? "¿No sabe por dónde empezar?" : "Not sure where to start?"} line={es ? "Elija la frase que es cierta para usted ahora." : "Pick the sentence that's true for you right now."}
+    rows={SENTENCES.map((x) => ({ href: lp(lang, x.to), icon: x.icon, name: x[lang] }))} />
+  <RowPanel id="more" title={T.moreH} line={T.moreI} rows={DOORS.map(row)} />
 
-  <!-- Tonight: the two pages people need most in the cold months. -->
-  <section id="tonight">
-    <div class="w">
-      <h2>{es ? "Hoy y esta noche en Flagstaff" : "Today and tonight in Flagstaff"}</h2>
-      <ul class="linkrow linkrow-2">
-        {TONIGHT.map((d) => <li><a href={lp(lang, d.to)} class="needrow"><Icon name={d.icon} size={40} /><span><span class="needrow-name">{d[lang][0]}</span><span class="needrow-sub">{d[lang][1]}</span></span></a></li>)}
-      </ul>
-    </div>
-  </section>
-
-  <!-- "Help me choose." Pick the sentence that's true for you. -->
-  <section>
-    <div class="w">
-      <div class="chooser" id="choose">
-        <p class="chooser-k">{es ? "Ayúdeme a elegir" : "Help me choose"}</p>
-        <h2>{es ? "¿No sabe por dónde empezar?" : "Not sure where to start?"}</h2>
-        <p class="sec-intro">{es ? "Elija la frase que es cierta para usted ahora. Le llevamos directo a la sección correcta." : "Pick the sentence that's true for you right now. It takes you straight to the right section."}</p>
-        <ul class="chooser-list">
-          {SENTENCES.map((x) => (
-            <li><a href={lp(lang, x.to)}><Icon name={x.icon} size={28} /><span>{es ? x.es : x.en}</span><span class="go" aria-hidden="true">&rsaquo;</span></a></li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- More than hard days: one page each, for the rest of life. -->
-  <section>
-    <div class="w">
-      <h2>{T.moreH}</h2>
-      <p class="sec-intro">{T.moreI}</p>
-      <ul class="linkrow">
-        {DOORS.map((d) => <li><a href={lp(lang, d.to)} class="needrow"><Icon name={d.icon} size={40} /><span><span class="needrow-name">{d[lang][0]}</span><span class="needrow-sub">{d[lang][1]}</span></span></a></li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <div class="w">
-      <h2>{T.safeH}</h2>
-      <p class="sec-intro">{T.safeI}</p>
-      <ul class="linkrow linkrow-4">
-        {guides.map((g) => <li><a href={lp(lang, `/safety/${g.slug}/`)} class="needrow"><Icon name={g.slug} size={40} /><span><span class="needrow-name">{g.name}</span><span class="needrow-sub">{g.short}</span></span></a></li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section><div class="w"><FaqList faqs={FAQS} lang={lang} /></div></section>
+  <section><div class="w"><FaqList faqs={FAQS} lang={lang} line={es ? "Toque una pregunta para ver la respuesta." : "Tap a question to see the answer."} /></div></section>
 </Layout>

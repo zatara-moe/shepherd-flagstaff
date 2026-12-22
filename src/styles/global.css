@@ -916,16 +916,6 @@ h1 { font-size: var(--fs-3xl); }
   .prow { grid-template-columns: minmax(0, 1fr) 17rem; gap: 28px; align-items: start; padding: 20px 24px; }
   .prow-links { justify-content: center; }
 }
-/* Home: door two, "Help me choose" (like HfA's need finder). */
-.chooser { background: var(--paper); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); padding: 20px var(--pad); }
-.chooser-k { font-size: var(--fs-sm); font-weight: 700; color: var(--honey-dk); margin: 0 0 2px; }
-.chooser h2 { margin: 0 0 4px; }
-.chooser-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
-.chooser-list a { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 54px;
-  padding: 8px 14px; border: 1px solid var(--border); border-radius: var(--r-btn); background: var(--bg); font-weight: 700; color: var(--ink); }
-.chooser-list a:hover { border-color: var(--sage); background: var(--paper); }
-.chooser-list .go { color: var(--sage-dk); font-size: 20px; }
-@media (min-width: 768px) { .chooser-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .chooser { padding: 28px; } }
 /* =================================================================
    v4.1 the open door at night
    One picture idea on every page: gold line on night, red only for the
@@ -1065,8 +1055,6 @@ h1 { font-size: var(--fs-3xl); }
 .tile-ic { width: 44px; height: 44px; margin-bottom: 6px; }
 .h-ic .ic { width: 36px; height: 36px; }
 .chip .ic { width: 26px; height: 26px; }
-.chooser-list a { grid-template-columns: 38px minmax(0, 1fr) auto; }
-.chooser-list .ic { width: 38px; height: 38px; }
 /* Long Spanish buttons wrap on small phones instead of pushing the page wide. */
 @media (max-width: 380px) { .actions, .actions-3 { min-width: 0; } main .btn { min-width: 0; max-width: 100%; white-space: normal; } }
 
@@ -1086,28 +1074,6 @@ h1 { font-size: var(--fs-3xl); }
 .card-badges .tag { white-space: normal; }
 .guide-side .btn { white-space: normal; min-width: 0; }
 
-/* ---------- Home: every need as a plain row, in four named groups ---------- */
-.needcols { display: grid; gap: 22px 20px; margin-top: 16px; }
-.needcol h3 { font-family: var(--body); font-size: var(--fs-base); font-weight: 700; color: var(--honey-dk); margin: 0 0 8px; }
-.needcol ul, .linkrow { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.linkrow { margin-top: 14px; }
-.needrow { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; height: 100%; min-height: 64px; padding: 10px 12px;
-  background: var(--paper); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); }
-.needrow:hover, .needrow:focus-visible { border-color: var(--sage); }
-.needrow .ic { width: 40px; height: 40px; }
-.needrow-name { display: block; font-size: 17px; font-weight: 700; line-height: 1.25; color: var(--ink); }
-.needrow-sub { display: block; font-size: var(--fs-sm); line-height: 1.35; color: var(--ink3); margin-top: 2px; }
-@media (min-width: 640px) {
-  .needcols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .linkrow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .linkrow-2, .linkrow-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 960px) {
-  .needcols { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .linkrow-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .needrow { min-height: 84px; }
-  #needs { padding-top: 34px; }
-}
 /* Desktop: the whole menu in one look, no scrolling inside it. */
 @media (min-width: 960px) {
   .menu-panel { width: 920px; max-width: calc(100vw - 48px); columns: 4; column-gap: 12px; padding: 16px; }
@@ -1146,3 +1112,24 @@ h1 { font-size: var(--fs-3xl); }
   .hero-home .hero-copy { grid-column: 1; margin-top: 14px; }
   .hero-home .lead { font-size: 18px; max-width: 36em; }
 }
+
+/* ---------- Home: every list is the same panel ---------- */
+.panel-line { margin: 0 0 14px; font-size: var(--fs-base); line-height: 1.5; color: var(--ink3); }
+.panel { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; overflow: hidden;
+  background: var(--border); gap: 1px; border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); }
+.panel a { display: grid; grid-template-columns: 40px minmax(0, 1fr) 12px; column-gap: 14px; align-items: center; height: 100%; min-height: 72px;
+  padding: 10px 16px; background: var(--paper); }
+.panel a:hover { background: var(--hover); }
+.panel a:focus-visible { outline-offset: -3px; }
+.panel .ic { display: block; width: 40px; height: 40px; }
+.panel-name { display: block; font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+.panel-sub { display: block; font-size: var(--fs-sm); line-height: 1.4; color: var(--ink3); }
+.panel-go { color: var(--sage-dk); font-size: 20px; text-align: right; }
+@media (min-width: 760px) { .panel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Questions: one column in one panel, so an odd number leaves no hole. */
+.faq, main.narrow .faq { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; overflow: hidden;
+  background: var(--border); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); }
+.faq-item { border: 0; border-radius: 0; box-shadow: none; }
+h2:has(+ .faq) { margin-bottom: 14px; }
+.faq-item { padding: 0 16px; }
+@media (max-width: 759px) { .panel a { min-height: 84px; } }

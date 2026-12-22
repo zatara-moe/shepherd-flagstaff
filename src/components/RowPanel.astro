@@ -1,0 +1,24 @@
+---
+// One quiet panel of rows, used for every list on the home page. Each row is
+// the same height and starts at the same place: icon, name, one line, arrow.
+// Give it an even number of rows, so both columns end together.
+import Icon from "./Icon.astro";
+export interface Row { href: string; icon: string; name: string; sub?: string }
+export interface Props { title: string; line: string; rows: Row[]; id?: string; eager?: boolean }
+const { title, line, rows, id, eager } = Astro.props;
+---
+<section id={id}>
+  <div class="w">
+    <h2>{title}</h2>
+    <p class="panel-line">{line}</p>
+    <ul class="panel">
+      {rows.map((r) => (
+        <li><a href={r.href}>
+          <Icon name={r.icon} size={40} eager={eager} />
+          <span><span class="panel-name">{r.name}</span>{r.sub && <span class="panel-sub">{r.sub}</span>}</span>
+          <span class="panel-go" aria-hidden="true">&rsaquo;</span>
+        </a></li>
+      ))}
+    </ul>
+  </div>
+</section>
