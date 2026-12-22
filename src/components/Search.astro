@@ -56,12 +56,14 @@ const guides = lang === "es" ? GUIDES_ES : GUIDES;
 const P = lang === "es"
   ? [["Números de emergencia", "911, 988, líneas de crisis", "/emergency/", "emergencia crisis linea 911 988 ayuda ahora"],
      ["Oración y calma", "Oraciones cortas", "/quiet/", "orar oracion dios iglesia pastor calma"],
-     ["Juegos gratis para niños", "Se abren en el teléfono", "/kids-corner/", "juegos ninos jugar aburrido esperar"],
-     ["Cosas gratis para hacer", "Eventos, senderos, biblioteca", "/free/", "gratis eventos diversion senderos parques museo"]]
+     ["Para las horas difíciles", "Duelo, enfermedad, cuidar a alguien", "/hard-hours/", "duelo muerte murio fallecio funeral hospicio luto cuidador enfermedad grave"],
+     ["Para niños y familias", "Juegos y cuentos en el teléfono", "/kids-corner/", "cuentos historias juegos ninos jugar aburrido esperar"],
+     ["Por Flagstaff", "Cosas gratis para hacer", "/free/", "arte galeria cosas hacer gratis eventos diversion senderos parques museo"]]
   : [["Emergency numbers", "911, 988, crisis lines", "/emergency/", "emergency crisis hotline 911 988 help now"],
      ["Prayer and quiet", "Short prayers, a pastor to talk to", "/quiet/", "pray prayer god church pastor quiet calm"],
-     ["Free games for kids", "Open right on your phone", "/kids-corner/", "games kids play bored waiting fun"],
-     ["Free things to do", "Events, trails, library", "/free/", "free events fun things to do trails parks museum"]];
+     ["For the hard hours", "Grief, illness, caring for someone", "/hard-hours/", "grief death died dying funeral burial hospice loss mourning widow caregiver caregiving illness cancer"],
+     ["For kids and families", "Games and stories, right on your phone", "/kids-corner/", "stories story games kids play bored waiting fun"],
+     ["Around Flagstaff", "Free things to do, art, trails", "/free/", "art gallery first friday artwalk free events fun things to do trails parks museum"]];
 
 const all = await getCollection("resources");
 // x = the item's own words; y = synonyms from its need(s). Own words

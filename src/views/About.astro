@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import Back from "../components/Back.astro";
 import Icon from "../components/Icon.astro";
-import { breadcrumb } from "../lib/site";
+import { breadcrumb, EMAIL } from "../lib/site";
 import { DLC } from "../data/family";
 import { lp, type Lang } from "../i18n";
 export interface Props { lang: Lang }
@@ -23,7 +23,7 @@ const dlc = es ? `${DLC}/es/` : `${DLC}/`;
       <div class="card"><h2 class="card-title">En español</h2>
         <p class="card-desc">Toda esta guía está en español. Los nombres de los lugares están en inglés porque así se llaman. Muchos lugares atienden solo en inglés; el 211 tiene personal que habla español y le puede ayudar a llamar.</p></div>
       <div class="card"><h2 class="card-title">Quién la hace</h2>
-        <p class="card-desc">Hope for Americans, un grupo de sitios web gratis hechos en Flagstaff. Las mismas personas hacen <a href={dlc} target="_blank" rel="noopener">Digital Lutheran Church</a>, MOE, Mama Shepherd, Free Constitution y Free Scripture.</p>
+        <p class="card-desc"><a class="tlink" href="https://davidzatara.com/" target="_blank" rel="noopener">David Zatara</a>, en Flagstaff. David también hace <a class="tlink" href={dlc} target="_blank" rel="noopener">Digital Lutheran Church</a>, MOE, Mama Shepherd, Free Constitution, Free Scripture, Fable Pixels, Sherwood Digital y Hope for Americans, una guía para el duelo y el cuidado.</p>
         <p class="card-desc">Este trabajo nace de la creencia luterana de que la gracia no se gana, y la ayuda tampoco debería ganarse. No tiene que compartir esa fe, ni ninguna, para usar este sitio. A nadie que llame a un número de aquí le van a preguntar qué cree.</p></div>
       <div class="card"><h2 class="card-title">Cómo se revisa</h2>
         <p class="card-desc">Cada lugar se revisa a mano con su propio sitio web o con una fuente oficial del condado o del estado. La fecha "Revisado" en cada lugar es la última vez que se hizo. El sitio no se publica si algún lugar pasa más de seis meses sin revisión.</p>
@@ -31,9 +31,9 @@ const dlc = es ? `${DLC}/es/` : `${DLC}/`;
       <div class="card"><h2 class="card-title">Iglesias</h2>
         <p class="card-desc">Este sitio incluye programas comunitarios abiertos a todos, aunque algunos los manejen grupos de fe, como el Salvation Army y Sunshine Rescue Mission. No incluye ni compara congregaciones locales. Las oraciones de este sitio llevan a Digital Lutheran Church, la iglesia en línea que hicimos para quien no puede ir a una en persona.</p></div>
       <div class="card"><h2 class="card-title">¿Algo está mal?</h2>
-        <p class="card-desc">Si un número no funciona o un lugar se mudó, avísenos por <a href="https://hopeforamericans.net" target="_blank" rel="noopener">Hope for Americans</a> y lo arreglamos. Mientras tanto, el 211 siempre le puede ayudar.</p></div>
+        <p class="card-desc">Si un número no funciona o un lugar se mudó, escriba a <a class="tlink" href={`mailto:${EMAIL}?subject=${encodeURIComponent("Corrección en Shepherd Flagstaff")}`}>{EMAIL}</a> y lo arreglamos. Mientras tanto, el 211 siempre le puede ayudar.</p></div>
       <div class="card"><h2 class="card-title">Imágenes</h2>
-        <p class="card-desc">Los íconos son <a href="/img/icons/CREDITS.md">Fluent Emoji de Microsoft</a>, con licencia MIT. El dibujo de los San Francisco Peaks es nuestro.</p></div>
+        <p class="card-desc">Los íconos son <a href="/img/icons/CREDITS.md">Fluent Emoji de Microsoft</a>, con licencia MIT. Los dibujos de la puerta abierta se hicieron para este sitio.</p></div>
     </div>
   </section>
 </Layout>
@@ -46,7 +46,7 @@ const dlc = es ? `${DLC}/es/` : `${DLC}/`;
         <p class="card-desc">A free guide to real help in Flagstaff, Arizona: {count} places for food, shelter, bills, health, legal help, families and more, plus guides for fire, flood and snow. It's built for a phone, because that's what most people have with them. The whole guide is also in Spanish.</p>
         <p class="card-desc">Free for everyone, and what you look at is your business.</p></div>
       <div class="card"><h2 class="card-title">Who builds it</h2>
-        <p class="card-desc">Hope for Americans, a group of free websites built in Flagstaff. The same people build <a href={dlc} target="_blank" rel="noopener">Digital Lutheran Church</a>, MOE, Mama Shepherd, Free Constitution and Free Scripture.</p>
+        <p class="card-desc"><a class="tlink" href="https://davidzatara.com/" target="_blank" rel="noopener">David Zatara</a>, in Flagstaff. David also builds <a class="tlink" href={dlc} target="_blank" rel="noopener">Digital Lutheran Church</a>, MOE, Mama Shepherd, Free Constitution, Free Scripture, Fable Pixels, Sherwood Digital and Hope for Americans, a guide to grief and caregiving.</p>
         <p class="card-desc">The work comes from the Lutheran belief that grace isn't earned, and help shouldn't have to be either. You don't need to share that faith, or any faith, to use this site. Nobody who calls a number here will be asked what they believe.</p></div>
       <div class="card"><h2 class="card-title">How listings are checked</h2>
         <p class="card-desc">Every place is checked by hand against its own website or an official county or state source. The "Checked" date on each place is the last time that happened. The site won't publish if any listing goes more than six months without a check.</p>
@@ -54,9 +54,9 @@ const dlc = es ? `${DLC}/es/` : `${DLC}/`;
       <div class="card"><h2 class="card-title">Churches</h2>
         <p class="card-desc">This site lists community programs that serve anyone, including some run by faith groups, such as the Salvation Army and Sunshine Rescue Mission. It doesn't list or rank local congregations. The prayers on this site link to Digital Lutheran Church, the online church we built for people who can't get to one in person.</p></div>
       <div class="card"><h2 class="card-title">Something wrong?</h2>
-        <p class="card-desc">If a number doesn't work or a place has moved, tell us through <a href="https://hopeforamericans.net" target="_blank" rel="noopener">Hope for Americans</a> and it'll be fixed. In the meantime, 211 can always help.</p></div>
+        <p class="card-desc">If a number doesn't work or a place has moved, write to <a class="tlink" href={`mailto:${EMAIL}?subject=${encodeURIComponent("Shepherd Flagstaff correction")}`}>{EMAIL}</a> and it'll be fixed. In the meantime, 211 can always help.</p></div>
       <div class="card"><h2 class="card-title">Pictures</h2>
-        <p class="card-desc">The icons are <a href="/img/icons/CREDITS.md">Fluent Emoji by Microsoft</a>, used under the MIT License. The San Francisco Peaks drawing is our own.</p></div>
+        <p class="card-desc">The icons are <a href="/img/icons/CREDITS.md">Fluent Emoji by Microsoft</a>, used under the MIT License. The open door pictures were made for this site.</p></div>
     </div>
   </section>
 </Layout>

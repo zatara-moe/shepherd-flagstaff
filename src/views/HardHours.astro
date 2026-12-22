@@ -1,0 +1,49 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ArtHead from "../components/ArtHead.astro";
+import LinkList from "../components/LinkList.astro";
+import { HARD_NOW, HARD_CARE, HARD_PRAY } from "../data/family";
+import { HARD_NOW_ES, HARD_CARE_ES, HARD_PRAY_ES } from "../data/family.es";
+import { breadcrumb } from "../lib/site";
+import { lp, type Lang } from "../i18n";
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === "es";
+const T = es ? {
+  title: "Duelo, enfermedad y cuidado de un ser querido en Flagstaff",
+  desc: "Qué hacer cuando alguien muere, cómo vivir con el duelo, una enfermedad grave y cuidar a alguien. Líneas de crisis de Flagstaff y oraciones cortas. Gratis.",
+  h1: "Para las horas difíciles",
+  p1: "Perder a alguien. Cuidar a alguien. Esperar noticias. No tiene que leer todo esto hoy. Elija lo que le toca ahora, y deje lo demás para después.",
+  crisis: "¿No puede con esto a solas?", crisis2: "Llame o mande mensaje al 988, a cualquier hora. Para español, marque 2. La línea de crisis del condado de Coconino es el (877) 756-4090.", call: "Llamar al 988", county: "Condado (877) 756-4090",
+  now: "Cuando alguien muere", care: "Enfermedad y cuidado", careI: "Para quien está enfermo y para quien lo cuida.", pray: "Si orar le ayuda", prayI: "De Digital Lutheran Church. Abiertas a todos.",
+  local: "En Flagstaff", l1: "Alguien con quien hablar", l1s: "Líneas de crisis, consejería y apoyo", l2: "Adultos mayores", l2s: "Comidas, ayuda en casa y Medicare", l3: "Oración y calma", l3s: "Más oraciones y sonidos tranquilos",
+} : {
+  title: "Grief, illness and caring for someone in Flagstaff",
+  desc: "What to do when someone dies, living with grief, serious illness and caring for someone you love. Flagstaff crisis lines and short prayers. Free, at any hour.",
+  h1: "For the hard hours",
+  p1: "Losing someone. Caring for someone. Waiting for news. You don't have to read all of this today. Pick the one that fits right now, and leave the rest for later.",
+  crisis: "Too much to carry alone?", crisis2: "Call or text 988 at any hour. The Coconino County crisis line is (877) 756-4090.", call: "Call 988", county: "County (877) 756-4090",
+  now: "When someone dies", care: "Illness and caring for someone", careI: "For the person who is sick, and the person looking after them.", pray: "If prayer helps you", prayI: "From Digital Lutheran Church. Open to anyone.",
+  local: "Here in Flagstaff", l1: "Someone to talk to", l1s: "Crisis lines, counseling and support", l2: "Older adults", l2s: "Meals, help at home and Medicare", l3: "Prayer and quiet", l3s: "More prayers, and calm sounds",
+};
+const local = [["/talk/", T.l1, T.l1s], ["/elders/", T.l2, T.l2s], ["/quiet/", T.l3, T.l3s]];
+---
+<Layout title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/hard-hours/") }], lang)]} og={es ? "/og/es/hard-hours.png" : "/og/hard-hours.png"}>
+  <ArtHead art="hours" h1={T.h1} lang={lang} />
+  <div class="w" style="padding-top:18px"><div class="prose"><p>{T.p1}</p></div></div>
+  <section style="padding-top:4px">
+    <div class="w">
+      <div class="cta-box" style="margin-bottom:24px">
+        <p><strong>{T.crisis}</strong> {T.crisis2}</p>
+        <div class="actions"><a href="tel:988" class="btn btn-call">{T.call}</a><a href="tel:8777564090" class="btn btn-ghost">{T.county}</a></div>
+      </div>
+      <LinkList links={es ? HARD_NOW_ES : HARD_NOW} title={T.now} lang={lang} />
+      <LinkList links={es ? HARD_CARE_ES : HARD_CARE} title={T.care} intro={T.careI} lang={lang} />
+      <LinkList links={es ? HARD_PRAY_ES : HARD_PRAY} title={T.pray} intro={T.prayI} showSite={false} lang={lang} />
+      <h2 style="margin-top:28px">{T.local}</h2>
+      <div class="tiles" style="margin-top:10px">
+        {local.map(([to, name, sub]) => <a href={lp(lang, to)} class="tile"><span class="tile-name">{name}</span><span class="tile-sub">{sub}</span></a>)}
+      </div>
+    </div>
+  </section>
+</Layout>

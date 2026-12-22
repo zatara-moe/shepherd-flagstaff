@@ -1,0 +1,22 @@
+---
+// The night band at the top of a page: back link and heading on the left,
+// one picture of the open door on the right. The band stays dark in day
+// mode too, because the art is drawn on the site's night color (#16181a),
+// so the picture has no visible edge.
+import Back from "./Back.astro";
+import { ART, type ArtName } from "../data/art";
+import type { Lang } from "../i18n";
+export interface Props { art: ArtName; h1: string; lang: Lang; backHref?: string; backLabel?: string }
+const { art, h1, lang, backHref, backLabel } = Astro.props;
+const a = ART[art];
+---
+<div class="arthead night">
+  <div class="w arthead-in">
+    <div class="arthead-copy">
+      <Back lang={lang} href={backHref} label={backLabel} />
+      <h1>{h1}</h1>
+    </div>
+    <img class="arthead-pic" src={`/img/art/${a.file}.webp`} srcset={a.sm ? `/img/art/${a.file}-sm.webp ${a.sm}w, /img/art/${a.file}.webp ${a.w}w` : undefined}
+      sizes={a.sm ? "(min-width: 960px) 460px, 55vw" : undefined} width={a.w} height={a.h} alt={a.alt[lang]} style={`object-position:${a.pos}`} fetchpriority="high" decoding="async" />
+  </div>
+</div>

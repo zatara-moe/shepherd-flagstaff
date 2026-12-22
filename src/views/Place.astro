@@ -5,7 +5,7 @@ import Back from "../components/Back.astro";
 import CallBox from "../components/CallBox.astro";
 import Icon from "../components/Icon.astro";
 import { categoryById, catName } from "../categories";
-import { placeSchema, breadcrumb, verifiedDate, needsOf, placesFor, placeUrl, pt, SITE, type Place } from "../lib/site";
+import { placeSchema, breadcrumb, verifiedDate, EMAIL, needsOf, placesFor, placeUrl, pt, SITE, type Place } from "../lib/site";
 import { ui, lp, monthLabel, type Lang } from "../i18n";
 export interface Props { lang: Lang; place: Place; all: Place[] }
 const { lang, place, all } = Astro.props;
@@ -79,6 +79,8 @@ const schema = [
           });
         });
       </script>
+
+      <a class="btn btn-ghost share-btn" href={`mailto:${EMAIL}?subject=${encodeURIComponent(`${t.fixSubject}: ${d.title}`)}&body=${encodeURIComponent(`${SITE}${here}\n\n`)}`}>{t.fix}</a>
 
       <h2 class="group-h">{t.listedUnder}</h2>
       <div class="chips">

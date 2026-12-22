@@ -2,6 +2,8 @@
 import Layout from "../layouts/Layout.astro";
 import Back from "../components/Back.astro";
 import Icon from "../components/Icon.astro";
+import ArtHead from "../components/ArtHead.astro";
+import { GUIDE_ART } from "../data/art";
 import FaqList from "../components/FaqList.astro";
 import LinkList from "../components/LinkList.astro";
 import { ALERTS_SIGNUP, COUNTY_CALL, type SafetyGuide } from "../data/safety";
@@ -23,6 +25,7 @@ const T = es ? {
   officialI: "These agencies post the latest. We link to them instead of copying, so you always see what's current.",
   wait: "While you wait", waitI: "If prayer helps you, here are two short ones.",
 };
+const art = GUIDE_ART[g.slug];
 const schema = [
   breadcrumb([{ name: T.hub, path: lp(lang, "/safety/") }, { name: g.name, path: lp(lang, `/safety/${g.slug}/`) }], lang),
   { "@type": "HowTo", name: g.title, step: g.now.map((t, i) => ({ "@type": "HowToStep", position: i + 1, text: t })) },
@@ -31,9 +34,10 @@ const schema = [
 const waiting = (es ? PRAYERS_ES : PRAYERS).filter((p) => /wait for news|anxiety|esperando|ansiedad/.test(p.title));
 ---
 <Layout title={g.title} description={g.desc} schema={schema} fullNotice={g.slug === "flood"} og={`/og/${es ? "es/" : ""}safety-${g.slug}.png`}>
-  <div class="w">
-    <Back lang={lang} href={lp(lang, "/safety/")} label={T.hub} />
-    <div class="page-h"><span class="page-ic"><Icon name={g.slug} size={40} /></span><h1>{g.name}</h1></div>
+  {art && <ArtHead art={art} h1={g.name} lang={lang} backHref={lp(lang, "/safety/")} backLabel={T.hub} />}
+  <div class="w" style={art ? "padding-top:18px" : undefined}>
+    {!art && <Back lang={lang} href={lp(lang, "/safety/")} label={T.hub} />}
+    {!art && <div class="page-h"><span class="page-ic"><Icon name={g.slug} size={40} /></span><h1>{g.name}</h1></div>}
     <p class="sec-intro">{g.intro}</p>
   </div>
   <section style="padding-top:0">

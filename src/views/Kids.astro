@@ -1,39 +1,43 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Back from "../components/Back.astro";
-import Icon from "../components/Icon.astro";
+import ArtHead from "../components/ArtHead.astro";
 import LinkList from "../components/LinkList.astro";
-import { KIDS_GAMES, KIDS_TOGETHER } from "../data/family";
-import { KIDS_GAMES_ES, KIDS_TOGETHER_ES } from "../data/family.es";
+import { KIDS_GAMES, KIDS_TOGETHER, KIDS_STORIES, KIDS_FAMILIES } from "../data/family";
+import { KIDS_GAMES_ES, KIDS_TOGETHER_ES, KIDS_STORIES_ES, KIDS_FAMILIES_ES } from "../data/family.es";
 import { breadcrumb } from "../lib/site";
 import { lp, type Lang } from "../i18n";
 export interface Props { lang: Lang }
 const { lang } = Astro.props;
 const es = lang === "es";
 const T = es ? {
-  title: "Juegos gratis para niños en el teléfono, para la espera",
-  desc: "Juegos tranquilos y gratis para que los niños jueguen en el teléfono mientras esperan en una fila, una comida o una cita. Se abren en el navegador.",
-  h1: "Juegos gratis para niños", intro: "Para la espera: en la fila para comer, en una cita, en el autobús. Se juegan en el navegador del teléfono, y todos son gratis.",
+  title: "Juegos y cuentos gratis para niños, en el teléfono",
+  desc: "Juegos tranquilos, cuentos de la Biblia leídos en voz alta y ayuda para mamás de Flagstaff. Gratis, en el navegador de cualquier teléfono.",
+  h1: "Para niños y familias", intro: "Juegos y cuentos gratis para la espera, en la fila para comer, en una cita o en el autobús, y para la hora de dormir. Se abren en el navegador del teléfono.",
   calm: "Juegos tranquilos", calmI: "De MOE. Hechos para ser suaves, sin relojes y sin perder.", together: "Para jugar juntos", togetherI: "Para dos o más, o toda la mesa.",
+  stories: "Cuentos de la Biblia", storiesI: "Leídos en voz alta. El niño elige qué pasa y luego ve lo que cuenta la Biblia.",
+  parents: "Para mamás y papás", parentsI: "Respuestas claras, a cualquier hora.",
   more: "¿Necesita más para su familia? Vea", kids: "Niños y familias", more2: "para ayuda con la escuela, WIC y crianza.",
 } : {
-  title: "Free games for kids on a phone, for the wait",
-  desc: "Free, calm games kids can play on a parent's phone while you wait in line, at a meal or at an appointment. They open right in the browser.",
-  h1: "Free games for kids", intro: "For the wait: in line for a meal, at an appointment, on the bus. They play in your phone's browser, and every game is free.",
+  title: "Free games and stories for kids, on any phone",
+  desc: "Calm games, read-aloud Bible stories and help for Flagstaff mothers. Free, right in the browser on any phone, for the wait or for bedtime.",
+  h1: "For kids and families", intro: "Free games and stories for the wait, in line for a meal, at an appointment or on the bus, and for bedtime. They open in your phone's browser.",
   calm: "Calm games", calmI: "From MOE. Made to be gentle, with no timers and no losing.", together: "Play together", togetherI: "For two or more, or a whole table.",
+  stories: "Bible stories", storiesI: "Read aloud. Your child picks what happens, then sees what the Bible says.",
+  parents: "For parents", parentsI: "Plain answers, at any hour.",
   more: "Need more for your family? See", kids: "Kids and families", more2: "for school help, WIC and parenting support.",
 };
 ---
 <Layout title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/kids-corner/") }], lang)]} og={es ? "/og/es/kids-corner.png" : "/og/kids-corner.png"}>
-  <div class="w">
-    <Back lang={lang} />
-    <div class="page-h"><span class="page-ic"><Icon name="kids-corner" size={40} /></span><h1>{T.h1}</h1></div>
+  <ArtHead art="kids" h1={T.h1} lang={lang} />
+  <div class="w" style="padding-top:18px">
     <p class="sec-intro">{T.intro}</p>
   </div>
   <section style="padding-top:4px">
     <div class="w">
       <LinkList links={es ? KIDS_GAMES_ES : KIDS_GAMES} title={T.calm} intro={T.calmI} showSite={false} lang={lang} />
       <LinkList links={es ? KIDS_TOGETHER_ES : KIDS_TOGETHER} title={T.together} intro={T.togetherI} lang={lang} />
+      <LinkList links={es ? KIDS_STORIES_ES : KIDS_STORIES} title={T.stories} intro={T.storiesI} lang={lang} />
+      <LinkList links={es ? KIDS_FAMILIES_ES : KIDS_FAMILIES} title={T.parents} intro={T.parentsI} lang={lang} />
       <p class="sec-intro" style="margin-top:20px">{T.more} <a href={lp(lang, "/kids/")} style="color:var(--sage-dk);font-weight:700;text-decoration:underline">{T.kids}</a> {T.more2}</p>
     </div>
   </section>

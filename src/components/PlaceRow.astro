@@ -4,12 +4,15 @@
 // same spot on every row. On a phone the actions sit under the text.
 import { directionsUrl, placeUrl, pt, type Place } from "../lib/site";
 import { ui, lp, monthLabel, type Lang } from "../i18n";
-export interface Props { place: Place; lang: Lang }
-const { place, lang } = Astro.props;
+export interface Props { place: Place; lang: Lang; need?: string }
+const { place, lang, need } = Astro.props;
 const t = ui(lang);
 const d = place.data;
 const summary = pt(place, "summary", lang), description = pt(place, "description", lang);
-const tag = pt(place, "tag", lang), hours = pt(place, "hours", lang);
+// Some labels are only true for one need: Sunshine Rescue Mission sleeps men
+// only but feeds everyone, so its "Men only" shows on the shelter page alone.
+const tag = d.tagOn && need && !d.tagOn.includes(need as never) ? undefined : pt(place, "tag", lang);
+const hours = pt(place, "hours", lang);
 const openData = d.open247 ? "247" : d.open ? JSON.stringify(d.open) : "";
 const href = lp(lang, placeUrl(place));
 const more = lang === "es" ? "Más detalles" : "More details";

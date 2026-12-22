@@ -1,5 +1,5 @@
 ---
-// Shepherd's crook mark, matches the Hope for Americans family.
+// Shepherd's crook mark, the open door.
 // The menu is a plain <details>, so it opens with no JavaScript and works
 // on the oldest phone browsers. Text size, night mode and the language
 // switch sit beside it.
@@ -12,7 +12,7 @@ const other = otherPath(Astro.url.pathname);
 // Offline and not-found pages exist only once, so switch to the home page there.
 const switchTo = /^\/(es\/)?(offline\/?|404(\.html)?\/?)$/.test(Astro.url.pathname) ? (other.lang === "es" ? "/es/" : "/") : other.path;
 ---
-<header class="top">
+<header class="top night">
   <div class="top-in">
     <a href={lp(lang, "/")} class="wm" aria-label={t.home}>
       <span class="wm-badge" aria-hidden="true">
@@ -36,6 +36,7 @@ const switchTo = /^\/(es\/)?(offline\/?|404(\.html)?\/?)$/.test(Astro.url.pathna
           <div class="menu-top">
             <a href={lp(lang, "/emergency/")} class="menu-urgent">{t.menuEmergency}</a>
             <a href={lp(lang, "/safety/")}>{t.menuSafety}</a>
+            <a href={lp(lang, "/hard-hours/")}>{t.menuHard}</a>
             <a href={lp(lang, "/quiet/")}>{t.menuQuiet}</a>
             <a href={lp(lang, "/kids-corner/")}>{t.menuKids}</a>
             <a href={lp(lang, "/free/")}>{t.menuFree}</a>

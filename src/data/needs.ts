@@ -15,12 +15,12 @@ export const NEEDS: Record<string, NeedPage> = {
     desc: "Free hot meals every day, emergency food boxes, WIC, SNAP and senior lunches in Flagstaff, Arizona. Where to go today, hours, and a number to call.",
     h1: "Food", intro: "A free hot meal today, food boxes to take home, and help buying groceries.",
     tips: [
-      "Hungry right now? Flagstaff Family Food Center serves a free hot dinner every day, 4-5:30 pm, at 1903 N. 2nd St. No paperwork.",
+      "Hungry right now? Flagstaff Family Food Center serves a free hot dinner every day, 4-5:30 pm, at 1903 N. 2nd St, and sack lunches from 10 am to 2 pm. No paperwork.",
       "Sunshine Rescue Mission serves three meals a day, open to anyone: 7 am, noon and 6 pm.",
-      "Have kids with you? There are free games on our Games for kids page to pass the wait.",
+      "Have kids with you? There are free games on our For kids and families page to pass the wait.",
     ],
     faqs: [
-      { q: "Where can I get a free meal in Flagstaff today?", a: "Flagstaff Family Food Center serves a free hot dinner every day from 4 to 5:30 pm at 1903 N. 2nd St, with no paperwork. Sunshine Rescue Mission at 124 S. San Francisco St serves meals at 7 am, noon and 6 pm, open to the public." },
+      { q: "Where can I get a free meal in Flagstaff today?", a: "Flagstaff Family Food Center serves a free hot dinner every day from 4 to 5:30 pm at 1903 N. 2nd St, and sack lunches from 10 am to 2 pm, with no paperwork. Sunshine Rescue Mission at 124 S. San Francisco St serves meals at 7 am, noon and 6 pm, open to the public." },
       { q: "Where can I get a free food box in Flagstaff?", a: "The Flagstaff Family Food Center Food Bank at 3805 E. Huntington Dr gives emergency food boxes Tuesday to Saturday, 9 am to 1 pm. The Salvation Army at 507 N. Humphreys St gives a food box once a month. Call (928) 526-2211 or (928) 774-1403." },
       { q: "How do I apply for SNAP (food stamps) in Flagstaff?", a: "Apply online at des.az.gov/na any time, or call (855) 432-7587 on weekdays. For in-person help, the DES office is at 1701 N. 4th St, Monday to Friday, 8 am to 5 pm." },
     ],
@@ -111,7 +111,7 @@ export const NEEDS: Record<string, NeedPage> = {
     title: "Help for kids and families in Flagstaff, AZ",
     desc: "Family help in Flagstaff, Arizona: FUSD Family Resource Center, free school meals, WIC, Healthy Families home visits, child vaccines, help for grandparents raising grandkids, and free games for kids.",
     h1: "Kids and families", intro: "Help from pregnancy through the school years, and something fun for the wait.",
-    tips: ["Waiting in line with kids? Try the free, no-download games on our Games for kids page."],
+    tips: ["Waiting in line with kids? Try the free, no-download games on our For kids and families page."],
     faqs: [
       { q: "What help is there for families through Flagstaff schools?", a: "The FUSD Family Resource Center helps with enrollment, free meals, rides to school, supplies and clothing, including for families who have lost housing: (928) 774-1103, Monday to Thursday." },
       { q: "Where can I get WIC in Flagstaff?", a: "WIC Coconino County is at 2625 N. King St, Monday to Friday, 8 am to 5 pm: (928) 679-7250." },

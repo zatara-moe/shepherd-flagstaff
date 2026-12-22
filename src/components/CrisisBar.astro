@@ -6,7 +6,7 @@ export interface Props { lang: Lang }
 const t = ui(Astro.props.lang);
 const hrefs = ["tel:911", "tel:988", "sms:741741", "tel:211"];
 ---
-<div class="crisis" role="region" aria-label={t.crisisAria}>
+<div class="crisis night" role="region" aria-label={t.crisisAria}>
   <div class="crisis-in">
     {t.crisis.map((label, i) => (
       <>

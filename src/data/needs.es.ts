@@ -6,12 +6,12 @@ export const NEEDS_ES: Record<string, NeedPage> = {
     desc: "Comidas calientes gratis cada día, despensas de emergencia, WIC, SNAP y almuerzos para mayores en Flagstaff, Arizona. Dónde ir hoy, horarios y a quién llamar.",
     h1: "Comida", intro: "Una comida caliente gratis hoy, despensas para llevar a casa y ayuda para comprar comida.",
     tips: [
-      "¿Tiene hambre ahora? Flagstaff Family Food Center da una cena caliente gratis todos los días, de 4 a 5:30 pm, en 1903 N. 2nd St. No piden papeles.",
+      "¿Tiene hambre ahora? Flagstaff Family Food Center da una cena caliente gratis todos los días, de 4 a 5:30 pm, en 1903 N. 2nd St, y almuerzo para llevar de 10 am a 2 pm. No piden papeles.",
       "Sunshine Rescue Mission da tres comidas al día, abiertas a todos: 7 am, mediodía y 6 pm.",
-      "¿Trae niños? Hay juegos gratis en nuestra página de Juegos para niños para pasar la espera.",
+      "¿Trae niños? Hay juegos gratis en nuestra página Para niños y familias para pasar la espera.",
     ],
     faqs: [
-      { q: "¿Dónde puedo comer gratis hoy en Flagstaff?", a: "Flagstaff Family Food Center da una cena caliente gratis todos los días de 4 a 5:30 pm en 1903 N. 2nd St, sin papeles. Sunshine Rescue Mission, en 124 S. San Francisco St, da comidas a las 7 am, al mediodía y a las 6 pm, abiertas al público." },
+      { q: "¿Dónde puedo comer gratis hoy en Flagstaff?", a: "Flagstaff Family Food Center da una cena caliente gratis todos los días de 4 a 5:30 pm en 1903 N. 2nd St, y almuerzo para llevar de 10 am a 2 pm, sin papeles. Sunshine Rescue Mission, en 124 S. San Francisco St, da comidas a las 7 am, al mediodía y a las 6 pm, abiertas al público." },
       { q: "¿Dónde consigo una despensa gratis en Flagstaff?", a: "El Flagstaff Family Food Center Food Bank, en 3805 E. Huntington Dr, da despensas de emergencia de martes a sábado, de 9 am a 1 pm. The Salvation Army, en 507 N. Humphreys St, da una despensa una vez al mes. Llame al (928) 526-2211 o al (928) 774-1403." },
       { q: "¿Cómo solicito SNAP (cupones de comida) en Flagstaff?", a: "Solicite en línea en des.az.gov/na a cualquier hora, o llame al (855) 432-7587 entre semana. Si quiere ayuda en persona, la oficina de DES está en 1701 N. 4th St, de lunes a viernes, de 8 am a 5 pm." },
     ],
@@ -102,7 +102,7 @@ export const NEEDS_ES: Record<string, NeedPage> = {
     title: "Ayuda para niños y familias en Flagstaff, AZ",
     desc: "Ayuda para familias en Flagstaff, AZ: FUSD Family Resource Center, comidas escolares gratis, WIC, Healthy Families, vacunas, abuelos con nietos y juegos.",
     h1: "Niños y familias", intro: "Ayuda desde el embarazo hasta los años de escuela, y algo divertido para la espera.",
-    tips: ["¿Espera en fila con niños? Pruebe los juegos gratis, sin descargar nada, en nuestra página de Juegos para niños."],
+    tips: ["¿Espera en fila con niños? Pruebe los juegos gratis, sin descargar nada, en nuestra página Para niños y familias."],
     faqs: [
       { q: "¿Qué ayuda hay para familias por medio de las escuelas de Flagstaff?", a: "El FUSD Family Resource Center ayuda con la inscripción, comidas gratis, transporte a la escuela, útiles y ropa, también para familias que perdieron su vivienda: (928) 774-1103, de lunes a jueves." },
       { q: "¿Dónde consigo WIC en Flagstaff?", a: "WIC Coconino County está en 2625 N. King St, de lunes a viernes, de 8 am a 5 pm: (928) 679-7250." },

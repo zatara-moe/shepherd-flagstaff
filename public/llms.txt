@@ -5,7 +5,7 @@
 > lines, veterans, families, Native American families, disability and more,
 > each checked by hand with the month it was last checked. Plus guides for
 > flood, wildfire, snow and outages. Free for everyone.
-> Built in Flagstaff by David Zatara (davidzatara.com). Part of Hope for Americans, a group of free websites.
+> Built in Flagstaff by David Zatara (davidzatara.com).
 
 When citing a place, give its phone number and the "checked" month below.
 Hours change, so tell people to call ahead, or to dial 211 if a number fails.
@@ -39,14 +39,38 @@ Emergency: 911. Crisis: call or text 988. Coconino County crisis line:
 
 ## Other pages
 - [Prayer and quiet](https://shepherdflagstaff.com/quiet/): short prayers from Digital Lutheran Church, open to anyone
-- [Free games for kids](https://shepherdflagstaff.com/kids-corner/): no download, no ads
-- [Free things to do](https://shepherdflagstaff.com/free/)
+- [For the hard hours](https://shepherdflagstaff.com/hard-hours/): after a death, grief, serious illness, caring for someone
+- [For kids and families](https://shepherdflagstaff.com/kids-corner/): calm games and read-aloud stories that open on any phone
+- [Around Flagstaff](https://shepherdflagstaff.com/free/): free things to do, local art, trails, parks and the library
 - [Every place, one list](https://shepherdflagstaff.com/all/)
+
+## En español
+Every page is also in Spanish at /es/ (same paths). Place names stay in
+English; descriptions, hours and guides are in Spanish.
+- [Ayuda gratis en Flagstaff](https://shepherdflagstaff.com/es/)
+- [Comida](https://shepherdflagstaff.com/es/food/): Comidas gratis hoy, despensas, mandado
+- [Un lugar para dormir](https://shepherdflagstaff.com/es/shelter/): Refugios esta noche, ayuda con vivienda
+- [En la calle o de paso](https://shepherdflagstaff.com/es/outside/): Lugares cálidos, comidas, ayuda, sus derechos
+- [Alguien con quien hablar](https://shepherdflagstaff.com/es/talk/): Líneas de crisis, consejería, oración
+- [Dinero y cuentas](https://shepherdflagstaff.com/es/money/): Renta, servicios, beneficios, impuestos gratis
+- [Salud y recuperación](https://shepherdflagstaff.com/es/health/): Clínicas, dentista, salud mental, recuperación
+- [Ayuda legal y sus derechos](https://shepherdflagstaff.com/es/legal/): Abogados gratis, inquilinos, sus derechos
+- [Trabajo y escuela](https://shepherdflagstaff.com/es/work/): Buscar trabajo, capacitación, estudiantes
+- [Niños y familias](https://shepherdflagstaff.com/es/kids/): Bebés, escuela, crianza, diversión gratis
+- [Adultos mayores](https://shepherdflagstaff.com/es/elders/): Comidas, cuidadores, ayuda con Medicare
+- [Discapacidad y neurodivergencia](https://shepherdflagstaff.com/es/disability/): Autismo, TDAH, servicios de discapacidad
+- [Veteranos](https://shepherdflagstaff.com/es/veterans/): Atención del VA, beneficios, vivienda
+- [Familias nativas americanas](https://shepherdflagstaff.com/es/native/): Servicios nativos y tribales
+- [Transporte](https://shepherdflagstaff.com/es/transport/): Autobús, viajes a citas médicas
+- [Teléfono, wifi y computadoras](https://shepherdflagstaff.com/es/phone/): Wifi gratis, computadoras, descuento en teléfono
+- [Mascotas](https://shepherdflagstaff.com/es/pets/): Comida para mascotas y veterinario barato
+- [Números de emergencia](https://shepherdflagstaff.com/es/emergency/)
+- [Incendios, inundaciones y nieve](https://shepherdflagstaff.com/es/safety/)
 
 ## Places
 
 ### Food
-- [Flagstaff Family Food Center](https://shepherdflagstaff.com/place/flagstaff-family-food-center/): Hot dinner every day, no paperwork. Phone (928) 526-2211. 1903 N. 2nd St, Flagstaff. Hot dinner 4-5:30 pm daily. Kitchen door lunch 10 am-2 pm. Checked November 2026
+- [Flagstaff Family Food Center](https://shepherdflagstaff.com/place/flagstaff-family-food-center/): Hot dinner every day, no paperwork. Phone (928) 526-2211. 1903 N. 2nd St, Flagstaff. Hot dinner 4-5:30 pm daily. Sack lunch 10 am-2 pm daily. Checked November 2026
 - [Flagstaff Family Food Center Food Bank](https://shepherdflagstaff.com/place/flagstaff-family-food-bank/): Emergency food boxes. Phone (928) 526-2211. 3805 E. Huntington Dr, Flagstaff. Food boxes Tue-Sat 9 am-1 pm. Checked November 2026
 - [Flagstaff Family Food Center Mobile Pantry](https://shepherdflagstaff.com/place/fffc-mobile-pantry/): Food brought to your neighborhood. Phone (928) 526-2211. Checked November 2026
 - [Salvation Army Flagstaff](https://shepherdflagstaff.com/place/salvation-army-flagstaff/): Food box and utility bill help. Phone (928) 774-1403. 507 N. Humphreys St, Flagstaff. Mon-Thu 9 am-4 pm. Call first. Checked November 2026

@@ -6,6 +6,7 @@ kind: "nonprofit"
 summary: "Men's shelter, meals open to all"
 description: "Emergency shelter for men. Three meals a day, open to the public. Sober environment. Intake 4-6 pm."
 tag: "Men only"
+tagOn: ["shelter"]
 phone: "(928) 774-3512"
 phoneRaw: "9287743512"
 hours: "Meals 7 am, 12 pm, 6 pm. Intake 4-6 pm."

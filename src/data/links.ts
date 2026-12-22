@@ -2,7 +2,7 @@
 // sections (src/data/sections.ts) pick from these by key, so a guide shows
 // up right next to the places it helps with, not in a pile at the bottom.
 // Spanish pages link to the sister site's Spanish page where one exists.
-import { DLC, MOE, MAMA, FC, LW, NT, type FamilyLink } from "./family";
+import { DLC, MOE, MAMA, FC, LW, NT, HFA, FP, SD, type FamilyLink } from "./family";
 
 type Pair = { en: FamilyLink; es: FamilyLink };
 const P = (slug: string) => `${DLC}/es/oracion/${slug}/`;
@@ -74,6 +74,24 @@ export const LINKS: Record<string, Pair> = {
   "dlc-four-minutes": {
     en: { site: "Digital Lutheran Church", title: "Four Minutes of prayer", line: "Large text, plain words, any hour.", url: `${DLC}/pray/four-minutes/` },
     es: { site: "Digital Lutheran Church", title: "Oraciones para cada momento", line: "Letra grande, palabras sencillas.", url: `${DLC}/es/oracion/` } },
+  "hfa-grief": {
+    en: { site: "Hope for Americans", title: "Living with grief", line: "Plain, gentle steps, and support groups.", url: `${HFA}/grief/` },
+    es: { site: "Hope for Americans", title: "Vivir con el duelo", line: "Pasos claros y grupos de apoyo (en inglés).", url: `${HFA}/grief/` } },
+  "hfa-care": {
+    en: { site: "Hope for Americans", title: "Caring for someone", line: "Finding free help, a break, and looking after yourself.", url: `${HFA}/care/` },
+    es: { site: "Hope for Americans", title: "Cuidar a alguien", line: "Ayuda gratis y un descanso (en inglés).", url: `${HFA}/care/` } },
+  "hfa-illness": {
+    en: { site: "Hope for Americans", title: "Facing a serious illness", line: "Questions to ask, comfort care, and how hospice works.", url: `${HFA}/serious-illness/` },
+    es: { site: "Hope for Americans", title: "Una enfermedad grave", line: "Qué preguntar y cómo funciona el hospicio (en inglés).", url: `${HFA}/serious-illness/` } },
+  "fp-stories": {
+    en: { site: "Fable Pixels", title: "Bible stories, read aloud", line: "Browse 40 stories by age or by length.", url: `${FP}/stories.html` },
+    es: { site: "Fable Pixels", title: "Cuentos de la Biblia", line: "Para escuchar y jugar, en español.", url: `${FP}/es/` } },
+  "sd-list": {
+    en: { site: "Sherwood Digital", title: "List what you make or offer", line: "A free local listing for your work.", url: `${SD}/for-sellers/` },
+    es: { site: "Sherwood Digital", title: "Anuncie lo que hace o vende", line: "Un anuncio local gratis (en inglés).", url: `${SD}/for-sellers/` } },
+  "sd-gmail": {
+    en: { site: "Sherwood Digital", title: "Make a Gmail address", line: "Step by step. You need one for most applications.", url: `${SD}/guides/make-a-gmail-address/` },
+    es: { site: "Sherwood Digital", title: "Crear una cuenta de Gmail", line: "Paso a paso (en inglés).", url: `${SD}/guides/make-a-gmail-address/` } },
   "lw-family": {
     en: { site: "Luther's World", title: "Puzzles for families", line: "Short puzzles and lessons.", url: `${LW}/` },
     es: { site: "Luther's World", title: "Lecciones para familias", line: "Lecciones cortas.", url: `${LW}/es/aprende/` } },

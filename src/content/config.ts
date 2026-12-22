@@ -31,6 +31,8 @@ const resources = defineCollection({
     // What kind of place this is. Picks the right schema.org type.
     kind: z.enum(["nonprofit", "government", "clinic", "line", "online", "school"]).default("nonprofit"),
     tag: z.string().optional(),
+    // Show the tag only on these need pages (leave out to show it everywhere).
+    tagOn: z.array(z.enum(NEEDS)).optional(),
     phone: z.string().optional(),
     phoneRaw: z.string().optional(),
     sms: z.string().optional(),

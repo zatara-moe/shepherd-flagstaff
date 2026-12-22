@@ -90,10 +90,10 @@ for (const f of copyFiles) {
 }
 
 // ---------- GUARD 5: family links only go to sites we own
-const OWN = ["digitallutheranchurch.com", "ilovemoe.com", "mamashepherd.com", "freeconstitution.org", "freescripture.org", "luthersworld.com", "hopeforamericans.net", "neighbortable.org"];
+const OWN = ["digitallutheranchurch.com", "ilovemoe.com", "mamashepherd.com", "freeconstitution.org", "freescripture.org", "luthersworld.com", "hopeforamericans.net", "neighbortable.org", "fablepixels.com", "sherwooddigital.org", "madeinflagstaff.com"];
 const fam = ["family.ts", "family.es.ts", "links.ts"].map((f) => fs.readFileSync(path.join(ROOT, "src/data", f), "utf8")).join("\n");
 for (const [, host] of fam.matchAll(/https:\/\/(?:www\.)?([a-z0-9.-]+)/g))
-  if (!OWN.includes(host)) fail(`src/data/family.ts: links to ${host}, which isn't a Hope for Americans site.`);
+  if (!OWN.includes(host)) fail(`src/data/family.ts: links to ${host}, which isn't one of our own sites.`);
 
 // ---------- GUARD 6: an emergency notice can't outlive its emergency by much
 const safety = fs.readFileSync(path.join(ROOT, "src/data/safety.ts"), "utf8");
@@ -103,10 +103,19 @@ for (const [, until] of safety.matchAll(/until: "(\d{4}-\d{2}-\d{2})"/g)) {
 }
 
 // ---------- GUARD 7: every page has its share picture, in both languages
-for (const name of [...needIds, "home", "emergency", "safety", "quiet", "kids-corner", "free",
+for (const name of [...needIds, "home", "emergency", "safety", "quiet", "kids-corner", "free", "hard-hours",
   ...[...safety.matchAll(/slug: "([a-z-]+)", name:/g)].map((m) => `safety-${m[1]}`)])
   for (const dir of ["og", "og/es"])
     if (!fs.existsSync(path.join(ROOT, "public", dir, `${name}.png`))) fail(`public/${dir}/${name}.png is missing. Run scripts/generate_og_images.py.`);
+
+// ---------- GUARD 7b: every open-door picture exists, is light, and has both alt texts
+const artSrc = fs.readFileSync(path.join(ROOT, "src/data/art.ts"), "utf8");
+for (const [, file, sm] of artSrc.matchAll(/file: "([a-z-]+)", w: \d+, h: \d+,( sm:)?/g))
+  for (const f of [`${file}.webp`, sm && `${file}-sm.webp`].filter(Boolean)) {
+    const p = path.join(ROOT, "public/img/art", f);
+    if (!fs.existsSync(p)) fail(`public/img/art/${f} is missing.`);
+    else if (fs.statSync(p).size > 120 * 1024) fail(`public/img/art/${f} is over 120 KB. Save it smaller so it loads on a weak signal.`);
+  }
 
 // ---------- GUARD 8: every icon the pages use exists
 for (const name of [...needIds, "emergency", "safety", "quiet", "kids-corner", "free",
@@ -146,7 +155,7 @@ let out = `# Shepherd Flagstaff
 > lines, veterans, families, Native American families, disability and more,
 > each checked by hand with the month it was last checked. Plus guides for
 > flood, wildfire, snow and outages. Free for everyone.
-> Built in Flagstaff by David Zatara (davidzatara.com). Part of Hope for Americans, a group of free websites.
+> Built in Flagstaff by David Zatara (davidzatara.com).
 
 When citing a place, give its phone number and the "checked" month below.
 Hours change, so tell people to call ahead, or to dial 211 if a number fails.
@@ -166,8 +175,9 @@ out += `
 
 ## Other pages
 - [Prayer and quiet](${SITE}/quiet/): short prayers from Digital Lutheran Church, open to anyone
-- [Free games for kids](${SITE}/kids-corner/): calm games that open on any phone
-- [Free things to do](${SITE}/free/)
+- [For the hard hours](${SITE}/hard-hours/): after a death, grief, serious illness, caring for someone
+- [For kids and families](${SITE}/kids-corner/): calm games and read-aloud stories that open on any phone
+- [Around Flagstaff](${SITE}/free/): free things to do, local art, trails, parks and the library
 - [Every place, one list](${SITE}/all/)
 
 ## En español

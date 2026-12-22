@@ -1,7 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Back from "../components/Back.astro";
-import Icon from "../components/Icon.astro";
+import ArtHead from "../components/ArtHead.astro";
+import LinkList from "../components/LinkList.astro";
+import { AROUND, DO_ONLINE } from "../data/family";
+import { AROUND_ES, DO_ONLINE_ES } from "../data/family.es";
 import { breadcrumb } from "../lib/site";
 import { lp, type Lang } from "../i18n";
 export interface Props { lang: Lang }
@@ -32,22 +34,23 @@ const always = es ? [
 const T = es ? {
   title: "Cosas gratis para hacer en Flagstaff, AZ",
   desc: "Cosas gratis para hacer en Flagstaff, Arizona: calendarios de la ciudad y la biblioteca, eventos Free FLG, senderos, parques, la biblioteca y museo gratis con SNAP EBT.",
-  h1: "Cosas gratis para hacer", intro: "La vida no son solo días difíciles. Esto no cuesta nada.",
+  h1: "Por Flagstaff", intro: "La vida no son solo días difíciles. Aquí hay cosas gratis para hacer en Flagstaff, con sus fechas en el calendario de cada lugar.",
+  local: "Arte y vecinos", localI: "First Friday ArtWalk es el primer viernes de cada mes, de 5 a 9 pm, en el centro. Es gratis.", online: "Hágalo usted mismo", onlineI: "Para vender lo que hace o arreglar sus cuentas.",
   events: "Eventos de esta semana", eventsI: "Estos calendarios los mantienen las mismas personas que hacen los eventos.", always: "Siempre gratis",
   kids: "Juegos gratis para niños", kidsS: "En cualquier teléfono, sin descargar.",
 } : {
   title: "Free things to do in Flagstaff, AZ",
   desc: "Free things to do in Flagstaff, Arizona: city and library event calendars, Free FLG events, urban trails, parks, the library, and free museum entry with SNAP EBT.",
-  h1: "Free things to do", intro: "Life isn't only hard days. These cost nothing.",
+  h1: "Around Flagstaff", intro: "Life isn't only hard days. Here are free things to do in Flagstaff, with dates on each place's own calendar.",
+  local: "Art and neighbors", localI: "First Friday ArtWalk is the first Friday of every month, 5 to 9 pm, downtown. It's free.", online: "Do it yourself", onlineI: "For selling what you make, or getting your accounts in order.",
   events: "This week's events", eventsI: "These calendars are kept up by the people who run the events.", always: "Always free",
   kids: "Free games for kids", kidsS: "On any phone, no download.",
 };
 const arrow = `<path d="M7 17 17 7M8 7h9v9"/>`;
 ---
 <Layout title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/free/") }], lang)]} og={es ? "/og/es/free.png" : "/og/free.png"}>
-  <div class="w">
-    <Back lang={lang} />
-    <div class="page-h"><span class="page-ic"><Icon name="free" size={40} /></span><h1>{T.h1}</h1></div>
+  <ArtHead art="street" h1={T.h1} lang={lang} />
+  <div class="w" style="padding-top:18px">
     <p class="sec-intro">{T.intro}</p>
   </div>
   <section style="padding-top:4px">
@@ -62,7 +65,8 @@ const arrow = `<path d="M7 17 17 7M8 7h9v9"/>`;
           </a>
         ))}
       </div>
-      <h2>{T.always}</h2>
+      <LinkList links={es ? AROUND_ES : AROUND} title={T.local} intro={T.localI} lang={lang} />
+      <h2 style="margin-top:24px">{T.always}</h2>
       <div class="cat-list" style="margin-bottom:24px">
         {always.map((l) => (
           <a href={l.url} class="cat-item" target="_blank" rel="noopener">
@@ -71,7 +75,8 @@ const arrow = `<path d="M7 17 17 7M8 7h9v9"/>`;
           </a>
         ))}
       </div>
-      <a href={lp(lang, "/kids-corner/")} class="tile" style="margin-bottom:8px"><span class="tile-name">{T.kids}</span><span class="tile-sub">{T.kidsS}</span></a>
+      <LinkList links={es ? DO_ONLINE_ES : DO_ONLINE} title={T.online} intro={T.onlineI} lang={lang} />
+      <a href={lp(lang, "/kids-corner/")} class="tile" style="margin:24px 0 8px"><span class="tile-name">{T.kids}</span><span class="tile-sub">{T.kidsS}</span></a>
     </div>
   </section>
 </Layout>

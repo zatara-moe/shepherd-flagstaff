@@ -1,10 +1,14 @@
 # Share images (1200x630) for every page, English and Spanish.
 # Needs fonts/ with DM Sans 400/700 and Source Serif 4 600/700 TTFs (from
 # @fontsource; the serif files are saved under the old fraunces-* names).
+# Pages with an open-door picture (ART below) get a night card with that
+# picture and need source-serif-4-latin-600-normal.ttf as well.
 # Writes into public/og/ and public/og/es/. Re-run when a need or guide is added.
+# To redo only some pages: python3 scripts/generate_og_images.py food hard-hours
+# FONTS=/some/folder/ points it at fonts kept elsewhere.
 from PIL import Image, ImageDraw, ImageFont
-import textwrap, os
-F="fonts/"
+import textwrap, os, sys
+F=os.environ.get("FONTS","fonts/")
 def font(n,s): return ImageFont.truetype(F+n,s)
 COL={"green":("#e3f0db","#3b6d11"),"blue":("#ddeaf7","#185fa5"),"sienna":("#f6e1d3","#8a3f17"),"rose":("#f7e2eb","#993556"),
 "amber":("#f5e9d0","#854f0b"),"teal":("#d8f0e8","#0f6e56"),"indigo":("#e2e5f5","#3d4a91"),"slate":("#e3e8ec","#3c4f5e"),
@@ -43,6 +47,44 @@ def card(path, title, sub, color, lang):
     tw=d.textlength(tag,font=font("dm-sans-latin-400-normal.ttf",30))
     d.text((W-72-tw,H-64),tag,font=font("dm-sans-latin-400-normal.ttf",30),fill=fg)
     im.save(path, optimize=True)
+# page: (picture in public/img/art/, left edge of the picture on the card, focus down the picture 0 to 1)
+ART={"home":("open-door-cabin-flagstaff",560,.5),"food":("free-food-flagstaff",640,.5),"shelter":("place-to-sleep-flagstaff",600,.5),
+"money":("help-with-bills-flagstaff",620,.8),"health":("free-clinic-flagstaff",620,.75),"talk":("someone-to-talk-to-flagstaff",620,.75),
+"safety":("fire-flood-snow-flagstaff",560,.6),"safety-fire":("wildfire-flagstaff",698,.15),"safety-flood":("flood-sandbags-flagstaff",700,.2),"safety-winter":("snow-road-flagstaff",698,.3),
+"quiet":("hard-hours-lantern",600,.6),"hard-hours":("hard-hours-lantern",600,.6),"kids-corner":("kids-blanket-fort",600,.6),"free":("downtown-flagstaff-street",620,.5)}
+def art_card(path, title, sub, art, lang):
+    W,H=1200,630; night=(0x16,0x18,0x1a); im=Image.new("RGB",(W,H),night)
+    name,x0,fy=art; pic=Image.open(f"public/img/art/{name}.webp").convert("RGB")
+    w=W-x0; h=round(w*pic.height/pic.width)
+    if name=="open-door-cabin-flagstaff" or name=="fire-flood-snow-flagstaff": pass
+    elif h<H: h=H; w=round(h*pic.width/pic.height)
+    pic=pic.resize((w,h),Image.LANCZOS); y=round((H-h)*fy)
+    m=Image.new("L",(w,1)); m.putdata([min(255,round(255*i/110)) for i in range(w)])
+    im.paste(pic,(W-w,y),m.resize((w,h)))
+    d=ImageDraw.Draw(im); d.rectangle([0,H-10,W,H],fill="#d9a75c")
+    mark=Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"og-mark.png")).convert("RGBA")
+    im.paste(mark,(64,52),mark)
+    serif="source-serif-4-latin-600-normal.ttf"; wf=font(serif,36)
+    d.text((128,60),"Shepherd",font=wf,fill="#f1eee7"); d.text((128+d.textlength("Shepherd ",font=wf),60),"Flagstaff",font=wf,fill="#9cc489")
+    def fit(text,fnt,maxw):
+        lines=[""]
+        for word in text.split():
+            t=(lines[-1]+" "+word).strip()
+            if d.textlength(t,font=fnt)<=maxw or not lines[-1]: lines[-1]=t
+            else: lines.append(word)
+        return lines
+    maxw=max(520,W-w-40)
+    for size in (76,68,60,52,46):
+        tf=font(serif,size); lines=fit(title,tf,maxw)
+        if len(lines)<=3 and max(d.textlength(l,font=tf) for l in lines)<=maxw: break
+    sf=font("dm-sans-latin-400-normal.ttf",32); subs=fit(sub,sf,maxw)[:3]
+    y=(H-(len(lines)*(size+8)+16+len(subs)*42))//2+20
+    for l in lines: d.text((64,y),l,font=tf,fill="#f1eee7"); y+=size+8
+    y+=16
+    for l in subs: d.text((64,y),l,font=sf,fill="#d9d5cc"); y+=42
+    foot="Ayuda gratis en Flagstaff, Arizona" if lang=="es" else "Free help in Flagstaff, Arizona"
+    d.text((64,H-72),foot,font=font("dm-sans-latin-700-normal.ttf",26),fill="#d9a75c")
+    im.quantize(256,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE).save(path, optimize=True)
 EN={
 "home":("What do you need?","Free food, shelter, bills help, clinics, legal aid and crisis lines","sage"),
 "food":("Food","Free meals today, food boxes, groceries","green"),
@@ -68,8 +110,9 @@ EN={
 "safety-winter":("Snow and cold","Staying warm, roads, shelter","sky"),
 "safety-power-and-water":("Power, gas and water","Outages, gas leaks, water problems","amber"),
 "quiet":("Prayer and quiet","Short prayers for a hard moment, any hour","rose"),
-"kids-corner":("Free games for kids","No download, no ads. For the wait.","purple"),
-"free":("Free things to do","Events, trails, parks, the library","green"),
+"kids-corner":("For kids and families","Calm games and stories, on any phone","purple"),
+"free":("Around Flagstaff","Free things to do, local art, trails","green"),
+"hard-hours":("For the hard hours","Grief, illness, caring for someone","rose"),
 }
 ES={
 "home":("¿Qué necesita?","Comida gratis, refugio, ayuda con cuentas, clínicas, ayuda legal y crisis","sage"),
@@ -96,10 +139,15 @@ ES={
 "safety-winter":("Nieve y frío","Mantenerse caliente, carreteras, refugio","sky"),
 "safety-power-and-water":("Luz, gas y agua","Apagones, fugas de gas, problemas de agua","amber"),
 "quiet":("Oración y calma","Oraciones cortas para un momento difícil","rose"),
-"kids-corner":("Juegos gratis para niños","Sin descargar, sin anuncios. Para la espera.","purple"),
-"free":("Cosas gratis para hacer","Eventos, senderos, parques, la biblioteca","green"),
+"kids-corner":("Para niños y familias","Juegos y cuentos, en cualquier teléfono","purple"),
+"free":("Por Flagstaff","Cosas gratis para hacer, arte, senderos","green"),
+"hard-hours":("Para las horas difíciles","Duelo, enfermedad, cuidar a alguien","rose"),
 }
-out="public/og"
-for k,(t,s,c) in EN.items(): card(f"{out}/{k}.png",t,s,c,"en")
-for k,(t,s,c) in ES.items(): card(f"{out}/es/{k}.png",t,s,c,"es")
+out="public/og"; only=set(sys.argv[1:])
+for lang,pages,folder in (("en",EN,out),("es",ES,f"{out}/es")):
+    for k,(t,s,c) in pages.items():
+        if only and k not in only: continue
+        if k in ART: art_card(f"{folder}/{k}.png",t,s,ART[k],lang)
+        else: card(f"{folder}/{k}.png",t,s,c,lang)
+if not only or "home" in only: art_card("public/og-image.png",*EN["home"][:2],ART["home"],"en")
 print(len(os.listdir(out))-1, len(os.listdir(out+"/es")))

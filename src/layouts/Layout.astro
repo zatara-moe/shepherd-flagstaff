@@ -48,10 +48,8 @@ const graph = [
     url: `${SITE}/`, logo: `${SITE}/icon-512.png`,
     description: "A free help directory for Flagstaff and Coconino County, Arizona, checked by hand, in English and Spanish: food, shelter, rent, health care, legal aid, crisis lines, and fire, flood and snow guides.",
     areaServed: [{ "@type": "City", name: "Flagstaff, Arizona" }, { "@type": "AdministrativeArea", name: "Coconino County, Arizona" }],
-    knowsLanguage: ["en", "es"], parentOrganization: { "@id": `${SITE}/#publisher` } },
-  { "@type": "Organization", "@id": `${SITE}/#publisher`, name: "Hope for Americans", url: "https://hopeforamericans.net",
-    description: "A group of free websites built in Flagstaff, Arizona.", logo: `${SITE}/icon-512.png`,
-    sameAs: ["https://www.digitallutheranchurch.com", "https://mamashepherd.com", "https://freeconstitution.org", "https://freescripture.org", "https://ilovemoe.com", "https://www.luthersworld.com"] },
+    knowsLanguage: ["en", "es"], founder: { "@id": `${SITE}/#maker` } },
+  { "@type": "Person", "@id": `${SITE}/#maker`, name: "David Zatara", url: "https://davidzatara.com/" },
   ...schema,
 ];
 ---
@@ -73,8 +71,7 @@ const graph = [
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#16181a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#16181a" />
     <meta name="geo.region" content="US-AZ" />
     <meta name="geo.placename" content="Flagstaff, Arizona" />
     <meta name="geo.position" content="35.1983;-111.6513" />

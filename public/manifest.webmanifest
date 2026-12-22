@@ -4,8 +4,8 @@
   "description": "Free help in Flagstaff, Arizona: food, shelter, bills, health, legal help, crisis lines, and fire and flood guides. Works with a weak signal.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f4f1ea",
-  "theme_color": "#f4f1ea",
+  "background_color": "#16181a",
+  "theme_color": "#16181a",
   "shortcuts": [
     { "name": "Emergency numbers", "url": "/emergency/" },
     { "name": "Food", "url": "/food/" },

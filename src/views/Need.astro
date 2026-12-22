@@ -7,6 +7,8 @@ import FaqList from "../components/FaqList.astro";
 import CallBox from "../components/CallBox.astro";
 import Back from "../components/Back.astro";
 import Icon from "../components/Icon.astro";
+import ArtHead from "../components/ArtHead.astro";
+import { NEED_ART } from "../data/art";
 import { categoryById, catName } from "../categories";
 import { NEEDS } from "../data/needs";
 import { NEEDS_ES } from "../data/needs.es";
@@ -20,6 +22,8 @@ const { lang, category } = Astro.props;
 const t = ui(lang);
 const cat = categoryById(category)!;
 const m = (lang === "es" ? NEEDS_ES : NEEDS)[category];
+const art = NEED_ART[category];
+const h1 = HEADINGS[category]?.[lang] ?? m.h1;
 const places = placesFor(await getCollection("resources"), category);
 // Sections: the page in short, named groups (see src/data/sections.ts).
 const bySlug = Object.fromEntries(places.map((p) => [p.slug, p]));
@@ -44,9 +48,10 @@ const schema = [
 ];
 ---
 <Layout title={m.title} description={m.desc} schema={schema} og={`/og/${lang === "es" ? "es/" : ""}${category}.png`}>
-  <div class="w">
-    <Back lang={lang} />
-    <div class="page-h"><span class="page-ic"><Icon name={category} size={40} /></span><h1>{HEADINGS[category]?.[lang] ?? m.h1}</h1></div>
+  {art && <ArtHead art={art} h1={h1} lang={lang} />}
+  <div class="w" style={art ? "padding-top:18px" : undefined}>
+    {!art && <Back lang={lang} />}
+    {!art && <div class="page-h"><span class="page-ic"><Icon name={category} size={40} /></span><h1>{h1}</h1></div>}
     <p class="sec-intro">{m.intro} {t.placesCount(places.length)}, {t.checkedByHand} {t.lastChecked} {monthLabel(lang, newest)}.</p>
     {m.tips && (
       <div class="quick">
@@ -75,7 +80,7 @@ const schema = [
             <p>{[sec.items.length ? gl.n(sec.items.length) : "", sec.links.length ? gl.g(sec.links.length) : ""].filter(Boolean).join(" · ")}</p>
           </div>
           <ul class="rows">
-            {sec.items.map((p) => <PlaceRow place={p} lang={lang} />)}
+            {sec.items.map((p) => <PlaceRow place={p} lang={lang} need={category} />)}
             {sec.links.map((l) => <GuideRow link={l} lang={lang} />)}
           </ul>
         </div>

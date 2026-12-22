@@ -31,7 +31,7 @@ export const SECTIONS: Record<string, Section[]> = {
     { id: "now", en: "Talk to someone now", es: "Hablar con alguien ahora", places: ["988-suicide-and-crisis-lifeline", "crisis-text-line", "northern-arizona-crisis-line", "domestic-violence-hotline"], online: ["moe-breathe"] },
     { id: "counseling", en: "Counseling and support", es: "Consejería y apoyo", places: ["the-guidance-center", "naca", "211-arizona"] },
     { id: "veterans", en: "For veterans", es: "Para veteranos", places: ["veterans-crisis-line", "vet-center-call-center"] },
-    { id: "faith", en: "Prayer and a pastor", es: "Oración y un pastor", places: ["digital-lutheran-church"], online: ["dlc-anxiety", "dlc-pastor"] },
+    { id: "faith", en: "Prayer and a pastor", es: "Oración y un pastor", places: ["digital-lutheran-church"], online: ["dlc-anxiety", "dlc-pastor", "hfa-grief"] },
   ],
   money: [
     { id: "rent", en: "Rent and emergencies", es: "Renta y emergencias", places: ["coconino-county-community-services", "st-vincent-de-paul-flagstaff", "salvation-army-flagstaff", "211-arizona"], online: ["nt-share"] },
@@ -41,7 +41,7 @@ export const SECTIONS: Record<string, Section[]> = {
   ],
   health: [
     { id: "urgent", en: "Urgent care and emergencies", es: "Urgencias y emergencias", places: ["flagstaff-medical-center-er", "northern-arizona-crisis-line"] },
-    { id: "doctor", en: "A doctor, with or without insurance", es: "Un médico, con o sin seguro", places: ["poore-medical-clinic", "elk-ridge-community-health", "naca-family-health-center", "sacred-peaks-health-center", "flagstaff-va-clinic", "coconino-public-health-clinic"], online: ["dlc-sick"] },
+    { id: "doctor", en: "A doctor, with or without insurance", es: "Un médico, con o sin seguro", places: ["poore-medical-clinic", "elk-ridge-community-health", "naca-family-health-center", "sacred-peaks-health-center", "flagstaff-va-clinic", "coconino-public-health-clinic"], online: ["dlc-sick", "hfa-illness"] },
     { id: "dental", en: "Dental", es: "Dentista", places: ["poore-dental-clinic"] },
     { id: "mind", en: "Mental health and recovery", es: "Salud mental y recuperación", places: ["the-guidance-center", "samhsa-helpline", "aa-flagstaff", "naca", "catholic-charities-path-outreach", "free-naloxone-machine"], online: ["moe-too-much"] },
     { id: "coverage", en: "Insurance and rides to visits", es: "Seguro médico y transporte", places: ["ahcccs-arizona-medicaid", "ahcccs-rides"] },
@@ -52,18 +52,18 @@ export const SECTIONS: Record<string, Section[]> = {
     { id: "rights", en: "Know your rights", es: "Conozca sus derechos", places: [], online: ["fc-situations", "fc-immigration", "fc-work"] },
   ],
   work: [
-    { id: "jobs", en: "Finding work", es: "Buscar trabajo", places: ["arizona-at-work-coconino", "phoenix-indian-center-flagstaff", "certificate-of-second-chance"], online: ["fc-work", "moe-work"] },
+    { id: "jobs", en: "Finding work", es: "Buscar trabajo", places: ["arizona-at-work-coconino", "phoenix-indian-center-flagstaff", "certificate-of-second-chance"], online: ["fc-work", "moe-work", "sd-list", "sd-gmail"] },
     { id: "students", en: "College students", es: "Estudiantes universitarios", places: ["nau-lumberjack-food-pantry", "ccc-comet-cupboard", "nau-disability-resources"] },
   ],
   kids: [
     { id: "baby", en: "Pregnancy and babies", es: "Embarazo y bebés", places: ["healthy-families-flagstaff", "wic-coconino-county", "azeip"], online: ["mama-flagstaff"] },
     { id: "school", en: "School", es: "Escuela", places: ["fusd-family-resource-center", "fusd-school-meals", "coconino-county-public-library"] },
     { id: "support", en: "Health and extra support", es: "Salud y apoyo adicional", places: ["coconino-public-health-clinic", "encircle-families", "arizona-dcs-kinship"] },
-    { id: "fun", en: "Free fun", es: "Diversión gratis", places: [], online: ["moe-games", "lw-family"] },
+    { id: "fun", en: "Free fun", es: "Diversión gratis", places: [], online: ["moe-games", "fp-stories", "lw-family"] },
   ],
   elders: [
     { id: "meals", en: "Meals", es: "Comidas", places: ["senior-lunch-flagstaff", "meals-on-wheels-coconino"] },
-    { id: "help", en: "Help at home and Medicare", es: "Ayuda en casa y Medicare", places: ["nacog-area-agency-on-aging", "arizona-ship"] },
+    { id: "help", en: "Help at home and Medicare", es: "Ayuda en casa y Medicare", places: ["nacog-area-agency-on-aging", "arizona-ship"], online: ["hfa-care"] },
     { id: "around", en: "Getting around", es: "Transporte", places: ["mountain-lift-paratransit", "mountain-line-reduced-fare"] },
     { id: "more", en: "Staying active and more", es: "Mantenerse activo y más", places: ["joe-c-montoya-center", "aarp-tax-aide", "arizona-dcs-kinship"], online: ["dlc-four-minutes"] },
   ],

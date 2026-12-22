@@ -3,7 +3,7 @@
 // Mama Shepherd /es/, Luther's World /es/aprende/). Where it doesn't
 // (Free Constitution, Free Scripture, DLC's pastor page), the line says
 // "(en inglés)" so nobody is surprised. Checked in each repo, 2 Nov 2026.
-import { DLC, MOE, MAMA, FC, FS, LW, type FamilyLink } from "./family";
+import { DLC, MOE, MAMA, FC, FS, LW, HFA, FP, SD, MIF, type FamilyLink } from "./family";
 
 export const SITES_ES = [
   { name: "Digital Lutheran Church", url: `${DLC}/es/`, line: "Oración a cualquier hora. Abierta a todos." },
@@ -12,6 +12,10 @@ export const SITES_ES = [
   { name: "Free Constitution", url: `${FC}/`, line: "Sus derechos en palabras claras (en inglés)." },
   { name: "Free Scripture", url: `${FS}/`, line: "La Biblia, escena por escena (en inglés)." },
   { name: "Luther's World", url: `${LW}/es/aprende/`, line: "Lecciones cortas para familias." },
+  { name: "Hope for Americans", url: `${HFA}/`, line: "Pasos claros para el duelo y el cuidado (en inglés)." },
+  { name: "Fable Pixels", url: `${FP}/es/`, line: "Cuentos de la Biblia para escuchar y jugar." },
+  { name: "Sherwood Digital", url: `${SD}/`, line: "Un directorio gratis de Flagstaff (en inglés)." },
+  { name: "Made in Flagstaff", url: `${MIF}/`, line: "Arte local y dónde verlo (en inglés)." },
 ];
 
 const P = (slug: string) => `${DLC}/es/oracion/${slug}/`;
@@ -101,5 +105,41 @@ export const KIDS_TOGETHER_ES: FamilyLink[] = [
   { site: "MOE", title: "Lotería", line: "Busca cosas a tu alrededor.", url: `${MOE}/es/viaje/loteria` },
   { site: "MOE", title: "Tres en raya", line: "Dos jugadores, un teléfono.", url: `${MOE}/es/viaje/tres-en-raya` },
   { site: "MOE", title: "Placas", line: "Para el carro o la parada del autobús.", url: `${MOE}/es/viaje/placas` },
+  { site: "Fable Pixels", title: "Juegos de la Biblia", line: "Buscar, pintar y armar escenas. Sin reloj.", url: `${FP}/games.html?lang=es` },
   { site: "Luther's World", title: "Lecciones y juegos", line: "Lecciones cortas para familias.", url: `${LW}/es/aprende/` },
+];
+
+export const KIDS_STORIES_ES: FamilyLink[] = [
+  { site: "Fable Pixels", title: "Cuentos de la Biblia", line: "40 cuentos para escuchar y jugar, en español.", url: `${FP}/es/` },
+];
+
+export const KIDS_FAMILIES_ES: FamilyLink[] = [
+  { site: "Mama Shepherd", title: "Ayuda para mamás en Flagstaff", line: "Ayuda local, según la edad de su hijo.", url: `${MAMA}/es/flagstaff` },
+  { site: "MOE", title: "Guías de autismo y TDAH para familias", line: "Gratis, privadas, en palabras claras.", url: `${MOE}/es/familias` },
+];
+
+export const HARD_NOW_ES: FamilyLink[] = [
+  { site: "Hope for Americans", title: "Alguien acaba de morir", line: "A quién llamar y qué puede esperar (en inglés).", url: `${HFA}/help-now/` },
+  { site: "Hope for Americans", title: "Después de una muerte, paso a paso", line: "El primer día, la primera semana, el primer mes (en inglés).", url: `${HFA}/after-a-death/` },
+  { site: "Hope for Americans", title: "Vivir con el duelo", line: "Días difíciles, el duelo de un niño y grupos de apoyo (en inglés).", url: `${HFA}/grief/` },
+];
+export const HARD_CARE_ES: FamilyLink[] = [
+  { site: "Hope for Americans", title: "Una enfermedad grave", line: "Qué preguntar y cómo funciona el hospicio (en inglés).", url: `${HFA}/serious-illness/` },
+  { site: "Hope for Americans", title: "Cuidar a alguien", line: "Ayuda gratis, un descanso y cuidarse a usted (en inglés).", url: `${HFA}/care/` },
+  { site: "Hope for Americans", title: "Prepare sus deseos", line: "Elija quién hablaría por usted, poco a poco (en inglés).", url: `${HFA}/prepare/` },
+];
+export const HARD_PRAY_ES: FamilyLink[] = [
+  { site: "Digital Lutheran Church", title: "Una oración en el duelo", line: "Por cualquier pérdida.", url: P("duelo") },
+  { site: "Digital Lutheran Church", title: "Una oración por alguien enfermo", line: "Por usted o por alguien que ama.", url: P("alguien-enfermo") },
+  { site: "Digital Lutheran Church", title: "Todas las oraciones", line: "Para cada momento del día.", url: `${DLC}/es/oracion/` },
+];
+
+export const AROUND_ES: FamilyLink[] = [
+  { site: "Made in Flagstaff", title: "Dónde ver arte", line: "Galerías, museos y First Friday ArtWalk, que es gratis (en inglés).", url: `${MIF}/guide` },
+  { site: "Sherwood Digital", title: "Esta semana en Flagstaff", line: "Conciertos y eventos. Algunos cuestan, y se ve el precio (en inglés).", url: `${SD}/flagstaff/this-week/` },
+];
+export const DO_ONLINE_ES: FamilyLink[] = [
+  { site: "Sherwood Digital", title: "Anuncie lo que hace o vende", line: "Un anuncio local gratis (en inglés).", url: `${SD}/for-sellers/` },
+  { site: "Sherwood Digital", title: "Crear una cuenta de Gmail", line: "Paso a paso. La piden en casi toda solicitud (en inglés).", url: `${SD}/guides/make-a-gmail-address/` },
+  { site: "Sherwood Digital", title: "Verificación en dos pasos", line: "Para que nadie más entre a sus cuentas (en inglés).", url: `${SD}/guides/two-step-sign-in/` },
 ];

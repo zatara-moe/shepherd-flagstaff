@@ -5,7 +5,7 @@ and gets a real place, its hours, a number to call, directions, and the
 month we last checked it. Plus fire, flood, snow and outage guides, prayer
 for a hard moment, and free games for kids. No account, no cost, no ads.
 
-Version 3.0 (November 2026). Built with Astro.
+Version 4.1 (December 2026). Built with Astro.
 
 ## How it is put together
 
@@ -15,7 +15,8 @@ Version 3.0 (November 2026). Built with Astro.
 | `src/categories.ts` | The 16 needs, their groups and order on the home page. |
 | `src/data/needs.ts` | Each need page's title, intro, tips and questions. |
 | `src/data/safety.ts` | Flood, fire, snow and outage guides, and emergency notices. |
-| `src/data/family.ts` | Links to our other free sites (DLC, MOE, Mama Shepherd, Free Constitution, Free Scripture, Luther's World). |
+| `src/data/family.ts` | Links to our other free sites, their icons, and the lists on the hard hours, kids and Around Flagstaff pages. |
+| `src/data/art.ts` | The open-door pictures: which page gets which, the crop, and the description in both languages. |
 | `src/pages/` | Home, need pages, a page per place, safety, emergency, prayer, kids' games, free things to do, about. |
 | `scripts/prebuild.mjs` | The guards, and the llms.txt writer. Runs before every build. |
 | `src/styles/global.css` | The whole look, including night mode. |
@@ -66,6 +67,7 @@ Only fill in `open` when the place itself publishes those hours.
    Hope for Americans a nonprofit.
 5. A family link points outside our own sites.
 6. An emergency notice is set to run more than 31 days.
+7. A share picture or open-door picture is missing or too heavy.
 
 Run them alone with `npm run guards`.
 
@@ -88,6 +90,13 @@ the two pages are translations of each other (hreflang).
 Each need, guide and main page has its own 1200x630 picture in
 `public/og/` (English) and `public/og/es/` (Spanish). If you add a need,
 re-run `scripts/generate_og_images.py`; the build stops if one is missing.
+
+## The open-door pictures
+
+One rule: gold line on night (`#16181a`), red only for the door. Pictures
+live in `public/img/art/` as webp, under 120 KB each (the build checks), with
+a smaller `-sm` copy for phones. To add one, put the file there, describe it
+in `src/data/art.ts`, and give it a page in `NEED_ART` in the same file.
 
 ## Live warnings (no upkeep)
 

@@ -1,6 +1,6 @@
 ---
-// A list of links out to the Hope for Americans family of free sites.
-import type { FamilyLink } from "../data/family";
+// A list of links out to our family of free sites.
+import { SITE_ICON, type FamilyLink } from "../data/family";
 import { ui, type Lang } from "../i18n";
 export interface Props { links: FamilyLink[]; title?: string; intro?: string; showSite?: boolean; lang?: Lang }
 const { links, title, intro, showSite = true, lang = "en" } = Astro.props;
@@ -13,6 +13,7 @@ const t = ui(lang);
     <div class="cat-list">
       {links.map((l) => (
         <a href={l.url} class="cat-item" target="_blank" rel="noopener">
+          {showSite && <img class="site-ic" src={`/img/sites/${SITE_ICON[l.site]}`} width="40" height="40" alt="" loading="lazy" decoding="async" />}
           <div class="cat-text">
             <div class="cat-name">{l.title}<span class="sr-only">{t.opensTab}</span></div>
             <div class="cat-sub">{l.line}{showSite && <span class="cat-count"> &middot; {l.site}</span>}</div>

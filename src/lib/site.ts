@@ -3,6 +3,8 @@ import type { Lang } from "../i18n";
 
 export const SITE = "https://shepherdflagstaff.com";
 export const SITE_NAME = "Shepherd Flagstaff";
+// Where corrections go. Public on davidzatara.com.
+export const EMAIL = "hello@davidzatara.com";
 export const TZ = "America/Phoenix"; // Arizona: no daylight saving time.
 
 export type Place = CollectionEntry<"resources">;

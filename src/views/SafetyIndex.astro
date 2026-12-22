@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Back from "../components/Back.astro";
+import ArtHead from "../components/ArtHead.astro";
 import Icon from "../components/Icon.astro";
 import { GUIDES, ALERTS_SIGNUP, COUNTY_CALL } from "../data/safety";
 import { GUIDES_ES } from "../data/safety.es";
@@ -37,9 +37,8 @@ const T = es ? {
 };
 ---
 <Layout title={T.title} description={T.desc} schema={[breadcrumb([{ name: T.h1, path: lp(lang, "/safety/") }], lang), faqSchema(faqs)]} fullNotice og={es ? "/og/es/safety.png" : "/og/safety.png"}>
-  <div class="w">
-    <Back lang={lang} />
-    <div class="page-h"><span class="page-ic"><Icon name="safety" size={40} /></span><h1>{T.h1}</h1></div>
+  <ArtHead art="safety" h1={T.h1} lang={lang} />
+  <div class="w" style="padding-top:18px">
     <p class="sec-intro">{T.intro}</p>
     <div class="actions" style="margin:0 0 20px">
       <a class="btn btn-call" href={ALERTS_SIGNUP} target="_blank" rel="noopener">{T.signup}</a>

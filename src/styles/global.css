@@ -971,3 +971,67 @@ h1 { font-size: var(--fs-3xl); }
   .needtile { min-height: 132px; }
   .needtile-name, .needtile-n { align-self: flex-start; text-align: left; }
 }
+
+/* =================================================================
+   v4.1 the open door at night
+   One picture idea on every page: gold line on night, red only for the
+   door. ".night" keeps the header, hero and picture bands dark in day
+   mode too, by setting the night colors on that element alone.
+   ================================================================= */
+.night {
+  --paper: #1f2225; --bg: #16181a; --cream: #16181a; --sand: #24282b;
+  --ink: #f1eee7; --ink2: #d9d5cc; --ink3: #c2beb4; --ink4: #a29f97;
+  --border: #33383c; --border-s: #8d9396;
+  --sage: #7fa86d; --sage-dk: #9cc489; --sage-bg: #24331d;
+  --honey: #d9a75c; --honey-dk: #e2b876; --honey-bg: #3a2f1c;
+  --rust-dk: #f0a585; --on-accent: #10140e;
+  --hover: #272b2f; --press: #2d3236;
+  background: #16181a; color: var(--ink); color-scheme: dark;
+}
+.top.night { box-shadow: none; border-bottom-color: #33383c; }
+.top.night .menu-urgent, .crisis.night .crisis-in a[href="tel:911"] { color: #f0a585 !important; }
+
+/* Home hero. On a phone the picture is short, so search and the three
+   "today" buttons stay on the first screen. */
+.hero-home.night { padding: 0 0 24px; text-align: left; border-bottom: 3px solid #d9a75c; }
+.hero-home .hero-art img { display: block; width: 100%; height: 190px; object-fit: contain; object-position: 50% 50%; }
+.hero-home .lead { margin: 0; }
+.hero-home .hero-search { margin-top: 16px; }
+.hero-now { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; }
+.hero-now a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 999px;
+  border: 1.5px solid var(--honey); color: var(--ink); font-size: 16px; font-weight: 700; }
+.hero-now a:hover, .hero-now a:focus-visible { background: var(--honey); color: #16181a; }
+@media (min-width: 960px) {
+  .hero-home.night { padding: 12px 0; }
+  .hero-home.night h1 { font-size: 52px; }
+  .hero-home .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+  .hero-home .hero-art img { height: auto; }
+}
+
+/* Picture band at the top of a page. */
+.arthead { overflow: hidden; border-bottom: 3px solid #d9a75c; }
+.arthead-in { display: grid; grid-template-columns: minmax(0, 1fr) 44%; align-items: center; min-height: 170px; gap: 8px; }
+.arthead-copy { padding: 12px 0 16px; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.arthead h1 { margin: 0; font-size: 27px; line-height: 1.12; overflow-wrap: break-word; }
+.arthead-pic { display: block; width: calc(100% + 20px); height: 100%; max-height: 220px; min-height: 170px; object-fit: cover;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 16%); mask-image: linear-gradient(to right, transparent, #000 16%); }
+@media (min-width: 960px) {
+  .arthead-in { grid-template-columns: minmax(0, 1fr) 460px; min-height: 300px; }
+  .arthead-copy { padding: 18px 0 32px; }
+  .arthead h1 { font-size: 44px; }
+  .arthead-pic { width: 100%; height: 300px; max-height: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 88%, transparent); mask-image: linear-gradient(to right, transparent, #000 14%, #000 88%, transparent); }
+}
+
+/* The three doors on the home page. */
+.doors { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: var(--gap); }
+.door { display: block; height: 100%; border-radius: var(--r); overflow: hidden; border: 1px solid #33383c; padding-bottom: 16px; }
+.door:hover, .door:focus-visible { border-color: #d9a75c; }
+.door img { display: block; width: 100%; height: 168px; object-fit: cover; }
+.door-name { display: block; font-family: var(--display); font-size: 20px; font-weight: 600; line-height: 1.25; padding: 14px var(--pad) 0; }
+.door-sub { display: block; font-size: var(--fs-base); color: var(--ink3); line-height: 1.4; padding: 4px var(--pad) 0; }
+@media (min-width: 760px) { .doors { grid-template-columns: repeat(3, minmax(0, 1fr)); } .door img { height: 190px; } }
+
+.tlink { color: var(--sage-dk); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.linklist .site-ic { width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; }
+@media print { .arthead-pic, .hero-art, .doors { display: none; } .night { background: none; color: #000; --ink: #000; } }

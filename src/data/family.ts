@@ -1,4 +1,4 @@
-// The Hope for Americans family of free sites, and the exact pages that
+// Our family of free sites, and the exact pages that
 // help with each need. Links, not embeds: the sister sites send
 // "X-Frame-Options: DENY", and a link loads faster on a weak phone signal
 // than a page inside a page.
@@ -14,6 +14,9 @@ export const FS = "https://freescripture.org";
 export const LW = "https://www.luthersworld.com";
 export const NT = "https://neighbortable.org";
 export const HFA = "https://hopeforamericans.net";
+export const FP = "https://fablepixels.com";
+export const SD = "https://sherwooddigital.org";
+export const MIF = "https://madeinflagstaff.com";
 
 export interface FamilyLink { title: string; line: string; url: string; site: string }
 
@@ -24,7 +27,18 @@ export const SITES = [
   { name: "Free Constitution", url: `${FC}/`, line: "Your rights in plain English." },
   { name: "Free Scripture", url: `${FS}/`, line: "The Bible, one scene at a time." },
   { name: "Luther's World", url: `${LW}/`, line: "Puzzles and short lessons for families." },
+  { name: "Hope for Americans", url: `${HFA}/`, line: "Plain steps for grief, caregiving and after a death." },
+  { name: "Fable Pixels", url: `${FP}/`, line: "Bible stories kids can hear and play." },
+  { name: "Sherwood Digital", url: `${SD}/`, line: "A free directory of Flagstaff, and how-to guides." },
+  { name: "Made in Flagstaff", url: `${MIF}/`, line: "Local art, and where to see it." },
 ];
+
+// Each site's own icon, in public/img/sites/.
+export const SITE_ICON: Record<string, string> = {
+  "Digital Lutheran Church": "digital-lutheran-church.png", "MOE": "moex.svg", "Mama Shepherd": "mama-shepherd.svg",
+  "Free Constitution": "free-constitution.png", "Free Scripture": "free-scripture.svg", "Luther's World": "luthers-world.png", "NeighborTable": "neighbortable.png",
+  "Hope for Americans": "hope-for-americans.svg", "Fable Pixels": "fable-pixels.svg", "Sherwood Digital": "sherwood-digital.png", "Made in Flagstaff": "made-in-flagstaff.png",
+};
 
 // Matched to each need page. Kept short: two or three that truly help.
 export const FAMILY_FOR: Record<string, FamilyLink[]> = {
@@ -116,6 +130,46 @@ export const KIDS_TOGETHER: FamilyLink[] = [
   { site: "MOE", title: "Bingo", line: "Spot things around you.", url: `${MOE}/roadtrip/bingo` },
   { site: "MOE", title: "Tic-tac-toe", line: "Two players, one phone.", url: `${MOE}/roadtrip/tic-tac-toe` },
   { site: "MOE", title: "License plate game", line: "For the car or the bus stop.", url: `${MOE}/roadtrip/license-plates` },
-  { site: "Luther's World", title: "Puzzles and stamps", line: "Short puzzles that follow a story.", url: `${LW}/` },
+  { site: "Fable Pixels", title: "I Spy", line: "Pip asks, you tap. No timer, no score.", url: `${FP}/find-it.html` },
+  { site: "Fable Pixels", title: "Pixel painter", line: "Color by number, with a new picture every day.", url: `${FP}/pixels.html` },
+  { site: "Luther's World", title: "Unlock the Wartburg", line: "A castle escape room. Five puzzles, no timer. Good for older kids.", url: `${LW}/unlock.html` },
   { site: "Free Scripture", title: "Bible stories", line: "Short stories to read together.", url: `${FS}/stories/` },
+];
+
+export const KIDS_STORIES: FamilyLink[] = [
+  { site: "Fable Pixels", title: "Bible stories, read aloud", line: "Browse 40 stories by age or by length.", url: `${FP}/stories.html` },
+  { site: "Fable Pixels", title: "Stories for big feelings", line: "Scared, sad or angry? Pick a feeling and find a story.", url: `${FP}/feelings.html` },
+];
+
+export const KIDS_FAMILIES: FamilyLink[] = [
+  { site: "Mama Shepherd", title: "Help for Flagstaff mothers", line: "Local help, sorted by your child's age.", url: `${MAMA}/flagstaff` },
+  { site: "MOE", title: "Autism and ADHD guides for parents", line: "Free, private, plain language.", url: `${MOE}/kids` },
+];
+
+// The "For the hard hours" page: death, grief, illness, caring for someone.
+export const HARD_NOW: FamilyLink[] = [
+  { site: "Hope for Americans", title: "Someone has just died", line: "Who to call, and what can wait.", url: `${HFA}/help-now/` },
+  { site: "Hope for Americans", title: "After a death, step by step", line: "The first day, the first week, the first month.", url: `${HFA}/after-a-death/` },
+  { site: "Hope for Americans", title: "Living with grief", line: "Hard days, a child's grief, and support groups.", url: `${HFA}/grief/` },
+];
+export const HARD_CARE: FamilyLink[] = [
+  { site: "Hope for Americans", title: "Facing a serious illness", line: "Questions to ask, comfort care, and how hospice works.", url: `${HFA}/serious-illness/` },
+  { site: "Hope for Americans", title: "Caring for someone", line: "Finding free help, a break, and looking after yourself.", url: `${HFA}/care/` },
+  { site: "Hope for Americans", title: "Prepare your wishes", line: "Choose who would speak for you, a little at a time.", url: `${HFA}/prepare/` },
+];
+export const HARD_PRAY: FamilyLink[] = [
+  { site: "Digital Lutheran Church", title: "A prayer when you're grieving", line: "For loss of any kind.", url: `${DLC}/pray/for/grief/` },
+  { site: "Digital Lutheran Church", title: "Care for hard hours", line: "Short prayers, and people to talk to.", url: `${DLC}/care/` },
+  { site: "Digital Lutheran Church", title: "Send a blessing", line: "A card with a blessing, for someone you're thinking of.", url: `${DLC}/blessings/` },
+];
+
+// "Around Flagstaff", on the free things to do page.
+export const AROUND: FamilyLink[] = [
+  { site: "Made in Flagstaff", title: "Where to see art", line: "Galleries, museums, and First Friday ArtWalk, which is free.", url: `${MIF}/guide` },
+  { site: "Sherwood Digital", title: "This week in Flagstaff", line: "Shows and events. Some cost money, and prices are listed.", url: `${SD}/flagstaff/this-week/` },
+];
+export const DO_ONLINE: FamilyLink[] = [
+  { site: "Sherwood Digital", title: "List what you make or offer", line: "A free local listing for your work.", url: `${SD}/for-sellers/` },
+  { site: "Sherwood Digital", title: "Make a Gmail address", line: "Step by step. You need one for most applications.", url: `${SD}/guides/make-a-gmail-address/` },
+  { site: "Sherwood Digital", title: "Two-step sign-in", line: "Keep someone else out of your accounts.", url: `${SD}/guides/two-step-sign-in/` },
 ];
