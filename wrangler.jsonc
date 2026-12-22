@@ -1,0 +1,16 @@
+// Cloudflare Workers config for shepherdflagstaff.com.
+// The site is fully static: every page is a file in dist/, so this Worker
+// only serves files. Having this file in the repo lets branch previews
+// build, and stops `wrangler deploy` from guessing its own setup.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "shepherd-flagstaff",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "dist",
+    // /food goes to /food/, matching trailingSlash in astro.config.mjs.
+    "html_handling": "auto-trailing-slash",
+    // Unknown addresses show the site's own 404 page.
+    "not_found_handling": "404-page"
+  }
+}

@@ -6,3 +6,4 @@ dist/
 .DS_Store
 # Written by scripts/prebuild.mjs on every build.
 public/sitemap.xml
+.wrangler/
